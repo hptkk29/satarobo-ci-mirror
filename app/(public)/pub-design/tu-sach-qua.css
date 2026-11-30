@@ -1,0 +1,65 @@
+/* Bộ quà «Nhà phát minh nhí»: nội dung trong khung A4 `.ggd-trang-in` (nền trắng). Viết mới cho repo; mọi selector có phạm vi .page. */
+
+.page .tsq{font-size:14px;line-height:1.5}
+/* Trang public có hiệu ứng tiêu đề chạy theo CUỘN (animation-timeline: view()): phần ngoài khung nhìn đứng ở opacity 0 ⇒ bản IN ra trang trắng.
+   Nội dung quà tuyệt đối không có hiệu ứng. */
+.page .tsq,.page .tsq *{animation:none!important;transition:none!important}
+.page .tsq h2{font-size:17px;line-height:1.35;margin:10px 0 4px}
+.page .tsq h3{font-size:14.5px;margin:10px 0 2px}
+:where(.page) .tsq p{margin:4px 0}
+:where(.page) .tsq ol,:where(.page) .tsq ul{margin:4px 0;padding-left:20px}
+.page .tsq ol{list-style:decimal}
+.page .tsq ul{list-style:disc}
+.page .tsq ol.tsq-cau,.page .tsq ol.tsq-dap{padding-left:30px}
+:where(.page) .tsq-dau{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #fe8f2d;padding-bottom:6px;font-size:11.5px;color:#4e237d;font-weight:700}
+:where(.page) .tsq-dau img{height:26px;width:auto}
+:where(.page) .tsq-ghi,:where(.page) .tsq-meta,:where(.page) .tsq-chu-giai{color:#4b3f5c;font-size:12.5px}
+:where(.page) .tsq-an-toan{border:1.5px solid #c2570c;border-radius:6px;padding:4px 8px}
+
+:where(.page) .tsq-cau>li{padding:8px 0;border-bottom:1px dashed #b9aecb;break-inside:avoid}
+:where(.page) .tsq .tsq-cau-ten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin:0}
+:where(.page) .tsq-cau-ten>span{font-size:12px;color:#4b3f5c}
+:where(.page) .tsq-cau-than{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 18px}
+:where(.page) .tsq-cau-than>p{flex:1 1 260px}
+:where(.page) .tsq .tsq-tra-loi{min-height:22px;border-bottom:1px solid #8d81a0;margin-top:10px;font-size:12.5px;color:#4b3f5c}
+:where(.page) .tsq-dap>li{margin-bottom:5px;break-inside:avoid}
+
+.page .tsq-luoi{margin:4px 0;padding:0 3px 3px 0;width:max-content}
+:where(.page) .tsq-hang{display:flex}
+.page .tsq-o{box-sizing:content-box;width:27px;height:27px;border:1.5px solid #1f1530;margin:0 -1.5px -1.5px 0;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.page .tsq-o.tuong{background:repeating-linear-gradient(45deg,#5b4a72 0 4px,#cfc6dd 4px 8px)}
+.page .tsq-o.den{background:#1f1530}
+.page .tsq-o.rong{border-color:transparent}
+.page .tsq-o.vach-phai{box-shadow:3px 0 0 #1f1530;position:relative;z-index:1}
+.page .tsq-o.vach-duoi{box-shadow:0 3px 0 #1f1530;position:relative;z-index:1}
+.page .tsq-o.vach-phai.vach-duoi{box-shadow:3px 0 0 #1f1530,0 3px 0 #1f1530,3px 3px 0 #1f1530}
+:where(.page) .tsq-tam-giac{width:150px;height:105px;stroke:#1f1530;stroke-width:1.4}
+
+:where(.page) .tsq-hd{padding:4px 0 8px;font-size:12.5px;line-height:1.42;break-inside:avoid}
+:where(.page) .tsq-hd+.tsq-hd{border-top:2px dashed #b9aecb}
+.page .tsq .tsq-hd h2{font-size:15px;margin:6px 0 0}
+:where(.page) .tsq-bai{padding-bottom:12px;break-inside:avoid}
+:where(.page) .tsq-bai+.tsq-bai{border-top:2px dashed #b9aecb}
+:where(.page) .tsq .tsq-lenh{font-weight:700}
+
+:where(.page) .tsq-svg{display:block;max-width:100%;height:auto;margin:6px auto 0}
+:where(.page) .tsq-manh{display:flex;flex-wrap:wrap;gap:6mm;align-items:flex-start;margin-top:10px}
+:where(.page) .tsq-manh svg{max-width:100%;height:auto}
+:where(.page) .tsq-manh figure{margin:0;text-align:center;font-size:11px;color:#4b3f5c}
+/* Lưới gấp phải đúng tỉ lệ: màn hẹp thì thu cả hình (giữ tỉ lệ), khi in giữ đúng mi-li-mét. */
+.page .tsq .tsq-mau-robot{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:12px;color:#4b3f5c}
+.page .tsq .tsq-mau-robot img{width:88px;height:auto;flex:none}
+
+@media print{
+  .page .tsq{font-size:10.5pt;line-height:1.4}
+  .page .tsq h2{font-size:13pt}
+  .page .tsq h3{font-size:11pt}
+  /* chung.css đặt cỡ riêng cho p/li ⇒ bắt chúng nhận cỡ chữ in của trang quà (đo PDF: trước đó mọi chữ chỉ 9 pt). */
+  .page .tsq.tsq :is(p,li,ul,ol){font-size:inherit;line-height:inherit}
+  .page .tsq .tsq-hd{font-size:10.4pt;line-height:1.34}
+  .page .tsq .tsq-hd h2{font-size:11.5pt}
+  .page .tsq-o{width:7.6mm;height:7.6mm}
+  .page .tsq-dau img{height:7mm}
+  .page .tsq .tsq-mau-robot img{width:26mm}
+  .page .tsq .tsq-svg,.page .tsq .tsq-manh svg{max-width:none}
+}

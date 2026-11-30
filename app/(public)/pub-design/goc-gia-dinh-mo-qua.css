@@ -1,0 +1,110 @@
+/* Màn MỞ QUÀ «Góc gia đình» + lối về ở trang từng món. Viết mới cho repo; token của chung.css, mọi selector có phạm vi .page. Mốc 375px là chính.
+   Không đụng `goc-gia-dinh-qua.css` (luật in A4). Gốc vẫn mang lớp `ggd-qua` để giữ lá chắn của tệp đó trước `fx.js` (li/h2 không bị làm mờ). */
+
+/* Trong màn này chỉ có quà: nút «Đặt buổi học thử» dính trên đầu trang không đứng cạnh (nút nổi, thanh đáy, popup đã tắt ở trang Góc gia đình). */
+.page:has(.ggd-mo) a[href^="/lien-he?free-trial"]{display:none!important}
+
+.page .ggd-qua.ggd-mo{max-width:1080px;padding-top:12px;padding-bottom:56px}
+
+/* ── Đầu màn: Robot chính thức + lời báo quà ── */
+:where(.page) .ggd-mo-dau{display:grid;justify-items:center;text-align:center}
+:where(.page) .ggd-mo-robot{height:138px;display:flex;align-items:flex-end;justify-content:center;gap:6px}
+/* `.page img[height]{height:auto}` của chung.css nặng hơn `:where(.page)` ⇒ ảnh có thuộc tính cỡ phải khai cao bằng selector nặng hơn nó. */
+.page .ggd-mo-robot img{height:100%;width:auto;max-width:48vw;object-fit:contain;filter:drop-shadow(0 12px 14px var(--shadow))}
+.page .ggd-mo-robot.hai img{height:92%;max-width:40vw}
+.page .ggd-mo-robot.nhieu img{max-width:28vw}
+.page .ggd-mo-dau h1{margin:10px 0 0;font-size:clamp(28px,2.6vw + 19px,44px);line-height:1.22;letter-spacing:-.025em;text-wrap:balance;max-width:17ch}
+:where(.page) .ggd-mo-cua-con{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+:where(.page) .ggd-mo-cua-con b{display:block;color:var(--text)}
+:where(.page) .ggd-mo-phu{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* ── Khung xem trước (trang giấy thu nhỏ của chính món quà) ── */
+:where(.page) .ggd-mo-xem{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:14px;background:#fff;color:#1f1530}
+:where(.page) .ggd-mo-xem.nho{aspect-ratio:4/5;width:68px;border-radius:9px}
+:where(.page) .ggd-mo-xem-trong{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none}
+/* Chỉ trang giấy đầu tiên; ô nhập, nút chỉ có ở màn hình không thuộc hình xem trước. */
+.page .ggd-mo-xem .ggd-trang-in~.ggd-trang-in,.page .ggd-mo-xem .ggd-khong-in{display:none!important}
+.page .ggd-mo-xem .ggd-trang-in{border:0;border-radius:0;margin:0;max-width:none;padding:26px 28px}
+.page .ggd-mo-xem-trong>[data-testid]:not(.ggd-trang-in){padding:20px 22px}
+:where(.page) .ggd-mo-xem-loi{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;background:var(--panel2);color:var(--text);font-size:14px;text-align:center}
+.page .ggd-mo-xem-loi button{min-height:44px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.page .ggd-mo-xem.nho .ggd-mo-xem-loi{padding:0;font-size:12px}
+.page .ggd-mo-xem.nho .ggd-mo-xem-loi button{padding:0 4px}
+
+/* Bìa bản chung của hồ sơ (khi tab không còn kết quả). */
+:where(.page) .ggd-mo-bia{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#f6f0fb}
+:where(.page) .ggd-mo-bia>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;align-items:end}
+:where(.page) .ggd-mo-bia img{width:100%;height:auto}
+:where(.page) .ggd-mo-bia span{font-weight:700;font-size:14px;text-align:center;line-height:1.45}
+:where(.page) .ggd-mo-bia.nho{padding:4px}
+:where(.page) .ggd-mo-bia.nho>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+
+/* ── Món chính ── */
+:where(.page) .ggd-mo-chinh{margin-top:18px;display:grid;gap:10px;align-content:start}
+:where(.page) .ggd-mo-to{position:relative;border-radius:14px;box-shadow:0 18px 38px var(--shadow);border:1px solid var(--line)}
+/* Mép dưới mờ dần: báo rằng đây là phần đầu của trang. */
+:where(.page) .ggd-mo-to::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;border-radius:0 0 14px 14px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+:where(.page) .ggd-mo-to:has(.ggd-mo-bia)::after{display:none}
+:where(.page) .ggd-mo-phu-lk{position:absolute;inset:0;z-index:2;border-radius:14px}
+.page .ggd-mo-chinh h2{margin:6px 0 0;font-size:21px;line-height:1.35;text-wrap:balance}
+:where(.page) .ggd-mo-chinh>p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+:where(.page) .ggd-mo-chinh>.ggd-mo-cach{margin-top:-6px}
+:where(.page) .ggd-mo-cach b{color:var(--accT)}
+.page .ggd-mo-chinh .ggd-mo-canh{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);color:var(--text);font-size:14.5px}
+.page .ggd-mo-canh a{display:flex;align-items:center;min-height:44px;font-weight:700}
+.page .ggd-mo-nut{width:100%;min-height:54px;font-size:17px}
+
+/* ── Các món còn lại: hàng gọn, cả hàng bấm được ── */
+.page .ggd-mo-con h2{margin:30px 0 4px;font-size:18px;line-height:1.4}
+:where(.page) .ggd-mo-ds{list-style:none;margin:0;padding:0}
+:where(.page) .ggd-mo-hang{position:relative;display:flex;align-items:center;gap:14px;min-height:108px;padding:12px 2px;border-bottom:1px solid var(--line)}
+:where(.page) .ggd-mo-hang:hover{background:var(--panel2)}
+:where(.page) .ggd-mo-hang>.ggd-mo-xem,:where(.page) .ggd-mo-hang>.ggd-mo-sticker{flex:none;border:1px solid var(--line)}
+:where(.page) .ggd-mo-sticker{width:68px;height:85px;border-radius:9px;background:var(--panel2);display:grid;place-items:center}
+.page .ggd-mo-sticker img{width:56px;height:70px;object-fit:contain}
+:where(.page) .ggd-mo-chu{flex:1;min-width:0}
+.page .ggd-mo-chu h3{margin:0;font-family:var(--font-space-grotesk),'Space Grotesk',system-ui,sans-serif;font-size:16.5px;font-weight:700;line-height:1.4;letter-spacing:0}
+.page .ggd-mo-lk{color:var(--text);text-decoration:none}
+:where(.page) .ggd-mo-lk::after{content:"";position:absolute;inset:0;z-index:2}
+.page .ggd-mo-lk:focus-visible{outline:none}
+:where(.page) .ggd-mo-lk:focus-visible::after{outline:3px solid var(--accT);outline-offset:-3px;border-radius:10px}
+:where(.page) .ggd-mo-chu p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+:where(.page) .ggd-mo-chu p b{color:var(--accT)}
+:where(.page) .ggd-mo-hang>svg{flex:none;color:var(--accT)}
+/* Nút «Thử lại» của hình nhỏ phải bấm được dù cả hàng là một liên kết. */
+:where(.page) .ggd-mo-hang .ggd-mo-xem-loi{z-index:3}
+
+/* ── Lưu và mở lại ── */
+:where(.page) .ggd-mo-luu{margin-top:28px;display:grid;gap:8px;justify-items:start}
+.page .ggd-mo-luu h2{margin:0;font-size:18px;line-height:1.4}
+:where(.page) .ggd-mo-luu p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);max-width:62ch}
+
+/* Máy tính bảng: trang giấy xem trước không phình hết bề ngang, nút mở vẫn nằm trong màn đầu. */
+@media (min-width:600px) and (max-width:899px){:where(.page) .ggd-mo-chinh{max-width:520px;margin-left:auto;margin-right:auto}}
+
+@media (min-width:900px){
+  :where(.page) .ggd-mo-dau{grid-template-columns:auto minmax(0,1fr);grid-auto-flow:row;column-gap:28px;justify-items:start;align-items:center;text-align:left}
+  :where(.page) .ggd-mo-dau>.ggd-mo-robot{grid-column:1;grid-row:1/span 3;height:200px}
+  :where(.page) .ggd-mo-dau>:not(.ggd-mo-robot){grid-column:2}
+  :where(.page) .ggd-mo-than{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:48px;align-items:start}
+  :where(.page) .ggd-mo-chinh{margin-top:28px}
+  .page .ggd-mo-con h2{margin-top:28px}
+  .page .ggd-mo-nut{width:auto;justify-self:start;min-width:280px}
+}
+
+/* Mở quà: Robot bật lên một lần rồi trang giấy trượt vào. Xong trong 580ms, không chặn bấm; người tắt chuyển động thấy ngay. */
+@keyframes ggd-mo-bat{from{opacity:0;transform:translateY(22px) scale(.86)}}
+@keyframes ggd-mo-len{from{transform:translateY(16px)}}
+@media (prefers-reduced-motion:no-preference){
+  :where(.page) .ggd-mo-robot>*{animation:ggd-mo-bat .55s cubic-bezier(.16,1,.3,1) both}
+  :where(.page) .ggd-mo-to{animation:ggd-mo-len .5s .08s cubic-bezier(.16,1,.3,1) both}
+}
+
+/* ── Trang không còn món nào / không mở được ── */
+:where(.page) .ggd-mo-trong{display:grid;justify-items:center;text-align:center;gap:12px;max-width:560px;margin:0 auto}
+.page .ggd-mo-trong img{width:auto;height:150px}
+:where(.page) .ggd-mo-trong p{margin:0;color:var(--muted);line-height:1.65}
+:where(.page) .ggd-mo-trong .ggd-mo-loi-ra{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+
+/* ── Trang một món: lối về đủ lớn cho ngón tay ── */
+.page .ggd-mon-dau .ggd-mon-ve{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-right:12px;font-weight:700}

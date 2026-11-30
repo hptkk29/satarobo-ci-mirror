@@ -1,0 +1,162 @@
+/* DISC V2 «Góc gia đình» — viết mới cho repo (không chép từ artifact). 375px trước. Token của chung.css; màu bốn nhóm (--fD…--dC) của disc.css.
+   Mọi selector có phạm vi .page. Không gradient chữ, không kính mờ, không thẻ lồng thẻ. */
+
+:where(.page) .dv2-hep{max-width:760px}
+:where(.page) .dv2-nho{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.page .dv2-nho a,.page .dv2-khoi a{color:var(--purT);font-weight:700}
+
+/* ── Landing ── */
+:where(.page) .dv2-hero{border-bottom:1px solid var(--line);background:var(--bg2)}
+:where(.page) .dv2-hero-grid{display:grid;grid-template-columns:1fr;gap:16px;padding-top:16px;padding-bottom:20px}
+.page .dv2-hero .crumb{margin:0 0 10px}
+.page .dv2-hero h1{margin:0;font-size:clamp(26px,3vw + 15px,46px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+:where(.page) .dv2-lead{margin:10px 0 0;font-size:16px;line-height:1.55;color:var(--muted);max-width:46ch}
+.page .dv2-batdau{margin-top:16px;width:100%;min-height:54px;font-size:17px}
+/* Hai phần của bài: thứ tự có nghĩa (ba/mẹ trước, con sau) nên đánh số. */
+:where(.page) .dv2-hai-phan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;counter-reset:phan;border-top:1px solid var(--line)}
+:where(.page) .dv2-hai-phan li{counter-increment:phan;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+:where(.page) .dv2-hai-phan li::before{content:counter(phan);grid-row:span 2;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:#5b1a8f;color:#fff;font-weight:700;font-size:15px}
+:where(.page) .dv2-hai-phan b{font-size:15px;line-height:1.35}
+:where(.page) .dv2-hai-phan span{font-size:14px;line-height:1.4;color:var(--muted)}
+.page .dv2-hai-phan+.dv2-batdau{margin-top:12px}
+/* Màn kết quả mẫu: một «tờ» nền panel, viền rõ để không nhầm với kết quả của người đang xem. */
+:where(.page) .dv2-mau{display:grid;gap:12px;min-width:0;padding:14px;border-radius:16px;border:1.5px dashed var(--line2);background:var(--panel)}
+.page .dv2-mau-nhan{margin:0;font-family:var(--font-space-grotesk),'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:0;line-height:1.4;color:var(--accT)}
+:where(.page) .dv2-mau-dau{display:flex;align-items:center;gap:12px}
+:where(.page) .dv2-mau-dau img{width:96px;height:auto;flex:none}
+:where(.page) .dv2-mau-dau p{margin:0;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+:where(.page) .dv2-mau-dau b{font-size:14px}
+:where(.page) .dv2-mau-dau span{font-size:19px;font-weight:700}
+:where(.page) .dv2-mau .dv2-ba-y dd{font-size:15px}
+:where(.page) .dv2-mau-rao{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+:where(.page) .dv2-doi-robot{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+:where(.page) .dv2-robot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+:where(.page) .dv2-robot img{width:100%;max-width:190px;height:auto;filter:drop-shadow(0 10px 12px var(--shadow))}
+:where(.page) .dv2-robot span{border-top:3px solid var(--f);padding-top:5px;width:100%}
+:where(.page) .rD{--f:var(--fD);--c:var(--dD)}:where(.page) .rI{--f:var(--fI);--c:var(--dI)}:where(.page) .rS{--f:var(--fS);--c:var(--dS)}:where(.page) .rC{--f:var(--fC);--c:var(--dC)}
+:where(.page) .dv2-khoi{padding:40px 0}
+:where(.page) .dv2-nen{background:var(--bg2);border-top:1px solid var(--line)}
+.page .dv2-khoi h2{margin:0 0 14px;font-size:clamp(20px,1.4vw + 15px,28px);line-height:1.3}
+:where(.page) .dv2-nhan{margin:0;padding-left:20px;display:grid;gap:12px;line-height:1.6}
+:where(.page) .dv2-hoi details{border-bottom:1px solid var(--line)}
+:where(.page) .dv2-hoi summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+:where(.page) .dv2-hoi summary::before{content:"+";width:20px;flex-shrink:0;color:var(--accT);font-size:20px}
+:where(.page) .dv2-hoi details[open] summary::before{content:"−"}
+:where(.page) .dv2-hoi p{margin:0 0 16px 30px;color:var(--muted);line-height:1.65}
+@media (min-width:861px){
+  :where(.page) .dv2-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:48px}
+  .page .dv2-batdau{width:auto;min-width:260px}
+  :where(.page) .dv2-mau{max-width:460px;width:100%;justify-self:center;padding:20px}
+  :where(.page) .dv2-doi-robot{gap:16px}
+  :where(.page) .dv2-khoi{padding:64px 0}
+}
+
+/* ── Khung làm bài / kết quả ── */
+:where(.page) .dv2-khung{scroll-margin-top:96px;max-width:680px;margin:0 auto;padding:12px 16px 48px;display:grid;gap:14px}
+.page .dv2-khung h1{margin:0;font-size:clamp(22px,2vw + 14px,32px);line-height:1.25;text-wrap:balance}
+:where(.page) .dv2-form{display:grid;gap:16px}
+:where(.page) .dv2-lop{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.page .dv2-lop .dpick{padding:0 8px}
+:where(.page) .dv2-tien{display:grid;gap:8px}
+:where(.page) .dv2-tien-hang{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:700}
+:where(.page) .dv2-tien-hang span:first-child{color:var(--purT)}
+:where(.page) .dv2-thanh{display:flex;gap:4px;height:8px}
+:where(.page) .dv2-thanh>span{display:block;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+:where(.page) .dv2-thanh i{display:block;height:100%;background:#8b3fd9;transition:width .25s cubic-bezier(.2,.8,.2,1)}
+:where(.page) .dv2-ro{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.5;color:var(--muted)}
+:where(.page) .dv2-ro img{width:52px;height:auto;flex-shrink:0}
+/* Khung câu hỏi cao đủ một màn: chuyển câu không kéo chân trang chen vào. */
+:where(.page) .dv2-cau{display:grid;gap:16px;align-content:start;min-height:calc(100svh / var(--pz,1))}
+.page .dv2-cau .dq{min-height:3.9em}
+.page .dv2-cau .dq-dan+.dq{margin-top:10px}
+:where(.page) .dv2-chon{display:grid;gap:8px}
+:where(.page) .dv2-muc{min-height:52px;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;touch-action:manipulation}
+:where(.page) .dv2-muc .nb{width:28px;height:28px;flex-shrink:0;border-radius:99px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px}
+:where(.page) .dv2-muc .mat{font-size:24px;line-height:1}
+:where(.page) .dv2-muc[aria-pressed="true"]{background:#5b1a8f;border-color:#5b1a8f;color:#fff}
+:where(.page) .dv2-muc[aria-pressed="true"] .nb{background:#fff;color:#5b1a8f;border-color:#fff}
+:where(.page) .dv2-muc:focus-visible{outline:3px solid #9b5cf6;outline-offset:2px}
+:where(.page) .dv2-nut{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.page .dv2-nut .btn{min-height:48px}
+:where(.page) .dv2-link{background:none;border:0;min-height:44px;padding:0 4px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ── Kết quả ── */
+:where(.page) .dv2-kq-bao{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+:where(.page) .dv2-kq{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+:where(.page) .dv2-kq-dau{display:grid;gap:10px;justify-items:center;text-align:center}
+:where(.page) .dv2-kq-anh{display:flex;justify-content:center;align-items:flex-end;gap:4px;animation:dv2-len .55s cubic-bezier(.16,1,.3,1) both}
+:where(.page) .dv2-kq-anh img{width:min(46vw,200px);height:auto;filter:drop-shadow(0 16px 18px var(--shadow))}
+:where(.page) .dv2-kq-anh.nhieu img{width:min(21vw,110px)}
+:where(.page) .dv2-kq-anh.hai img{width:min(38vw,170px)}
+@keyframes dv2-len{from{transform:translateY(18px) scale(.94)}}
+:where(.page) .dv2-ten-robot{margin:0;font-weight:800;font-size:18px}
+.page .dv2-kq .dv2-rao{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:60ch}
+/* Ba ý: nhãn nhỏ trên, một câu ngắn dưới; ngăn bằng đường kẻ, không đóng thẻ. */
+:where(.page) .dv2-ba-y{margin:0;border-top:1px solid var(--line)}
+:where(.page) .dv2-ba-y>div{padding:12px 0;border-bottom:1px solid var(--line)}
+:where(.page) .dv2-ba-y dt{font-size:13px;font-weight:700;color:var(--accT);line-height:1.4}
+:where(.page) .dv2-ba-y dd{margin:2px 0 0;font-size:16.5px;font-weight:700;line-height:1.5}
+.page .dv2-kq h2{margin:0 0 12px;font-size:clamp(19px,1.2vw + 15px,25px);line-height:1.3}
+.page .dv2-kq h3{margin:16px 0 6px;font-size:16px;line-height:1.35}
+:where(.page) .dv2-kq p{margin:0 0 10px;line-height:1.65}
+:where(.page) .dv2-kq ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px;line-height:1.6}
+:where(.page) .dv2-bieu{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.page .dv2-kq .dv2-bieu{padding-left:0}
+:where(.page) .dv2-cot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;font-weight:700}
+:where(.page) .dv2-cot .so{font-variant-numeric:tabular-nums}
+:where(.page) .dv2-cot .tr{grid-column:1/-1;height:14px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+:where(.page) .dv2-cot .tr i{display:block;height:100%;background:var(--f)}
+:where(.page) .dv2-viec{border-radius:16px;background:var(--panel2);border:1.5px solid var(--line2);padding:16px}
+.page .dv2-kq .dv2-viec h2{margin:0 0 6px;font-size:18px}
+.page .dv2-kq .dv2-viec p{margin:0;font-size:16.5px}
+/* Lời mời quà đã nằm trong khung kết quả ⇒ bỏ lề riêng của khối dùng chung. */
+.page .dv2-moi .ggd-p{padding:0}
+.page .dv2-kq.dv2-them{gap:6px}
+:where(.page) .dv2-gap{border-top:1px solid var(--line)}
+:where(.page) .dv2-gap:last-child{border-bottom:1px solid var(--line)}
+:where(.page) .dv2-gap summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px;font-weight:700;line-height:1.4;cursor:pointer;list-style:none}
+:where(.page) .dv2-gap summary::-webkit-details-marker{display:none}
+/* Dấu mở: `summary` là flex nên mũi tên mặc định mất ⇒ tự vẽ, xoay khi mở. */
+:where(.page) .dv2-gap summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2.5px solid var(--accT);border-bottom:2.5px solid var(--accT);transform:translateY(-3px) rotate(45deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+:where(.page) .dv2-gap[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+:where(.page) .dv2-gap summary:focus-visible{outline:3px solid #9b5cf6;outline-offset:-3px;border-radius:8px}
+:where(.page) .dv2-gap-than{padding-bottom:12px}
+.page .dv2-kq .dv2-gap-than>h3:first-child{margin-top:0}
+/* In: mục đang gập vẫn ra giấy đủ chữ; lời mời quà không thuộc bản in. */
+@media print{.page .dv2-gap::details-content{content-visibility:visible;height:auto;display:block}.page .dv2-moi{display:none}}
+:where(.page) .dv2-luu{border-top:1px solid var(--line);padding-top:20px}
+
+@media (prefers-reduced-motion:reduce){:where(.page) .dv2-kq-anh{animation:none}:where(.page) .dv2-thanh i,:where(.page) .dv2-gap summary::after{transition:none}}
+
+/* ── Bộ quà «Thế giới riêng của con» ── */
+:where(.page) .dv2-o-ten{max-width:420px;margin:0 0 20px}
+:where(.page) .dv2-ho-so-dau{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+:where(.page) .dv2-ho-so-dau .anh{display:flex;flex-shrink:0;max-width:44%}
+:where(.page) .dv2-ho-so-dau .anh img{width:auto;height:110px;min-width:0;object-fit:contain}
+.page .ggd-trang-in h2{margin:0 0 8px;font-size:21px;line-height:1.3}
+.page .ggd-trang-in h3{margin:12px 0 4px;font-size:15.5px;line-height:1.35}
+:where(.page) .ggd-trang-in p{margin:0 0 6px;font-size:14px;line-height:1.55}
+:where(.page) .ggd-trang-in ul,:where(.page) .ggd-trang-in ol{margin:0 0 6px;padding-left:20px;font-size:14px;line-height:1.55}
+/* Tờ quà luôn nền trắng ở cả hai chủ đề ⇒ biểu đồ trong tờ cũng phải dùng màu cho nền sáng. */
+.page .ggd-trang-in .dv2-bieu{list-style:none;padding:0;margin:0}
+.page .ggd-trang-in .dv2-cot .tr{background:#f4eef8;border-color:#e2d8ea}
+.page .ggd-trang-in figcaption{color:#544765}
+:where(.page) .dv2-th{border-top:1px solid #e2d8ea;padding-top:4px;margin-top:10px;break-inside:avoid}
+:where(.page) .dv2-qua-luoi{list-style:none;margin:12px 0 32px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+/* Cột phải khai `minmax(0,1fr)`: để cột ngầm định thì nó nở theo bề rộng GỐC của ảnh Robot, đẩy thẻ vượt mép màn hình và đè thẻ bên cạnh. */
+:where(.page) .dv2-qua-luoi li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;min-width:0}
+:where(.page) .dv2-qua-luoi.nho{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+:where(.page) .dv2-qua-luoi.nho img{justify-self:center}
+.page .dv2-qua-luoi .btn{white-space:normal;text-align:center;min-height:48px;padding-top:8px;padding-bottom:8px}
+:where(.page) .dv2-the-xem{aspect-ratio:4/5;border-radius:18px;border-top:6px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
+:where(.page) .dv2-the-xem img{width:auto;max-width:80%;height:68%;object-fit:contain}
+:where(.page) .dv2-the-xem strong{font-size:20px}
+:where(.page) .dv2-nen-xem{aspect-ratio:1080/2340;max-width:200px;width:100%;justify-self:center;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px 12px 40px;text-align:center;font-weight:800;font-size:13px}
+:where(.page) .dv2-nen-xem img{width:84%;height:auto}
+@media print{.page .ggd-trang-in h2{font-size:18px}.page .ggd-trang-in h3{font-size:13.5px;margin-top:8px}.page .ggd-trang-in p,.page .ggd-trang-in ul,.page .ggd-trang-in ol{font-size:12px;line-height:1.45}.page .ggd-trang-in .dv2-ho-so-dau .anh img{height:84px}:where(.page) .dv2-ho-so-dau .anh{max-width:36%}}
+/* `public/pub/fx.js` ẩn (opacity:0) rồi chạy hiệu ứng hiện dần cho mọi <li> trong <article>. Tờ quà dựng ở trình duyệt không được fx.js theo dõi
+   ⇒ danh sách TRẮNG cả trên màn hình lẫn khi in. Tờ quà phải đứng yên và luôn hiện. */
+.page .ggd-trang-in *{animation:none!important}
+.page .ggd-trang-in li,.page .ggd-trang-in :is(h2,h3){opacity:1!important;translate:none!important}
+.page .ggd-trang-in ul:not(.dv2-bieu){list-style:disc}
+.page .ggd-trang-in ol{list-style:decimal}

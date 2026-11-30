@@ -1,0 +1,53 @@
+/* Phiếu nhận quà «Góc gia đình» (mở tại chỗ). Viết mới cho repo; token của chung.css, mọi selector có phạm vi .page. Mốc 375px là chính. */
+
+:where(.page) .ggd-p{padding-top:32px;padding-bottom:40px}
+:where(.page) .ggd-p-khung{max-width:620px;margin:0 auto;padding:clamp(18px,4vw,32px);border:1px solid var(--line2);border-radius:18px;background:var(--panel)}
+:where(.page) .ggd-p-moi{display:flex;gap:14px;align-items:flex-start}
+:where(.page) .ggd-p-ten{margin:0;font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(19px,2vw + 11px,26px);line-height:1.35;text-wrap:balance}
+:where(.page) .ggd-p-mota{margin:6px 0 0;color:var(--muted);font-size:15px}
+/* Ảnh xem trước: luôn ba cột (một hai ảnh không bị phóng to), tên và quy mô là CHỮ dưới ảnh. */
+:where(.page) .ggd-p-xt{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,14px);align-items:start}
+:where(.page) .ggd-p-xt li{display:flex;flex-direction:column;gap:4px;min-width:0}
+.page .ggd-p-xt img{display:block;width:100%;height:auto;aspect-ratio:3/4;margin-bottom:2px;border:1px solid var(--line);border-radius:10px;background:#fff}
+:where(.page) .ggd-p-xt span{font-weight:600;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+:where(.page) .ggd-p-xt small{font-size:12px;line-height:1.4;color:var(--muted)}
+:where(.page) .ggd-p-them{margin:18px 0 0;font-size:14px;color:var(--muted)}
+:where(.page) .ggd-p-them+.ggd-p-ds{margin-top:8px}
+/* Điện thoại: hộp quà (khi không có ảnh) đứng TRÊN tiêu đề để tiêu đề chiếm cả hàng. */
+@media (max-width:480px){:where(.page) .ggd-p-moi{flex-direction:column;gap:8px}}
+:where(.page) .ggd-p-ds{list-style:none;margin:18px 0 0;padding:0}
+:where(.page) .ggd-p-ds li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+:where(.page) .ggd-p-ds li span{font-weight:600;line-height:1.45;min-width:0}
+:where(.page) .ggd-p-ds li small{flex-shrink:0;max-width:45%;text-align:right;font-size:13px;color:var(--muted);line-height:1.45}
+:where(.page) .ggd-p-hanh{margin-top:16px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+:where(.page) .ggd-p-phu{margin:0;font-size:13px;color:var(--muted);line-height:1.5;text-align:center}
+:where(.page) .ggd-p-form{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+:where(.page) .ggd-p-form .inp{font-size:16px}
+:where(.page) .ggd-p-form .inp[aria-invalid="true"]{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+:where(.page) .ggd-p-tuy{font-weight:500;color:var(--muted);font-size:13px}
+:where(.page) .ggd-p-ck{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:14.5px;line-height:1.55;cursor:pointer}
+:where(.page) .ggd-p-ck input{width:22px;height:22px;margin:1px 0 0;flex-shrink:0;accent-color:#fe8f2d}
+:where(.page) .ggd-p-loi{font-size:13.5px;font-weight:600;line-height:1.5;color:#c4262e}
+:where(.page).theme-dark .ggd-p-loi{color:#ff8a8e}
+:where(.page) .ggd-p-nut-chu{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:var(--purT);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.page .ggd-p-gui{width:100%}
+.page .ggd-p-gui:disabled{opacity:.65;cursor:progress;transform:none}
+:where(.page) .ggd-p-bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+:where(.page) .ggd-p-xong{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+
+/* Hộp quà: nắp nhấc một lần khi quà sẵn sàng. Chỉ trang trí, không chặn việc chuyển trang. */
+:where(.page) .ggd-hop{flex-shrink:0}
+:where(.page) .ggd-hop-than{fill:#fe8f2d}
+:where(.page) .ggd-hop-day{fill:#7a2bd1}
+:where(.page) .ggd-hop-no{fill:#9b5cf6}
+:where(.page) .ggd-p-xong .ggd-hop{width:96px;height:96px;overflow:visible}
+@keyframes ggd-mo-nap{from{transform:none}to{transform:translateY(-9px) rotate(-7deg)}}
+@media (prefers-reduced-motion:no-preference){
+  :where(.page) .ggd-p-xong .ggd-hop-nap{transform-origin:12px 30px;animation:ggd-mo-nap .45s cubic-bezier(.16,1,.3,1) both}
+}
+
+/* Link mở lại quà (màn nhận quà). */
+:where(.page) .ggd-mo-lai{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:620px}
+:where(.page) .ggd-mo-lai-ghi{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+:where(.page) .ggd-mo-lai-ghi:empty{display:none}
+:where(.page) .ggd-mo-lai .inp{font-size:16px}

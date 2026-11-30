@@ -1,0 +1,36 @@
+/* IN / LƯU THÀNH PDF kết quả (nút «Tải bản PDF» mở hộp thoại in của trình duyệt): chỉ in khối kết quả [03], ẩn mọi thứ còn lại. Viết tay, KHÔNG có trong artifact. */
+@media print {
+  /* Trình duyệt KHÔNG hiểu :has() (trong dải Next 16 hỗ trợ: Firefox 111–120): giữ NGUYÊN hai luật ẩn/hiện cũ ⇒ trang cờ TẮT in y như trước.
+     Dòng cuối chỉ chạm vùng riêng của V2 và trang quà (trang cờ tắt không có) để luật cũ không làm chúng in ra giấy trắng. */
+  @supports not selector(:has(*)) {
+    body * { visibility: hidden !important; }
+    #sk-kq, #sk-kq * { visibility: visible !important; }
+    .sk2, .sk2 *, .ggd-vung-in, .ggd-vung-in * { visibility: visible !important; }
+  }
+  /* Trình duyệt có :has(): chỉ áp khi trang ĐANG có khối kết quả cũ — sáu công cụ V2 dùng chung tệp CSS này, không có `#sk-kq` thì in ra giấy trắng. */
+  body:has(#sk-kq) * { visibility: hidden !important; }
+  body:has(#sk-kq) #sk-kq, body:has(#sk-kq) #sk-kq * { visibility: visible !important; }
+  #sk-kq { position: absolute !important; left: 0; top: 0; width: 100% !important; background: #fff !important; color: #111 !important; }
+  #sk-kq .sk-toast, #sk-kq button { display: none !important; }
+
+  /* «Sổ sức khỏe gia đình» V2 (`.sk2-so` chỉ có khi cờ BẬT; trang cờ tắt không khớp luật nào ở khối này). Luật cũ chỉ ẩn HÌNH nên phần bị ẩn
+     vẫn chiếm chỗ ⇒ 2 trang kết quả + 2 trang TRẮNG. Ở đây bỏ hẳn khỏi bố cục, và ép mực tối (giao diện tối để chữ sáng trên giấy trắng). */
+  body:has(.sk2-so #sk-kq) :not(:has(#sk-kq)):not(#sk-kq):not(#sk-kq *) { display: none !important; }
+  body:has(.sk2-so #sk-kq), body:has(.sk2-so #sk-kq) :has(#sk-kq) { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  body:has(.sk2-so) #sk-kq { position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .page .sk2-so #sk-kq * { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+  .page .sk2-so #sk-kq * { background-color: transparent !important; background-image: none !important; }
+
+  /* Sáu công cụ V2: in đúng khối kết quả. Ẩn bằng `display` mọi thứ không phải khối đó hay cha của nó, để không dư trang trắng. */
+  body:has(.sk2-kq) :not(:has(.sk2-kq)):not(.sk2-kq):not(.sk2-kq *) { display: none !important; }
+  /* Đệm / lề của các khung bọc (đo 30/11: đáy .sk2-wrap 64px) đẩy tài liệu quá một trang dù chữ đã hết ⇒ ra TRANG TRẮNG. */
+  body:has(.sk2-kq), body:has(.sk2-kq) :has(.sk2-kq) { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  body:has(.sk2-kq) .sk2-kq { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .sk2-kq .sk2-in, .sk2-kq .ggd-p { display: none !important; }
+  /* Giao diện tối để chữ trắng; giấy trắng và trình duyệt mặc định KHÔNG in nền ⇒ ép mực tối, nền sáng cho mọi thứ trong khối in. */
+  .page .sk2-kq, .page .sk2-kq * { color: #111 !important; }
+  .page .sk2-kq, .page .sk2-kq :is(.sk2-do, .sk2-sau-kham, .sk2-dong li, .sk2-who) { background: #fff !important; }
+  /* HÌNH VẼ (dải khuyến nghị, kim giá trị, cột giờ, ô ngày) vẽ bằng màu NỀN: mặc định giấy không in nền nên chúng biến mất trong khi chú
+     thích vẫn nói «dải tô là…». Ép in đúng màu CHỈ ở khung hình, kèm bảng màu giấy (kim ở giao diện tối vốn màu trắng). */
+  .page .sk2-kq .sk2-hinh { -webkit-print-color-adjust: exact; print-color-adjust: exact; --text: #111; --muted: #555; --chip: #e9e6ee; --panel: #fff; --line2: #b9b1c4; }
+}
