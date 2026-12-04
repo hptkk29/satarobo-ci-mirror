@@ -1,0 +1,121 @@
+/* PS-v3 — primitive dùng chung (Figma SR/Button, SR/Text Link, SR/Chip, SR/Course Card · Offline, SR/Input). */
+
+/* ── Nút ───────────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-nut {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--pub-space-2);
+  min-height: 48px; padding: 0 var(--pub-space-6); border: 1.5px solid transparent; border-radius: var(--pub-btn-radius);
+  font-family: var(--v3-font-chu); font-size: var(--pub-type-btn-size); line-height: var(--pub-type-btn-line); font-weight: var(--pub-type-btn-weight);
+  text-align: center; cursor: pointer;
+}
+.page .pub3 .pub-nut-icon { flex: none; }
+.page .pub3 .pub-nut--chinh { background: var(--pub-cta); border-color: var(--pub-cta); color: var(--pub-on-cta); }
+.page .pub3 .pub-nut--chinh:hover { background: var(--pub-cta-strong); border-color: var(--pub-cta-strong); }
+.page .pub3 .pub-nut--phu { background: transparent; border-color: var(--pub-ink); color: var(--pub-ink); }
+.page .pub3 .pub-nut--phu:hover { background: var(--pub-ink); color: var(--pub-surface); }
+/* Nhấn: nền `cta-ink`. Chữ dùng `on-action` (trắng ở Sáng, tối ở Tối): trắng cố định trên `cta-ink` Tối (#ffa24d) chỉ đạt ≈1,99:1 ⇒ trượt AA. */
+.page .pub3 .pub-nut--chinh:active { background: var(--pub-cta-ink); border-color: var(--pub-cta-ink); color: var(--pub-on-action); }
+.page .pub3 .pub-nut--phu:active { background: var(--pub-ink-2); border-color: var(--pub-ink-2); color: var(--pub-surface); }
+/* Dark (nền mực) và On photo (viền trắng, đặt trên ảnh có scrim) — đo từ variant Figma «SR/Button» 01/12/2026. */
+.page .pub3 .pub-nut--toi { background: var(--pub-ink); border-color: var(--pub-ink); color: var(--pub-surface); }
+.page .pub3 .pub-nut--toi:hover { background: var(--pub-action); border-color: var(--pub-action); color: var(--pub-on-action); }
+.page .pub3 .pub-nut--toi:active { background: var(--pub-action-strong); border-color: var(--pub-action-strong); color: var(--pub-on-action); }
+/* On photo: Figma để nền trong suốt, nhưng chữ trắng trên ảnh SÁNG chỉ đúng khi scrim phủ đủ đậm — scrim của trang là GRADIENT giảm dần nên không bảo đảm ở vị trí nút.
+   Ta đặt MỘT lớp scrim token (`--pub-scrim`, alpha 0,6) ngay SAU nút: chữ trắng luôn ≥ 4,5:1 kể cả trên ảnh TRẮNG (4,92:1 Sáng, 5,74:1 Tối), ở mọi vị trí và độ rộng màn hình;
+   gradient của trang chỉ làm nền đậm hơn nên không thể kém đi. Lệch Figma có chủ đích, ghi ở thân PR. */
+.page .pub3 .pub-nut--anh { background: var(--pub-scrim); border-color: var(--pub-on-footer); color: var(--pub-on-footer); }
+.page .pub3 .pub-nut--anh:hover { background: var(--pub-on-footer); border-color: var(--pub-on-footer); color: var(--pub-footer); }
+.page .pub3 .pub-nut--anh:active { background: var(--pub-action-soft); border-color: var(--pub-on-footer); color: var(--pub-ink); }
+.page .pub3 .pub-nut--anh:disabled { background: transparent; border-color: var(--pub-on-footer); color: var(--pub-on-footer); opacity: 0.5; }
+.page .pub3 .pub-nut--lon { min-height: 56px; padding: 0 28px; font-size: var(--pub-type-btn-l-size); line-height: var(--pub-type-btn-l-line); font-weight: var(--pub-type-btn-l-weight); }
+.page .pub3 .pub-nut:disabled { background: var(--pub-line); border-color: var(--pub-line); color: var(--pub-muted); cursor: not-allowed; }
+.page .pub3 .pub-nut--phu:disabled { background: transparent; border-color: var(--pub-line-strong); }
+
+/* ── Liên kết mũi tên ──────────────────────────────────────────────────────── */
+/* Vùng chạm cao 44 nhưng chỉ chiếm 24 trong bố cục (lề âm) ⇒ hàng đầu mục cao 61 như Figma. */
+.page .pub3 .pub-lien-ket { display: inline-flex; align-items: center; gap: 6px; min-height: var(--pub-touch-min); margin-block: -10px; color: var(--pub-ink); border-radius: var(--pub-space-1); }
+.page .pub3 .pub-lien-ket:hover { color: var(--pub-action); }
+.page .pub3 .pub-lien-ket:hover .pub-lien-ket-chu { text-decoration: underline; }
+
+/* ── Nhãn, chip ────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-nhan { display: inline-flex; padding: var(--pub-space-1) 10px; border-radius: var(--pub-btn-radius); background: var(--pub-surface); color: var(--pub-ink); }
+.page .pub3 .pub-chip {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--pub-control-h); padding: 0 18px;
+  border: 1px solid var(--pub-line-strong); border-radius: var(--pub-btn-radius); color: var(--pub-ink); white-space: nowrap;
+}
+.page .pub3 .pub-chip:hover { background: var(--pub-surface-2); }
+.page .pub3 .pub-chip[aria-current="true"],
+.page .pub3 .pub-chip[aria-selected="true"] { background: var(--pub-ink); border-color: var(--pub-ink); color: var(--pub-surface); }
+
+/* ── Tiêu điểm bàn phím (Figma: viền tím 2px ngoài) ────────────────────────── */
+.page .pub3 .pub-nut:focus-visible,
+.page .pub3 .pub-lien-ket:focus-visible,
+.page .pub3 .pub-chip:focus-visible,
+.page .pub3 .pub-the:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+
+/* ── Khung ảnh ─────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-khung { position: relative; overflow: hidden; width: 100%; border-radius: var(--v3-bo-anh); background: var(--pub-image-bg); }
+.page .pub3 .pub-khung--the { aspect-ratio: 404 / 300; }
+.page .pub3 .pub-khung--lon { aspect-ratio: 600 / 520; }
+.page .pub3 .pub-khung img.pub-khung-anh { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.page .pub3 .pub-khung-cho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--pub-muted); }
+@media (max-width: 1023.98px) { .page .pub3 .pub-khung--lon { aspect-ratio: 740 / 380; } }
+@media (max-width: 639.98px) { .page .pub3 .pub-khung--lon { aspect-ratio: 350 / 240; } }
+
+/* ── Thẻ ───────────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-the { display: flex; flex-direction: column; gap: var(--pub-space-4); height: 100%; padding-bottom: var(--pub-space-3); border-radius: 14px; }
+.page .pub3 .pub-the-anh { position: relative; }
+.page .pub3 .pub-the-anh .pub-nhan { position: absolute; top: var(--pub-space-4); left: var(--pub-space-4); max-width: calc(100% - var(--pub-space-8)); }
+.page .pub3 .pub-the:hover img.pub-khung-anh { transform: scale(1.05); }
+.page .pub3 .pub-the-than { display: flex; flex-direction: column; gap: 10px; padding: 0 var(--pub-space-1); }
+.page .pub3 .pub-the-dau { display: flex; align-items: center; gap: var(--pub-space-3); }
+.page .pub3 .pub-the-tieu-de { flex: 1 1 0; min-width: 0; color: var(--pub-ink); }
+.page .pub3 .pub-the:hover .pub-the-tieu-de { color: var(--pub-action); }
+.page .pub3 .pub-the-mui-ten { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--pub-line-strong); border-radius: var(--pub-btn-radius); color: var(--pub-ink); }
+.page .pub3 .pub-the:hover .pub-the-mui-ten { background: var(--pub-cta); border-color: var(--pub-cta); color: var(--pub-on-cta); }
+.page .pub3 .pub-the-mo-ta { color: var(--pub-ink-2); }
+.page .pub3 .pub-the-gia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; color: var(--pub-ink); }
+.page .pub3 .pub-the-gia-phu { color: var(--pub-muted); }
+
+/* Tablet + mobile (khung 820 và 390): ảnh thẻ cao CỐ ĐỊNH 220, khe thẻ 14, thân khe 8 không đệm ngang, mũi tên 44, mô tả `body`. */
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-the { gap: 14px; padding-bottom: var(--pub-space-2); }
+  .page .pub3 .pub-the .pub-khung--the { aspect-ratio: auto; height: 220px; }
+  .page .pub3 .pub-the-than { gap: var(--pub-space-2); padding: 0; }
+  .page .pub3 .pub-the-mui-ten { width: var(--pub-touch-min); height: var(--pub-touch-min); }
+  .page .pub3 .pub-the-mo-ta { font-size: var(--pub-type-body-size); line-height: var(--pub-type-body-line); }
+}
+
+/* ── Đầu mục ───────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-dau-muc { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--pub-space-3) var(--pub-space-6); }
+.page .pub3 .pub-dau-muc-chu { display: flex; flex: 1 1 280px; flex-direction: column; gap: var(--pub-space-3); min-width: 0; }
+.page .pub3 .pub-dau-muc-mo-ta { color: var(--pub-muted); }
+
+/* ── Ô nhập ────────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-o { display: flex; flex-direction: column; gap: 6px; }
+.page .pub3 .pub-o-nhan { display: flex; gap: 2px; color: var(--pub-ink); }
+.page .pub3 .pub-o-sao { color: var(--pub-danger-ink); }
+.page .pub3 .pub-o-dieu-khien { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--pub-line-control); border-radius: var(--pub-radius-md); background: var(--pub-surface); color: var(--pub-ink); }
+.page .pub3 .pub-o-dieu-khien::placeholder { color: var(--pub-muted); }
+.page .pub3 .pub-o-dieu-khien:hover { border-color: var(--pub-ink-2); }
+.page .pub3 .pub-o-dieu-khien[aria-invalid="true"] { border-color: var(--pub-danger-ink); }
+/* Tiêu điểm đặt SAU luật lỗi (cùng độ ưu tiên) để ô lỗi đang focus vẫn hiện vòng; dùng outline nên không xô layout (WCAG 2.4.7). */
+.page .pub3 .pub-o-dieu-khien:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-o-dieu-khien:disabled { background: var(--pub-line); border-color: var(--pub-line); color: var(--pub-muted); cursor: not-allowed; }
+.page .pub3 .pub-o-goi-y { color: var(--pub-muted); }
+.page .pub3 .pub-o-loi { display: flex; align-items: flex-start; gap: 6px; color: var(--pub-danger-ink); }
+.page .pub3 .pub-o-loi svg { flex: none; }
+
+/* ── Tab chọn (hàng chip + bảng nội dung) ──────────────────────────────────── */
+.page .pub3 .pub-tab-ds { display: flex; flex-wrap: wrap; gap: var(--pub-space-2); margin: 0; padding: 0; }
+.page .pub3 .pub-tab-chip { background: transparent; cursor: pointer; font-family: var(--v3-font-chu); font-size: var(--pub-type-body-sb-size); line-height: var(--pub-type-body-sb-line); font-weight: var(--pub-type-body-sb-weight); }
+.page .pub3 .pub-tab-bang[hidden] { display: none; }
+
+/* ── Thanh hành động dính đáy (MobileBars · «pub-ctabar» của Figma): số quan trọng bên trái, nút chính bên phải. CHỈ Mobile Web (≤ 860px, như `.mbar` V2). ── */
+.page .pub3 .pub-tdd { display: none; }
+@media (max-width: 860px) {
+  .page .pub3 .pub-tdd { position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; display: flex; align-items: center; justify-content: space-between; gap: var(--pub-space-4); min-height: 72px; padding: var(--pub-space-3) var(--pub-space-4); border-top: 1px solid var(--pub-line); background: var(--pub-surface); color: var(--pub-ink); }
+  .page .pub3 .pub-tdd-so { display: flex; flex-direction: column; min-width: 0; }
+  .page .pub3 .pub-tdd-nhan { margin: 0; color: var(--pub-muted); }
+  .page .pub3 .pub-tdd-gia { margin: 0; color: var(--pub-ink); font-family: var(--v3-font-chu); font-size: var(--pub-type-title-l-size); line-height: var(--pub-type-title-l-line); font-weight: 800; }
+  .page .pub3 .pub-tdd .pub-nut { flex: 1 1 0; max-width: 220px; }
+}

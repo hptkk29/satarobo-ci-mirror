@@ -1,0 +1,79 @@
+/**
+ * QUYỀN KHO QUÀ của tài khoản phụ huynh đang đăng nhập (HF6 W5, §2). Phía máy chủ; component KHÔNG gọi — nhận kết quả qua props.
+ *
+ * Hai nguồn, lấy HỢP (`gopQuyenKhoQua`) — PH đã nhận quà không mất quyền:
+ *  1. Thẻ `sr_qua` (cookie httpOnly ký HMAC, `lib/goc-gia-dinh/the-qua.ts`) trên trình duyệt này — cùng phép với Public Site.
+ *  2. Tài khoản: `User.phone` + `User.phoneVerifiedAt` (đã chứng minh sở hữu SĐT qua OTP) ⇒ các lead còn sống cùng SĐT
+ *     (`phoneVariants`) ⇒ `Lead.familyGifts`. SĐT CHƯA xác minh ⇒ KHÔNG liên kết (ai cũng gõ được SĐT người khác ở phiếu quà).
+ *     Đây là «đồng bộ khi tài khoản được xác minh»: không ghi gì, đọc lại mỗi lượt ⇒ PH nhận quà bằng SĐT trước hay sau khi xác minh
+ *     đều thấy quà; không cần cột/bảng mới.
+ *  Chỉ đọc mã bộ quà — không trả SĐT, leadId hay dữ liệu cá nhân nào. Lỗi DB ⇒ nguồn 2 rỗng (fail-closed), nguồn 1 vẫn giữ. Không log PII.
+ */
+import "server-only";
+import { db } from "@/lib/db";
+import { phoneVariants } from "@/lib/phone";
+import { isDiscEnabled, isSucKhoeEnabled, isTuSachEnabled } from "@/lib/flags";
+import { maLoiAnToan } from "@/lib/disc/crm";
+import { boQuaDaNhan } from "@/lib/goc-gia-dinh/doc-the-qua";
+import { boQuaChoNguoiDaNhan } from "@/lib/goc-gia-dinh/cau-hinh";
+import { NGUON_QUA, type BoQua, type NguonQua } from "@/lib/goc-gia-dinh/hop-dong";
+import { gopQuyenKhoQua, nguonTuFamilyGifts, type QuyenKhoQua } from "./hop-dong";
+
+export const CO_TINH_NANG_QUA: Readonly<Record<NguonQua, () => boolean>> = { disc: isDiscEnabled, "suc-khoe": isSucKhoeEnabled, "tu-sach": isTuSachEnabled };
+
+/** Trần số lead cùng SĐT đọc (dữ liệu rác cũ có thể trùng số nhiều dòng). */
+const TRAN_LEAD = 20;
+
+/** Bộ quà kho đang bày được: cờ tính năng bật VÀ còn món sau cấu hình quản trị (phép «người đã nhận»). Lỗi cấu hình ⇒ null. */
+export async function boQuaTrongKho(): Promise<Partial<Record<NguonQua, BoQua>>> {
+  const kq: Partial<Record<NguonQua, BoQua>> = {};
+  await Promise.all(
+    NGUON_QUA.map(async (n) => {
+      if (!CO_TINH_NANG_QUA[n]()) return;
+      const bo = await boQuaChoNguoiDaNhan(n).catch(() => null);
+      if (bo && bo.mon.length > 0) kq[n] = bo;
+    }),
+  );
+  return kq;
+}
+
+/** Hai phép đọc DB của nguồn 2 — tiêm được để test. */
+export type DocTaiKhoanQua = {
+  timUser: (userId: string) => Promise<{ phone: string | null; phoneVerifiedAt: Date | null } | null>;
+  timQuaLead: (bienSdt: string[]) => Promise<string[][]>;
+};
+
+const docTaiKhoanDb: DocTaiKhoanQua = {
+  timUser: (userId) => db.user.findFirst({ where: { id: userId, deletedAt: null }, select: { phone: true, phoneVerifiedAt: true } }),
+  timQuaLead: async (bien) =>
+    (
+      await db.lead.findMany({
+        where: { phone: { in: bien }, deletedAt: null, NOT: { familyGifts: { isEmpty: true } } },
+        select: { familyGifts: true },
+        take: TRAN_LEAD,
+      })
+    ).map((l) => l.familyGifts),
+};
+
+/** Bộ quà theo TÀI KHOẢN (nguồn 2). SĐT chưa xác minh ⇒ không liên kết. Lỗi DB ⇒ rỗng (fail-closed). */
+export async function quaTheoTaiKhoan(userId: string, doc: DocTaiKhoanQua = docTaiKhoanDb): Promise<{ daXacMinhSdt: boolean; nguon: NguonQua[] }> {
+  try {
+    const u = await doc.timUser(userId);
+    if (!u?.phone || !u.phoneVerifiedAt) return { daXacMinhSdt: false, nguon: [] };
+    const bien = phoneVariants(u.phone);
+    if (bien.length === 0) return { daXacMinhSdt: true, nguon: [] };
+    return { daXacMinhSdt: true, nguon: nguonTuFamilyGifts((await doc.timQuaLead(bien)).flat()) };
+  } catch (e) {
+    console.error("[kho-qua] doc qua theo tai khoan:", maLoiAnToan(e));
+    return { daXacMinhSdt: false, nguon: [] };
+  }
+}
+
+/** Quyền kho của `userId` (lấy từ PHIÊN ở nơi gọi, không bao giờ từ URL/form). `bo` = kết quả `boQuaTrongKho()` nếu đã có. */
+export async function docQuyenKhoQua(userId: string, bo?: Partial<Record<NguonQua, BoQua>>): Promise<QuyenKhoQua> {
+  const [theQua, taiKhoan, dangBay] = await Promise.all([boQuaDaNhan().catch(() => [] as NguonQua[]), quaTheoTaiKhoan(userId), bo ?? boQuaTrongKho()]);
+  return {
+    duocCap: gopQuyenKhoQua({ theQua, taiKhoan: taiKhoan.nguon, dangMo: (n) => dangBay[n] !== undefined }),
+    daXacMinhSdt: taiKhoan.daXacMinhSdt,
+  };
+}
