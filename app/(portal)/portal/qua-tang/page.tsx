@@ -1,0 +1,36 @@
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { isDiscEnabled, isGocGiaDinhV2Enabled, isSucKhoeEnabled, isThuNhapThemEnabled, isTuSachEnabled } from "@/lib/flags";
+import { duongXacMinhSdt } from "@/lib/portal/kho-qua/hop-dong";
+import { getPortalContext } from "@/lib/portal/session";
+import { quaTangDangMo } from "@/lib/portal/qua-tang";
+import { docKhuyenMaiChoPhuHuynh, docMaCoSo } from "@/lib/portal/khuyen-mai-ph";
+import { QuaTangPage } from "@/components/portal/qua-tang-page";
+import { boQuaTrongKho, docQuyenKhoQua } from "@/lib/portal/kho-qua/quyen";
+import { dungKhoQua } from "@/lib/portal/kho-qua/danh-sach";
+
+export const dynamic = "force-dynamic"; // cờ đọc từ env lúc CHẠY (xem lib/flags.ts) — trang tĩnh sẽ bake giá trị lúc dựng.
+export const metadata = { title: "Quà tặng | Sata Robo", robots: { index: false } };
+
+// «Quà tặng» — hộp quà các tính năng miễn phí (DISC · Sức khỏe · Tủ sách …). Mở cho phụ huynh CÓ hoặc CHƯA có bé; hộp tắt hẳn khi mọi cờ tắt (404).
+// HF6 W5: kèm KHO QUÀ — đủ món catalog nhóm theo bộ, quyền = thẻ `sr_qua` ∪ quà theo SĐT đã xác minh (`lib/portal/kho-qua/quyen.ts`).
+// PH chưa có con (tự đăng ký): `getPortalContext` có thể null — kho KHÔNG phụ thuộc học viên.
+export default async function QuaTangRoute() {
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  if (session.user.role !== "PARENT") notFound();
+
+  const qua = quaTangDangMo({ disc: isDiscEnabled(), sucKhoe: isSucKhoeEnabled(), tuSach: isTuSachEnabled() });
+  if (qua.length === 0) notFound();
+
+  const userId = session.user.id;
+  const [ctx, bo] = await Promise.all([getPortalContext(), boQuaTrongKho()]);
+  const [khuyenMai, quyen, h] = await Promise.all([
+    docKhuyenMaiChoPhuHuynh(await docMaCoSo(ctx?.activeStudent?.centerId)).catch(() => []),
+    docQuyenKhoQua(userId, bo),
+    headers(),
+  ]);
+  const kho = await dungKhoQua({ bo, quyen, host: h.get("host") });
+  return <QuaTangPage qua={qua} soKhuyenMai={khuyenMai.length} coThuNhap={isThuNhapThemEnabled()} kho={kho} daXacMinhSdt={quyen.daXacMinhSdt} duongXacMinh={duongXacMinhSdt(isGocGiaDinhV2Enabled())} />;
+}

@@ -1,0 +1,2040 @@
+{
+  "ghiChu": "Bản THAM CHIẾU SEO của V2, chụp từ TEST lúc 30/11/2026 (audit/s7/seo-golden.mjs, GET/HEAD) — KHÔNG phải chuẩn tuyệt đối cho máy khác. Dùng làm danh sách route cần chụp và tham chiếu cho test thuần; cách so đúng là chụp TRƯỚC/SAU trên CÙNG một môi trường (xem README.md). Bộ so: lib/seo/seo-vang.ts; chụp lại: tests/seo-vang/chup.mjs.",
+  "golden": {
+    "sitemap": {
+      "status": 200,
+      "contentType": "application/xml",
+      "count": 114,
+      "urls": [
+        "https://satarobo.vn",
+        "https://satarobo.vn/cac-dieu-kien-va-han-che",
+        "https://satarobo.vn/chinh-sach",
+        "https://satarobo.vn/chinh-sach-bao-mat",
+        "https://satarobo.vn/chinh-sach-cham-dut-dich-vu",
+        "https://satarobo.vn/chinh-sach-gia",
+        "https://satarobo.vn/chinh-sach-giao-hang",
+        "https://satarobo.vn/chinh-sach-hoan-tra",
+        "https://satarobo.vn/chinh-sach-thanh-toan",
+        "https://satarobo.vn/dieu-khoan-su-dung",
+        "https://satarobo.vn/khoa-hoc",
+        "https://satarobo.vn/khoa-hoc/combo-sata1-sata2",
+        "https://satarobo.vn/khoa-hoc/laptrinhrobot",
+        "https://satarobo.vn/khoa-hoc/luyenthirobosim",
+        "https://satarobo.vn/khoa-hoc/sata1",
+        "https://satarobo.vn/khoa-hoc/sata2",
+        "https://satarobo.vn/khoa-hoc/sata3",
+        "https://satarobo.vn/khoa-hoc/sata4",
+        "https://satarobo.vn/khoa-hoc/sata5",
+        "https://satarobo.vn/khoa-hoc/sata6",
+        "https://satarobo.vn/khoa-hoc/sata7",
+        "https://satarobo.vn/khoa-hoc/sata8",
+        "https://satarobo.vn/lien-he",
+        "https://satarobo.vn/phuong-thuc-cung-cap-dich-vu",
+        "https://satarobo.vn/phuong-thuc-tiep-nhan-phan-anh",
+        "https://satarobo.vn/quyen-rieng-tu",
+        "https://satarobo.vn/quyen-va-nghia-vu-cac-ben",
+        "https://satarobo.vn/tin-tuc",
+        "https://satarobo.vn/tin-tuc/uat-tin-1",
+        "https://satarobo.vn/tin-tuc/uat-tin-10",
+        "https://satarobo.vn/tin-tuc/uat-tin-11",
+        "https://satarobo.vn/tin-tuc/uat-tin-12",
+        "https://satarobo.vn/tin-tuc/uat-tin-13",
+        "https://satarobo.vn/tin-tuc/uat-tin-14",
+        "https://satarobo.vn/tin-tuc/uat-tin-15",
+        "https://satarobo.vn/tin-tuc/uat-tin-16",
+        "https://satarobo.vn/tin-tuc/uat-tin-17",
+        "https://satarobo.vn/tin-tuc/uat-tin-19",
+        "https://satarobo.vn/tin-tuc/uat-tin-2",
+        "https://satarobo.vn/tin-tuc/uat-tin-21",
+        "https://satarobo.vn/tin-tuc/uat-tin-22",
+        "https://satarobo.vn/tin-tuc/uat-tin-23",
+        "https://satarobo.vn/tin-tuc/uat-tin-24",
+        "https://satarobo.vn/tin-tuc/uat-tin-25",
+        "https://satarobo.vn/tin-tuc/uat-tin-26",
+        "https://satarobo.vn/tin-tuc/uat-tin-27",
+        "https://satarobo.vn/tin-tuc/uat-tin-28",
+        "https://satarobo.vn/tin-tuc/uat-tin-3",
+        "https://satarobo.vn/tin-tuc/uat-tin-31",
+        "https://satarobo.vn/tin-tuc/uat-tin-32",
+        "https://satarobo.vn/tin-tuc/uat-tin-33",
+        "https://satarobo.vn/tin-tuc/uat-tin-35",
+        "https://satarobo.vn/tin-tuc/uat-tin-36",
+        "https://satarobo.vn/tin-tuc/uat-tin-38",
+        "https://satarobo.vn/tin-tuc/uat-tin-39",
+        "https://satarobo.vn/tin-tuc/uat-tin-4",
+        "https://satarobo.vn/tin-tuc/uat-tin-40",
+        "https://satarobo.vn/tin-tuc/uat-tin-41",
+        "https://satarobo.vn/tin-tuc/uat-tin-42",
+        "https://satarobo.vn/tin-tuc/uat-tin-43",
+        "https://satarobo.vn/tin-tuc/uat-tin-44",
+        "https://satarobo.vn/tin-tuc/uat-tin-45",
+        "https://satarobo.vn/tin-tuc/uat-tin-46",
+        "https://satarobo.vn/tin-tuc/uat-tin-47",
+        "https://satarobo.vn/tin-tuc/uat-tin-48",
+        "https://satarobo.vn/tin-tuc/uat-tin-49",
+        "https://satarobo.vn/tin-tuc/uat-tin-5",
+        "https://satarobo.vn/tin-tuc/uat-tin-50",
+        "https://satarobo.vn/tin-tuc/uat-tin-6",
+        "https://satarobo.vn/tin-tuc/uat-tin-7",
+        "https://satarobo.vn/tin-tuc/uat-tin-8",
+        "https://satarobo.vn/tin-tuc/uat-tin-9",
+        "https://satarobo.vn/tuyen-dung",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-1",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-11",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-12",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-13",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-14",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-16",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-17",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-18",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-19",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-2",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-21",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-22",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-23",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-24",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-26",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-27",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-28",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-29",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-3",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-31",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-32",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-33",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-34",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-36",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-37",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-38",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-39",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-4",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-41",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-42",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-43",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-44",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-46",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-47",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-48",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-49",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-6",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-7",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-8",
+        "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-9",
+        "https://satarobo.vn/ve-chung-toi"
+      ]
+    },
+    "robotsTxt": {
+      "status": 200,
+      "body": "User-Agent: *\nDisallow: /\n\n",
+      "note": "biến thể non-production"
+    },
+    "routes": {
+      "/": {
+        "status": 200,
+        "title": "Sata Robo — Học Viện Robotics & AI Đà Nẵng | Sata Robo",
+        "description": "Sata Robo - 2 cơ sở Robotics tại Đà Nẵng. Phần mềm Robosim - bắt buộc Cuộc thi 2026. Lớp ≤12 HV. Tặng buổi học thử 1-1 miễn phí. Ưu đãi khai giảng đến 25%.",
+        "canonical": "https://satarobo.vn",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn",
+        "jsonLdTypes": [
+          "EducationalOrganization",
+          "WebSite"
+        ],
+        "h1Count": 1
+      },
+      "/cac-dieu-kien-va-han-che": {
+        "status": 200,
+        "title": "Các điều kiện và hạn chế trong việc giao hàng và cung cấp dịch vụ | Sata Robo",
+        "description": "Các điều kiện và hạn chế khi Sata Robo cung cấp hàng hóa, dịch vụ: thời gian, phạm vi địa lý, số lượng và tính khả dụng.",
+        "canonical": "https://satarobo.vn/cac-dieu-kien-va-han-che",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/cac-dieu-kien-va-han-che",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach": {
+        "status": 200,
+        "title": "Chính sách của website | Sata Robo",
+        "description": "Toàn bộ chính sách áp dụng cho khách hàng khi giao dịch trên website satarobo.vn: bảo mật, giá, thanh toán, giao hàng, đổi trả, chấm dứt dịch vụ và quyền nghĩa vụ các bên.",
+        "canonical": "https://satarobo.vn/chinh-sach",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-bao-mat": {
+        "status": 200,
+        "title": "Chính sách Bảo mật | Sata Robo",
+        "description": "Chính sách bảo mật thông tin của Sata Robo — cách chúng tôi thu thập, sử dụng và bảo vệ dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân 91/2025 và Nghị định 356/2025/NĐ-CP.",
+        "canonical": "https://satarobo.vn/chinh-sach-bao-mat",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-bao-mat",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-cham-dut-dich-vu": {
+        "status": 200,
+        "title": "Chính sách chấm dứt dịch vụ và hoàn tiền | Sata Robo",
+        "description": "Các trường hợp chấm dứt khóa học, dịch vụ tại Sata Robo; mức hoàn trả học phí theo thời điểm rút học và quy trình xử lý.",
+        "canonical": "https://satarobo.vn/chinh-sach-cham-dut-dich-vu",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-cham-dut-dich-vu",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-gia": {
+        "status": 200,
+        "title": "Chính sách về giá | Sata Robo",
+        "description": "Cách Sata Robo niêm yết, áp dụng và điều chỉnh giá sản phẩm, dịch vụ — công khai, minh bạch theo quy định pháp luật.",
+        "canonical": "https://satarobo.vn/chinh-sach-gia",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-gia",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-giao-hang": {
+        "status": 200,
+        "title": "Chính sách giao hàng | Sata Robo",
+        "description": "Phạm vi giao hàng toàn quốc, đơn vị vận chuyển, phí và thời gian giao nhận của Sata Robo.",
+        "canonical": "https://satarobo.vn/chinh-sach-giao-hang",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-giao-hang",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-hoan-tra": {
+        "status": 200,
+        "title": "Chính sách đổi trả hàng và hoàn tiền | Sata Robo",
+        "description": "Điều kiện đổi trả hàng hóa, các trường hợp không áp dụng, chi phí hoàn trả và quy trình xử lý yêu cầu tại Sata Robo.",
+        "canonical": "https://satarobo.vn/chinh-sach-hoan-tra",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-hoan-tra",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/chinh-sach-thanh-toan": {
+        "status": 200,
+        "title": "Chính sách thanh toán | Sata Robo",
+        "description": "Các hình thức thanh toán được Sata Robo chấp nhận, biện pháp bảo mật thanh toán và cách xử lý sự cố giao dịch.",
+        "canonical": "https://satarobo.vn/chinh-sach-thanh-toan",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/chinh-sach-thanh-toan",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/dieu-khoan-su-dung": {
+        "status": 200,
+        "title": "Điều khoản Sử dụng | Sata Robo",
+        "description": "Điều khoản sử dụng website satarobo.vn — quyền và nghĩa vụ của người dùng khi truy cập dịch vụ Sata Robo.",
+        "canonical": "https://satarobo.vn/dieu-khoan-su-dung",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/dieu-khoan-su-dung",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/disc": {
+        "status": 200,
+        "title": "Khám phá DISC — Hiểu xu hướng hành vi của cả gia đình | Sata Robo | Sata Robo",
+        "description": "Bài khám phá DISC miễn phí giúp ba mẹ và con hiểu cách mỗi người thường phản ứng, giao tiếp và học hỏi. Không phải chẩn đoán tâm lý hay đánh giá năng lực.",
+        "canonical": "https://satarobo.vn/disc",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/disc",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/disc/bat-dau": {
+        "status": 200,
+        "title": "Làm bài khám phá DISC | Sata Robo | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": "noindex, nofollow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/disc/xac-minh-email": {
+        "status": 200,
+        "title": "Xác nhận email | Sata Robo | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": "noindex, nofollow, noarchive, nocache",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/doi-mat-khau": {
+        "status": 307,
+        "location": "/login"
+      },
+      "/goc-gia-dinh": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/goc-gia-dinh/qua/link-khong-dung": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/hoc-cu": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/khoa-hoc": {
+        "status": 200,
+        "title": "Khoá học Robotics cho trẻ lớp 1–8 tại Đà Nẵng | Sata Robo",
+        "description": "Khoá học Robotics & AI cho trẻ lớp 1–8 tại Đà Nẵng: chuyên sâu 48 buổi Sata3–Sata7, luyện thi RoboSim, Sata8 cam kết hoàn tiền. Lớp tối đa 12 bạn, học thử miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "CollectionPage",
+          "ItemList"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/combo-sata1-sata2": {
+        "status": 200,
+        "title": "Combo Sata1 + Sata2 – Full lộ trình luyện thi | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Combo Sata1 + Sata2: Lớp 3–8, 32 buổi · 48 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/combo-sata1-sata2",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/combo-sata1-sata2",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/khong-ton-tai-psv3": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/khoa-hoc/laptrinhrobot": {
+        "status": 200,
+        "title": "Lập trình Robot – Lộ trình 5 năm | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Lập trình Robot Lộ trình 5 năm: Lớp 1–8, 48 buổi/năm · 72 giờ/năm, học thử 1-1 miễn phí. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/laptrinhrobot",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/laptrinhrobot",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/luyenthirobosim": {
+        "status": 200,
+        "title": "Online · SataWorld – Luyện thi RoboSim Bảng R1 & R2 | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Online · SataWorld Luyện thi RoboSim Bảng R1 & R2: R1: lớp 3–5 · R2: lớp 6–9, 18 buổi · 9 giờ, học phí 490.000đ/bảng. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/luyenthirobosim",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/luyenthirobosim",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata1": {
+        "status": 200,
+        "title": "Sata1 – Robosim Master | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata1 Robosim Master: Lớp 3–8, 16 buổi · 24 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata1",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata1",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata2": {
+        "status": 200,
+        "title": "Sata2 – Đấu trường Robot | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata2 Đấu trường Robot: Lớp 3–8, 16 buổi · 24 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata2",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata2",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata3": {
+        "status": 200,
+        "title": "Sata3 – Ươm mầm tài năng | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata3 Ươm mầm tài năng: Lớp 1–2, 48 buổi · 72 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata3",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata3",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata4": {
+        "status": 200,
+        "title": "Sata4 – Bứt phá giới hạn | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata4 Bứt phá giới hạn: Lớp 3–4, 48 buổi · 72 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata4",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata4",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata5": {
+        "status": 200,
+        "title": "Sata5 – Khơi nguồn sáng tạo | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata5 Khơi nguồn sáng tạo: Lớp 5, 48 buổi · 72 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata5",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata5",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata6": {
+        "status": 200,
+        "title": "Sata6 – Chinh phục đấu trường | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata6 Chinh phục đấu trường: Lớp 6–7, 48 buổi · 72 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata6",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata6",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata7": {
+        "status": 200,
+        "title": "Sata7 – Chắp cánh tương lai | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata7 Chắp cánh tương lai: Lớp 8, 48 buổi · 72 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata7",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata7",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khoa-hoc/sata8": {
+        "status": 200,
+        "title": "Sata8 – Vé vàng chung kết | Khoá học Robotics Sata Robo Đà Nẵng",
+        "description": "Sata8 Vé vàng chung kết: Đã có nền tảng, 5 buổi · 7,5 giờ, học phí liên hệ trung tâm. Học thử 1-1 miễn phí.",
+        "canonical": "https://satarobo.vn/khoa-hoc/sata8",
+        "robotsMeta": "index, follow, max-image-preview:large",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/khoa-hoc/sata8",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "Course",
+          "EducationalOrganization",
+          "FAQPage"
+        ],
+        "h1Count": 1
+      },
+      "/khong-ton-tai-psv3": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/kich-hoat": {
+        "status": 200,
+        "title": "Kích hoạt tài khoản | Sata Robo",
+        "description": "Kích hoạt tài khoản phụ huynh Sata Robo bằng mã xác minh gửi qua Zalo hoặc email.",
+        "canonical": "https://satarobo.vn/kich-hoat",
+        "robotsMeta": "noindex, follow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/lien-he": {
+        "status": 200,
+        "title": "Liên hệ — Sata Robo Đà Nẵng | Sata Robo",
+        "description": "Liên hệ Sata Robo — Hotline 0837.312.860, email thongtin@satarobo.vn. 2 cơ sở tại Đà Nẵng.",
+        "canonical": "https://satarobo.vn/lien-he",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/lien-he",
+        "jsonLdTypes": [
+          "BreadcrumbList",
+          "ContactPage",
+          "LocalBusiness",
+          "LocalBusiness"
+        ],
+        "h1Count": 1
+      },
+      "/login": {
+        "status": 200,
+        "title": "Đăng nhập | Sata Robo",
+        "description": "Đăng nhập tài khoản Sata Robo để xem lịch học, tiến độ và học phí của con.",
+        "canonical": "https://satarobo.vn/login",
+        "robotsMeta": "noindex, follow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/phuong-thuc-cung-cap-dich-vu": {
+        "status": 200,
+        "title": "Phương thức cung cấp dịch vụ | Sata Robo",
+        "description": "Cách Sata Robo cung cấp dịch vụ: thiết bị, thời hạn sử dụng, tính năng chính và việc điều chỉnh dịch vụ đã đặt.",
+        "canonical": "https://satarobo.vn/phuong-thuc-cung-cap-dich-vu",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/phuong-thuc-cung-cap-dich-vu",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/phuong-thuc-tiep-nhan-phan-anh": {
+        "status": 200,
+        "title": "Phương thức tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại | Sata Robo",
+        "description": "Cách gửi phản ánh, yêu cầu, khiếu nại tới Sata Robo; trình tự xác minh và thời hạn giải quyết theo quy định.",
+        "canonical": "https://satarobo.vn/phuong-thuc-tiep-nhan-phan-anh",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/phuong-thuc-tiep-nhan-phan-anh",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/quen-mat-khau": {
+        "status": 200,
+        "title": "Quên mật khẩu | Sata Robo",
+        "description": "Nhận mã xác thực qua Zalo hoặc email để đặt lại mật khẩu tài khoản Sata Robo.",
+        "canonical": "https://satarobo.vn/quen-mat-khau",
+        "robotsMeta": "noindex, follow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/quyen-rieng-tu": {
+        "status": 200,
+        "title": "Trung tâm quyền riêng tư | Sata Robo | Sata Robo",
+        "description": "Quản lý cookie và dữ liệu cá nhân của bạn tại Sata Robo — xem, sửa, rút lại consent. Theo Nghị định 13/2023/NĐ-CP.",
+        "canonical": "https://satarobo.vn/quyen-rieng-tu",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/quyen-rieng-tu",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/quyen-va-nghia-vu-cac-ben": {
+        "status": 200,
+        "title": "Quyền và nghĩa vụ của các bên | Sata Robo",
+        "description": "Quyền và nghĩa vụ của Sata Robo và của khách hàng khi mua hàng hóa, dịch vụ trên website satarobo.vn.",
+        "canonical": "https://satarobo.vn/quyen-va-nghia-vu-cac-ben",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": null,
+        "ogUrl": "https://satarobo.vn/quyen-va-nghia-vu-cac-ben",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/suc-khoe": {
+        "status": 200,
+        "title": "Sức khỏe cả nhà — thăm dò miễn phí cho từng thành viên | Sata Robo | Sata Robo",
+        "description": "Thăm dò sức khỏe cơ bản cho từng thành viên trong gia đình (ăn uống, vận động, giấc ngủ, tinh thần), nhận gợi ý chăm sóc bản thân có ghi nguồn. Câu trả lời ở lại trên máy anh chị. Thông tin tham khảo, không thay thế bác sĩ.",
+        "canonical": "https://satarobo.vn/suc-khoe",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/suc-khoe",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/test-ui": {
+        "status": 200,
+        "title": "Sata Robo — UI Library Test | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": "noindex, nofollow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 1
+      },
+      "/test-ui/pub-3d": {
+        "status": 200,
+        "title": "Kiểm 3D — Sata Robo | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": "noindex, nofollow",
+        "googlebotMeta": null,
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/tin-tuc": {
+        "status": 200,
+        "title": "Tin tức & Sự kiện — Sata Robo | Sata Robo",
+        "description": "Cập nhật tin tức mới nhất từ Sata Robo — sự kiện, khoá học, ưu đãi và thông tin Cuộc thi Sáng tạo Robotics 2026.",
+        "canonical": "https://satarobo.vn/tin-tuc",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/category/doanh-nghiep": {
+        "status": 200,
+        "title": "Doanh nghiệp — Tin tức Sata Robo | Sata Robo",
+        "description": "Tổng hợp bài viết chủ đề Doanh nghiệp từ Sata Robo — Tin tức, kiến thức Robotics & STEM hữu ích.",
+        "canonical": "https://satarobo.vn/tin-tuc/category/doanh-nghiep",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/category/doanh-nghiep",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/category/giao-duc": {
+        "status": 200,
+        "title": "Giáo dục — Tin tức Sata Robo | Sata Robo",
+        "description": "Tổng hợp bài viết chủ đề Giáo dục từ Sata Robo — Tin tức, kiến thức Robotics & STEM hữu ích.",
+        "canonical": "https://satarobo.vn/tin-tuc/category/giao-duc",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/category/giao-duc",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/category/phu-huynh": {
+        "status": 200,
+        "title": "Phụ huynh — Tin tức Sata Robo | Sata Robo",
+        "description": "Tổng hợp bài viết chủ đề Phụ huynh từ Sata Robo — Tin tức, kiến thức Robotics & STEM hữu ích.",
+        "canonical": "https://satarobo.vn/tin-tuc/category/phu-huynh",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/category/phu-huynh",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/category/tin-tuc": {
+        "status": 200,
+        "title": "Tin tức — Tin tức Sata Robo | Sata Robo",
+        "description": "Tổng hợp bài viết chủ đề Tin tức từ Sata Robo — Tin tức, kiến thức Robotics & STEM hữu ích.",
+        "canonical": "https://satarobo.vn/tin-tuc/category/tin-tuc",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/category/tin-tuc",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/khong-ton-tai-psv3": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/tin-tuc/uat-tin-1": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-1",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-1",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-10": {
+        "status": 200,
+        "title": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 2) | Sata Robo",
+        "description": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-10",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-10",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-11": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 2) | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-11",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-11",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-12": {
+        "status": 200,
+        "title": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 2) | Sata Robo",
+        "description": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-12",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-12",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-13": {
+        "status": 200,
+        "title": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 2) | Sata Robo",
+        "description": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-13",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-13",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-14": {
+        "status": 200,
+        "title": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 2) | Sata Robo",
+        "description": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-14",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-14",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-15": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 2) | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-15",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-15",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-16": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 2) | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-16",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-16",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-17": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 3) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-17",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-17",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-19": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 3) | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-19",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-19",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-2": {
+        "status": 200,
+        "title": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố | Sata Robo",
+        "description": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-2",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-2",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-21": {
+        "status": 200,
+        "title": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 3) | Sata Robo",
+        "description": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-21",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-21",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-22": {
+        "status": 200,
+        "title": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 3) | Sata Robo",
+        "description": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-22",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-22",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-23": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 3) | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-23",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-23",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-24": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 3) | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 3). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-24",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-24",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-25": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 4) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-25",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-25",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-26": {
+        "status": 200,
+        "title": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 4) | Sata Robo",
+        "description": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-26",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-26",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-27": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 4) | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-27",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-27",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-28": {
+        "status": 200,
+        "title": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 4) | Sata Robo",
+        "description": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-28",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-28",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-3": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-3",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-3",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-31": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 4) | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-31",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-31",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-32": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 4) | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 4). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-32",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-32",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-33": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 5) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-33",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-33",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-35": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 5) | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-35",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-35",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-36": {
+        "status": 200,
+        "title": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 5) | Sata Robo",
+        "description": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-36",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-36",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-38": {
+        "status": 200,
+        "title": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 5) | Sata Robo",
+        "description": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-38",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-38",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-39": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 5) | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-39",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-39",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-4": {
+        "status": 200,
+        "title": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng | Sata Robo",
+        "description": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-4",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-4",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-40": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 5) | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 5). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-40",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-40",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-41": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 6) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-41",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-41",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-42": {
+        "status": 200,
+        "title": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 6) | Sata Robo",
+        "description": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-42",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-42",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-43": {
+        "status": 200,
+        "title": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 6) | Sata Robo",
+        "description": "5 lý do nên cho trẻ học lập trình robot từ tiểu học (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-43",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-43",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-44": {
+        "status": 200,
+        "title": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 6) | Sata Robo",
+        "description": "Ngày hội Robot: sân chơi cho hơn 200 em nhỏ Đà Nẵng (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-44",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-44",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-45": {
+        "status": 200,
+        "title": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 6) | Sata Robo",
+        "description": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-45",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-45",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-46": {
+        "status": 200,
+        "title": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 6) | Sata Robo",
+        "description": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-46",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-46",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-47": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 6) | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới? (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-47",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-47",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-48": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 6) | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm (phần 6). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-48",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-48",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-49": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 7) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 7). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-49",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-49",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-5": {
+        "status": 200,
+        "title": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM | Sata Robo",
+        "description": "Hướng dẫn phụ huynh đồng hành cùng con khi học STEM. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-5",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-5",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-50": {
+        "status": 200,
+        "title": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 7) | Sata Robo",
+        "description": "Học viên Sata Robo đạt giải Nhì cuộc thi RoboSim thành phố (phần 7). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-50",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-50",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-6": {
+        "status": 200,
+        "title": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi | Sata Robo",
+        "description": "Sata Robo hợp tác cùng trường tiểu học Nguyễn Văn Trỗi. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-6",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-6",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-7": {
+        "status": 200,
+        "title": "Bộ học cụ ZM Robo Explorer có gì mới? | Sata Robo",
+        "description": "Bộ học cụ ZM Robo Explorer có gì mới?. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-7",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-7",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-8": {
+        "status": 200,
+        "title": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm | Sata Robo",
+        "description": "Câu chuyện của bé Minh Khang: từ nhút nhát đến đội trưởng nhóm. Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-8",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-8",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tin-tuc/uat-tin-9": {
+        "status": 200,
+        "title": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 2) | Sata Robo",
+        "description": "Sata Robo khai giảng khoá Sata 2 tại cơ sở Hoàng Diệu (phần 2). Bài viết dữ liệu UAT phục vụ nghiệm thu.",
+        "canonical": "https://satarobo.vn/tin-tuc/uat-tin-9",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tin-tuc/uat-tin-9",
+        "jsonLdTypes": [
+          "BlogPosting",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tu-sach": {
+        "status": 200,
+        "title": "Tủ sách gia đình — 20 ebook miễn phí và sách giáo khoa lớp 1–12 | Sata Robo | Sata Robo",
+        "description": "20 ebook do Ban Đào tạo Sata Robo biên soạn cho phụ huynh (tư duy, kỹ năng sống, gia đình, học tập, STEM) cùng sách giáo khoa lớp 1–12. Đọc trực tuyến miễn phí; muốn tải về thì để lại thông tin một lần.",
+        "canonical": "https://satarobo.vn/tu-sach",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tu-sach",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung": {
+        "status": 200,
+        "title": "Tuyển dụng — Cơ hội nghề nghiệp tại Sata Robo | Sata Robo",
+        "description": "Sata Robo tuyển dụng giáo viên Robotics, Tư vấn tuyển sinh, Kế toán, Marketing, Telesales tại Đà Nẵng. Lương cạnh tranh, đào tạo bài bản.",
+        "canonical": "https://satarobo.vn/tuyen-dung",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/khong-ton-tai-psv3": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/tuyen-dung/uat-tuyen-dung-1": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-1",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-1",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-11": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 2 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-11",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-11",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-12": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 2 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-12",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-12",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-13": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 3 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-13",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-13",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-14": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 3 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-14",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-14",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-16": {
+        "status": 200,
+        "title": "Nhân viên marketing — đợt 3 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-16",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-16",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-17": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 3 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-17",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-17",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-18": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 3 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-18",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-18",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-19": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 4 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-19",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-19",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-2": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-2",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-2",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-21": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh — đợt 4 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-21",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-21",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-22": {
+        "status": 200,
+        "title": "Nhân viên marketing — đợt 4 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-22",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-22",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-23": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 4 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-23",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-23",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-24": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 4 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-24",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-24",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-26": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 5 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-26",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-26",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-27": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh — đợt 5 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-27",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-27",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-28": {
+        "status": 200,
+        "title": "Nhân viên marketing — đợt 5 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-28",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-28",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-29": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 5 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-29",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-29",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-3": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-3",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-3",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-31": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 6 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-31",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-31",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-32": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 6 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-32",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-32",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-33": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh — đợt 6 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-33",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-33",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-34": {
+        "status": 200,
+        "title": "Nhân viên marketing — đợt 6 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-34",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-34",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-36": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 6 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-36",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-36",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-37": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 7 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-37",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-37",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-38": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 7 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-38",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-38",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-39": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh — đợt 7 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-39",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-39",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-4": {
+        "status": 200,
+        "title": "Nhân viên marketing | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-4",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-4",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-41": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 7 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-41",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-41",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-42": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 7 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-42",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-42",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-43": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 8 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-43",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-43",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-44": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 8 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-44",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-44",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-46": {
+        "status": 200,
+        "title": "Nhân viên marketing — đợt 8 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Lên nội dung mạng xã hội, phối hợp chạy quảng cáo. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-46",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-46",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-47": {
+        "status": 200,
+        "title": "Kế toán tổng hợp — đợt 8 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Theo dõi thu chi, công nợ học phí. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-47",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-47",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-48": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở — đợt 8 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-48",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-48",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-49": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 9 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-49",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-49",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-6": {
+        "status": 200,
+        "title": "Giáo vụ cơ sở | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Xếp lớp, theo dõi điểm danh, chăm sóc học viên. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-6",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-6",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-7": {
+        "status": 200,
+        "title": "Giáo viên Robotics (toàn thời gian) — đợt 2 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Đứng lớp Sata 1–4, soạn giáo án theo giáo trình có sẵn. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-7",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-7",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-8": {
+        "status": 200,
+        "title": "Trợ giảng bán thời gian — đợt 2 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Hỗ trợ giáo viên trong buổi học, chuẩn bị học cụ. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-8",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-8",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/tuyen-dung/uat-tuyen-dung-9": {
+        "status": 200,
+        "title": "Tư vấn tuyển sinh — đợt 2 | Tuyển dụng Sata Robo | Sata Robo",
+        "description": "Chăm sóc phụ huynh, tư vấn lộ trình học cho con. Quyền lợi: lương thoả thuận, đào tạo nội bộ, môi trường trẻ.",
+        "canonical": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-9",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/tuyen-dung/uat-tuyen-dung-9",
+        "jsonLdTypes": [
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/ve-chung-toi": {
+        "status": 200,
+        "title": "Câu chuyện thương hiệu Sata Robo | Tầm nhìn, Sứ mệnh, Giá trị cốt lõi | Sata Robo",
+        "description": "Trung tâm đào tạo STEM – Lập trình Robotics & AI – Sata Robo. Khơi nguồn sáng tạo, chắp cánh tương lai.",
+        "canonical": "https://satarobo.vn/ve-chung-toi",
+        "robotsMeta": "index, follow",
+        "googlebotMeta": "index, follow",
+        "ogUrl": "https://satarobo.vn/ve-chung-toi",
+        "jsonLdTypes": [
+          "AboutPage",
+          "BreadcrumbList"
+        ],
+        "h1Count": 1
+      },
+      "/vinh-danh": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      },
+      "/vinh-danh/tat-ca": {
+        "status": 404,
+        "title": "Không tìm thấy trang | Sata Robo",
+        "description": "Sata Robo cung cấp các khóa học Lập trình Robot, Luyện thi RoboSim và giải pháp STEM toàn diện cho học sinh lớp 1-8 tại Đà Nẵng.",
+        "canonical": null,
+        "robotsMeta": [
+          "noindex",
+          "index, follow"
+        ],
+        "googlebotMeta": "index, follow",
+        "ogUrl": null,
+        "jsonLdTypes": [],
+        "h1Count": 0
+      }
+    },
+    "routesFoundByLink": [],
+    "legacySlugRedirectsMeasured": {
+      "/khoa-hoc/sp1": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc/luyenthirobosim"
+      },
+      "/khoa-hoc/sp2": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc/laptrinhrobot"
+      },
+      "/khoa-hoc/sp3": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc"
+      },
+      "/khoa-hoc/sp4": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc"
+      },
+      "/khoa-hoc/lap-trinh-robot": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc/laptrinhrobot"
+      },
+      "/khoa-hoc/luyen-thi-robosim": {
+        "get": 308,
+        "head": 308,
+        "location": "/khoa-hoc/luyenthirobosim"
+      },
+      "/tin-tuc/sata-inno-school-giai-phap-stem-truong-hoc": {
+        "get": 308,
+        "head": 308,
+        "location": "/tin-tuc"
+      },
+      "/tin-tuc/satago-du-lich-giao-duc-stem": {
+        "get": 308,
+        "head": 308,
+        "location": "/tin-tuc"
+      }
+    }
+  }
+}
