@@ -1,0 +1,587 @@
+{
+ "1433": {
+  "a0": {
+   "ca": 243,
+   "tep": {
+    "_setup.spec.ts": {
+     "phut": 0.466,
+     "ca": 4
+    },
+    "activate-by-phone.spec.ts": {
+     "phut": 1.639,
+     "ca": 5
+    },
+    "affiliate-375.spec.ts": {
+     "phut": 0.93,
+     "ca": 6
+    },
+    "affiliate-cong-doi-tac.spec.ts": {
+     "phut": 1.223,
+     "ca": 8
+    },
+    "audit-freeze-legacy.spec.ts": {
+     "phut": 0.146,
+     "ca": 4
+    },
+    "audit.spec.ts": {
+     "phut": 0.343,
+     "ca": 10
+    },
+    "auth-bo-cuc.spec.ts": {
+     "phut": 0.181,
+     "ca": 1
+    },
+    "bang-cuon-ngang.spec.ts": {
+     "phut": 0.487,
+     "ca": 2
+    },
+    "can-integration.spec.ts": {
+     "phut": 0.135,
+     "ca": 4
+    },
+    "class-roster-actions.spec.ts": {
+     "phut": 0.653,
+     "ca": 2
+    },
+    "dang-nhap-gioi-han.spec.ts": {
+     "phut": 0,
+     "ca": 1
+    },
+    "dang-nhap-khong-js.spec.ts": {
+     "phut": 0.197,
+     "ca": 5
+    },
+    "doi-mat-khau.spec.ts": {
+     "phut": 0.416,
+     "ca": 1
+    },
+    "domain-event.spec.ts": {
+     "phut": 0.002,
+     "ca": 7
+    },
+    "duyet-tren-dien-thoai.spec.ts": {
+     "phut": 0.947,
+     "ca": 5
+    },
+    "employee-assignment.spec.ts": {
+     "phut": 0.356,
+     "ca": 11
+    },
+    "forgot-password.spec.ts": {
+     "phut": 1.984,
+     "ca": 6
+    },
+    "hai-nut-qr-the-pos.spec.ts": {
+     "phut": 1.083,
+     "ca": 4
+    },
+    "lead-lan-nhap-gan-nhat.spec.ts": {
+     "phut": 0.568,
+     "ca": 2
+    },
+    "login-identifier.spec.ts": {
+     "phut": 1.073,
+     "ca": 5
+    },
+    "man-don-hang.spec.ts": {
+     "phut": 2.352,
+     "ca": 10
+    },
+    "may-pos-o-co-so.spec.ts": {
+     "phut": 3.905,
+     "ca": 16
+    },
+    "nhap-khach-nguon-responsive.spec.ts": {
+     "phut": 1.064,
+     "ca": 8
+    },
+    "orgunit-dual-write.spec.ts": {
+     "phut": 0.599,
+     "ca": 16
+    },
+    "orgunit-path.spec.ts": {
+     "phut": 0.475,
+     "ca": 16
+    },
+    "orgunit.spec.ts": {
+     "phut": 0.363,
+     "ca": 12
+    },
+    "permission-grant.spec.ts": {
+     "phut": 0.153,
+     "ca": 4
+    },
+    "permission-registry.spec.ts": {
+     "phut": 0.174,
+     "ca": 4
+    },
+    "phan-cong-gop.spec.ts": {
+     "phut": 1.197,
+     "ca": 14
+    },
+    "rbac.spec.ts": {
+     "phut": 0.74,
+     "ca": 14
+    },
+    "scoped-db-select.spec.ts": {
+     "phut": 0.221,
+     "ca": 5
+    },
+    "scoped-db.spec.ts": {
+     "phut": 0.436,
+     "ca": 11
+    },
+    "seed-roles-atomic.spec.ts": {
+     "phut": 0.148,
+     "ca": 4
+    },
+    "thu-tien-theo-con.spec.ts": {
+     "phut": 0.922,
+     "ca": 5
+    },
+    "user-group-ts02.spec.ts": {
+     "phut": 0.155,
+     "ca": 4
+    },
+    "zalo-token-lock.spec.ts": {
+     "phut": 0,
+     "ca": 3
+    },
+    "zalocrm-gate.spec.ts": {
+     "phut": 0.307,
+     "ca": 4
+    }
+   }
+  },
+  "elearning": {
+   "ca": 585,
+   "tep": {
+    "b11-soan.spec.ts": {
+     "phut": 0.237,
+     "ca": 5
+    },
+    "bao-cao-r4.spec.ts": {
+     "phut": 0.523,
+     "ca": 8
+    },
+    "bao-cao-r5.spec.ts": {
+     "phut": 0.61,
+     "ca": 6
+    },
+    "bao-cao-r7.spec.ts": {
+     "phut": 0.489,
+     "ca": 6
+    },
+    "cau-so.spec.ts": {
+     "phut": 0.457,
+     "ca": 9
+    },
+    "cham-bai-tap.spec.ts": {
+     "phut": 0.526,
+     "ca": 10
+    },
+    "cham-thi.spec.ts": {
+     "phut": 0.532,
+     "ca": 12
+    },
+    "chung-nhan-mau.spec.ts": {
+     "phut": 0.509,
+     "ca": 6
+    },
+    "chung-nhan-tab.spec.ts": {
+     "phut": 0.531,
+     "ca": 4
+    },
+    "de-thi.spec.ts": {
+     "phut": 0.522,
+     "ca": 10
+    },
+    "employee-gate.spec.ts": {
+     "phut": 0.264,
+     "ca": 2
+    },
+    "host-routing.spec.ts": {
+     "phut": 0.051,
+     "ca": 3
+    },
+    "huong-dan.spec.ts": {
+     "phut": 0.86,
+     "ca": 15
+    },
+    "kho-cau-hoi.spec.ts": {
+     "phut": 0.552,
+     "ca": 14
+    },
+    "khung-cham.spec.ts": {
+     "phut": 0.551,
+     "ca": 16
+    },
+    "khung-dieu-huong.spec.ts": {
+     "phut": 0.229,
+     "ca": 6
+    },
+    "khung-hai-vai.spec.ts": {
+     "phut": 0.389,
+     "ca": 14
+    },
+    "muc-danh-gia.spec.ts": {
+     "phut": 0.528,
+     "ca": 10
+    },
+    "nen-giao-dien.spec.ts": {
+     "phut": 0.413,
+     "ca": 32
+    },
+    "nghiem-thu-dot-1.spec.ts": {
+     "phut": 0,
+     "ca": 45
+    },
+    "nguoi-hoc.spec.ts": {
+     "phut": 0.64,
+     "ca": 14
+    },
+    "nv-p2.spec.ts": {
+     "phut": 1.654,
+     "ca": 132
+    },
+    "nv-p3.spec.ts": {
+     "phut": 0.519,
+     "ca": 24
+    },
+    "nv-p4.spec.ts": {
+     "phut": 0.659,
+     "ca": 36
+    },
+    "online-nhap.spec.ts": {
+     "phut": 0.542,
+     "ca": 8
+    },
+    "online-qo-v95.spec.ts": {
+     "phut": 1.707,
+     "ca": 10
+    },
+    "online-qo.spec.ts": {
+     "phut": 0.654,
+     "ca": 16
+    },
+    "qt-p5a.spec.ts": {
+     "phut": 1.175,
+     "ca": 60
+    },
+    "sau-vai.spec.ts": {
+     "phut": 1.033,
+     "ca": 2
+    },
+    "tu-dong-hoa.spec.ts": {
+     "phut": 0.559,
+     "ca": 6
+    },
+    "visual-audit.spec.ts": {
+     "phut": 0,
+     "ca": 7
+    },
+    "vong-hoc.spec.ts": {
+     "phut": 1.064,
+     "ca": 28
+    },
+    "xuyen-phien.spec.ts": {
+     "phut": 4.606,
+     "ca": 9
+    }
+   }
+  }
+ },
+ "1434": {
+  "a0": {
+   "ca": 243,
+   "tep": {
+    "_setup.spec.ts": {
+     "phut": 0.491,
+     "ca": 4
+    },
+    "activate-by-phone.spec.ts": {
+     "phut": 1.445,
+     "ca": 5
+    },
+    "affiliate-375.spec.ts": {
+     "phut": 0.681,
+     "ca": 6
+    },
+    "affiliate-cong-doi-tac.spec.ts": {
+     "phut": 1.102,
+     "ca": 8
+    },
+    "audit-freeze-legacy.spec.ts": {
+     "phut": 0.066,
+     "ca": 4
+    },
+    "audit.spec.ts": {
+     "phut": 0.357,
+     "ca": 10
+    },
+    "auth-bo-cuc.spec.ts": {
+     "phut": 0.115,
+     "ca": 1
+    },
+    "bang-cuon-ngang.spec.ts": {
+     "phut": 0.282,
+     "ca": 2
+    },
+    "can-integration.spec.ts": {
+     "phut": 0.132,
+     "ca": 4
+    },
+    "class-roster-actions.spec.ts": {
+     "phut": 0.581,
+     "ca": 2
+    },
+    "dang-nhap-gioi-han.spec.ts": {
+     "phut": 0,
+     "ca": 1
+    },
+    "dang-nhap-khong-js.spec.ts": {
+     "phut": 0.181,
+     "ca": 5
+    },
+    "doi-mat-khau.spec.ts": {
+     "phut": 0.222,
+     "ca": 1
+    },
+    "domain-event.spec.ts": {
+     "phut": 0.002,
+     "ca": 7
+    },
+    "duyet-tren-dien-thoai.spec.ts": {
+     "phut": 0.573,
+     "ca": 5
+    },
+    "employee-assignment.spec.ts": {
+     "phut": 0.146,
+     "ca": 11
+    },
+    "forgot-password.spec.ts": {
+     "phut": 1.747,
+     "ca": 6
+    },
+    "hai-nut-qr-the-pos.spec.ts": {
+     "phut": 0.671,
+     "ca": 4
+    },
+    "lead-lan-nhap-gan-nhat.spec.ts": {
+     "phut": 0.31,
+     "ca": 2
+    },
+    "login-identifier.spec.ts": {
+     "phut": 1.044,
+     "ca": 5
+    },
+    "man-don-hang.spec.ts": {
+     "phut": 1.455,
+     "ca": 10
+    },
+    "may-pos-o-co-so.spec.ts": {
+     "phut": 3.338,
+     "ca": 16
+    },
+    "nhap-khach-nguon-responsive.spec.ts": {
+     "phut": 0.806,
+     "ca": 8
+    },
+    "orgunit-dual-write.spec.ts": {
+     "phut": 0.228,
+     "ca": 16
+    },
+    "orgunit-path.spec.ts": {
+     "phut": 0.213,
+     "ca": 16
+    },
+    "orgunit.spec.ts": {
+     "phut": 0.345,
+     "ca": 12
+    },
+    "permission-grant.spec.ts": {
+     "phut": 0.078,
+     "ca": 4
+    },
+    "permission-registry.spec.ts": {
+     "phut": 0.16,
+     "ca": 4
+    },
+    "phan-cong-gop.spec.ts": {
+     "phut": 0.993,
+     "ca": 14
+    },
+    "rbac.spec.ts": {
+     "phut": 0.423,
+     "ca": 14
+    },
+    "scoped-db-select.spec.ts": {
+     "phut": 0.158,
+     "ca": 5
+    },
+    "scoped-db.spec.ts": {
+     "phut": 0.358,
+     "ca": 11
+    },
+    "seed-roles-atomic.spec.ts": {
+     "phut": 0.063,
+     "ca": 4
+    },
+    "thu-tien-theo-con.spec.ts": {
+     "phut": 0.79,
+     "ca": 5
+    },
+    "user-group-ts02.spec.ts": {
+     "phut": 0.134,
+     "ca": 4
+    },
+    "zalo-token-lock.spec.ts": {
+     "phut": 0.001,
+     "ca": 3
+    },
+    "zalocrm-gate.spec.ts": {
+     "phut": 0.307,
+     "ca": 4
+    }
+   }
+  },
+  "elearning": {
+   "ca": 585,
+   "tep": {
+    "b11-soan.spec.ts": {
+     "phut": 0.257,
+     "ca": 5
+    },
+    "bao-cao-r4.spec.ts": {
+     "phut": 0.605,
+     "ca": 8
+    },
+    "bao-cao-r5.spec.ts": {
+     "phut": 0.466,
+     "ca": 6
+    },
+    "bao-cao-r7.spec.ts": {
+     "phut": 0.863,
+     "ca": 6
+    },
+    "cau-so.spec.ts": {
+     "phut": 0.531,
+     "ca": 9
+    },
+    "cham-bai-tap.spec.ts": {
+     "phut": 0.861,
+     "ca": 10
+    },
+    "cham-thi.spec.ts": {
+     "phut": 0.559,
+     "ca": 12
+    },
+    "chung-nhan-mau.spec.ts": {
+     "phut": 0.541,
+     "ca": 6
+    },
+    "chung-nhan-tab.spec.ts": {
+     "phut": 0.479,
+     "ca": 4
+    },
+    "de-thi.spec.ts": {
+     "phut": 0.796,
+     "ca": 10
+    },
+    "employee-gate.spec.ts": {
+     "phut": 0.402,
+     "ca": 2
+    },
+    "host-routing.spec.ts": {
+     "phut": 0.043,
+     "ca": 3
+    },
+    "huong-dan.spec.ts": {
+     "phut": 0.891,
+     "ca": 15
+    },
+    "kho-cau-hoi.spec.ts": {
+     "phut": 0.86,
+     "ca": 14
+    },
+    "khung-cham.spec.ts": {
+     "phut": 0.546,
+     "ca": 16
+    },
+    "khung-dieu-huong.spec.ts": {
+     "phut": 0.234,
+     "ca": 6
+    },
+    "khung-hai-vai.spec.ts": {
+     "phut": 0.531,
+     "ca": 14
+    },
+    "muc-danh-gia.spec.ts": {
+     "phut": 0.543,
+     "ca": 10
+    },
+    "nen-giao-dien.spec.ts": {
+     "phut": 0.379,
+     "ca": 32
+    },
+    "nghiem-thu-dot-1.spec.ts": {
+     "phut": 0,
+     "ca": 45
+    },
+    "nguoi-hoc.spec.ts": {
+     "phut": 0.64,
+     "ca": 14
+    },
+    "nv-p2.spec.ts": {
+     "phut": 2.476,
+     "ca": 132
+    },
+    "nv-p3.spec.ts": {
+     "phut": 0.765,
+     "ca": 24
+    },
+    "nv-p4.spec.ts": {
+     "phut": 1.085,
+     "ca": 36
+    },
+    "online-nhap.spec.ts": {
+     "phut": 0.581,
+     "ca": 8
+    },
+    "online-qo-v95.spec.ts": {
+     "phut": 1.601,
+     "ca": 10
+    },
+    "online-qo.spec.ts": {
+     "phut": 0.648,
+     "ca": 16
+    },
+    "qt-p5a.spec.ts": {
+     "phut": 1.152,
+     "ca": 60
+    },
+    "sau-vai.spec.ts": {
+     "phut": 1.768,
+     "ca": 2
+    },
+    "tu-dong-hoa.spec.ts": {
+     "phut": 0.814,
+     "ca": 6
+    },
+    "visual-audit.spec.ts": {
+     "phut": 0.001,
+     "ca": 7
+    },
+    "vong-hoc.spec.ts": {
+     "phut": 1.383,
+     "ca": 28
+    },
+    "xuyen-phien.spec.ts": {
+     "phut": 4.847,
+     "ca": 9
+    }
+   }
+  }
+ },
+ "_nguon": "Thời gian (phút) và số ca mỗi tệp spec, đo từ log job E2E của 2 lượt CI gương (docs/ci-v2/do/do-tep.mjs). #1434 = run 47546820928 (HEAD 6b43b27e9, 05/12 17:16Z); #1433 = run 47500692918 (HEAD 39dc5ad42, 05/12 08:45Z)."
+}

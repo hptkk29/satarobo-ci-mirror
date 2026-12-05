@@ -1,0 +1,208 @@
+/* PS-v3 — khu «Tuyển dụng» (Figma 225:274062 danh sách, 225:274539 chi tiết). Chỉ biến `--pub-*`. Tiền tố `pub-td-`. */
+
+.page .pub3 .pub-td-h1 { margin: 0; color: var(--pub-ink); white-space: pre-line; overflow-wrap: anywhere; }
+.page .pub3 .pub-td-mo-ta { max-width: 560px; color: var(--pub-ink-2); }
+.page .pub3 .pub-td-nut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pub-space-3); }
+.page .pub3 .pub-td-the { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: var(--pub-btn-radius); background: var(--pub-cta-soft); color: var(--pub-cta-ink); font-weight: 600; }
+.page .pub3 .pub-td-the-ds { display: flex; flex-wrap: wrap; gap: var(--pub-space-2); margin: 0; }
+.page .pub3 .pub-td-ct-dau .pub-td-h1 { text-transform: uppercase; }
+
+/* ── Hero danh sách ────────────────────────────────────────────────────────── */
+.page .pub3 .pub-td-hero-luoi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pub-space-12); align-items: center; }
+.page .pub3 .pub-td-hero-chu { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-5); }
+.page .pub3 .pub-td-hero-anh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: auto auto; gap: var(--pub-space-4); }
+.page .pub3 .pub-td-anh { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.page .pub3 .pub-td-anh figcaption,
+.page .pub3 .pub-td-ngay-anh figcaption { color: var(--pub-muted); }
+.page .pub3 .pub-td-anh--0 { grid-row: 1 / span 2; }
+.page .pub3 .pub-td-anh--0 .pub-khung { aspect-ratio: 4 / 3.6; }
+.page .pub3 .pub-td-anh--1 .pub-khung,
+.page .pub3 .pub-td-anh--2 .pub-khung { aspect-ratio: 1 / 1; }
+
+/* ── Làm việc ở đây thế nào / cách ứng tuyển ───────────────────────────────── */
+.page .pub3 .pub-td-ly-do-luoi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pub-space-12); align-items: start; }
+.page .pub3 .pub-td-ly-do-tieu { white-space: pre-line; color: var(--pub-ink); }
+.page .pub3 .pub-td-ly-do-ds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--pub-ink); }
+.page .pub3 .pub-td-ly-do-dong { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pub-space-4); align-items: center; padding: var(--pub-space-4) 0; border-bottom: 1px solid var(--pub-line); }
+.page .pub3 .pub-td-ly-do-dong h3 { margin: 0; font-family: var(--v3-font-tieu-de); color: var(--pub-ink); }
+.page .pub3 .pub-td-ly-do-dong p { margin: 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-td-cach { background: var(--pub-surface-2); }
+.page .pub3 .pub-td-cach-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pub-space-8); margin: var(--pub-space-8) 0 0; padding: 0; list-style: none; counter-reset: pub-td-buoc; }
+.page .pub3 .pub-td-cach-ds--ct { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--pub-space-4); margin-top: var(--pub-space-4); }
+.page .pub3 .pub-td-cach-buoc { display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .pub3 .pub-td-cach-buoc h3,
+.page .pub3 .pub-td-cach-buoc p { margin: 0; }
+.page .pub3 .pub-td-cach-buoc p { color: var(--pub-ink-2); }
+.page .pub3 .pub-td-so { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--pub-btn-radius); background: var(--pub-ink); color: var(--pub-surface); }
+
+/* ── Danh sách vị trí + bộ lọc CSS ─────────────────────────────────────────── */
+.page .pub3 .pub-td-dem { margin: var(--pub-space-2) 0 0; color: var(--pub-muted); }
+.page .pub3 .pub-td-bang { margin-top: var(--pub-space-6); }
+.page .pub3 .pub-td-loc { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--pub-space-3); padding-bottom: var(--pub-space-4); }
+.page .pub3 .pub-td-loc-nhom { display: flex; flex-wrap: wrap; gap: var(--pub-space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.page .pub3 .pub-td-an-nhan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page .pub3 .pub-td-chip-bao { display: inline-flex; }
+.page .pub3 .pub-td-radio { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.page .pub3 .pub-td-chip { display: inline-flex; align-items: center; min-height: var(--pub-touch-min); padding: 0 var(--pub-space-4); border: 1px solid var(--pub-line-strong); border-radius: var(--pub-btn-radius); background: var(--pub-surface); color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-td-chip:hover { border-color: var(--pub-ink); }
+.page .pub3 .pub-td-radio:checked + .pub-td-chip,
+.page .pub3 .pub-td-radio:checked + .pub-td-chip-bao,
+.page .pub3 .pub-td-chip-bao .pub-td-radio:checked + .pub-td-chip { background: var(--pub-ink); border-color: var(--pub-ink); color: var(--pub-surface); }
+.page .pub3 .pub-td-radio:focus-visible + .pub-td-chip { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-td-viec-ds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--pub-ink); }
+.page .pub3 .pub-td-viec { border-bottom: 1px solid var(--pub-line); }
+.page .pub3 .pub-td-viec-lk { display: flex; align-items: center; justify-content: space-between; gap: var(--pub-space-6); padding: var(--pub-space-6) var(--pub-space-4); color: var(--pub-ink); }
+.page .pub3 .pub-td-viec-lk:hover { background: var(--pub-surface-2); }
+.page .pub3 .pub-td-viec-lk:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: -2px; }
+.page .pub3 .pub-td-viec-chu { display: flex; flex-direction: column; gap: var(--pub-space-2); min-width: 0; }
+.page .pub3 .pub-td-viec-dau { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pub-space-2); }
+.page .pub3 .pub-td-viec-ten { font-family: var(--v3-font-tieu-de); overflow-wrap: anywhere; }
+.page .pub3 .pub-td-viec-meta { display: flex; flex-wrap: wrap; gap: var(--pub-space-1) var(--pub-space-4); color: var(--pub-ink-2); }
+.page .pub3 .pub-td-meta-muc { display: inline-flex; align-items: center; gap: 6px; }
+.page .pub3 .pub-td-luong { font-weight: 600; color: var(--pub-ink); }
+.page .pub3 .pub-td-tom-tat { color: var(--pub-ink-2); overflow-wrap: anywhere; }
+.page .pub3 .pub-td-viec-phai { display: flex; align-items: center; gap: var(--pub-space-4); flex: none; }
+.page .pub3 .pub-td-han { color: var(--pub-muted); white-space: nowrap; }
+.page .pub3 .pub-td-mui-ten { display: inline-flex; align-items: center; justify-content: center; width: var(--pub-control-h-sm); height: var(--pub-control-h-sm); border: 1px solid var(--pub-line-strong); border-radius: var(--pub-btn-radius); flex: none; }
+.page .pub3 .pub-td-rong { color: var(--pub-ink-2); padding: var(--pub-space-6) 0; }
+.page .pub3 .pub-td-cv { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pub-space-4); margin-top: var(--pub-space-6); padding: var(--pub-space-4) var(--pub-space-6); border: 1px solid var(--pub-line); border-radius: var(--pub-radius-lg); background: var(--pub-surface-2); }
+.page .pub3 .pub-td-cv-chu { flex: 1 1 280px; min-width: 0; }
+.page .pub3 .pub-td-cv-chu p { margin: 0; }
+.page .pub3 .pub-td-cv-lk { display: inline-flex; align-items: center; min-height: 24px; color: var(--pub-ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* Lọc: chỉ số tab 0..39 (SO_TAB_TOI_DA mỗi chiều). `:has` không có ⇒ hiện đủ. */
+.page .pub3 .pub-td-bang:has(#pub-td-ht-0:checked) .pub-td-viec:not([data-ht="0"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-1:checked) .pub-td-viec:not([data-ht="1"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-2:checked) .pub-td-viec:not([data-ht="2"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-3:checked) .pub-td-viec:not([data-ht="3"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-4:checked) .pub-td-viec:not([data-ht="4"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-5:checked) .pub-td-viec:not([data-ht="5"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-6:checked) .pub-td-viec:not([data-ht="6"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-7:checked) .pub-td-viec:not([data-ht="7"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-8:checked) .pub-td-viec:not([data-ht="8"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-9:checked) .pub-td-viec:not([data-ht="9"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-10:checked) .pub-td-viec:not([data-ht="10"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-11:checked) .pub-td-viec:not([data-ht="11"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-12:checked) .pub-td-viec:not([data-ht="12"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-13:checked) .pub-td-viec:not([data-ht="13"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-14:checked) .pub-td-viec:not([data-ht="14"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-15:checked) .pub-td-viec:not([data-ht="15"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-16:checked) .pub-td-viec:not([data-ht="16"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-17:checked) .pub-td-viec:not([data-ht="17"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-18:checked) .pub-td-viec:not([data-ht="18"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-19:checked) .pub-td-viec:not([data-ht="19"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-20:checked) .pub-td-viec:not([data-ht="20"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-21:checked) .pub-td-viec:not([data-ht="21"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-22:checked) .pub-td-viec:not([data-ht="22"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-23:checked) .pub-td-viec:not([data-ht="23"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-24:checked) .pub-td-viec:not([data-ht="24"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-25:checked) .pub-td-viec:not([data-ht="25"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-26:checked) .pub-td-viec:not([data-ht="26"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-27:checked) .pub-td-viec:not([data-ht="27"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-28:checked) .pub-td-viec:not([data-ht="28"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-29:checked) .pub-td-viec:not([data-ht="29"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-30:checked) .pub-td-viec:not([data-ht="30"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-31:checked) .pub-td-viec:not([data-ht="31"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-32:checked) .pub-td-viec:not([data-ht="32"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-33:checked) .pub-td-viec:not([data-ht="33"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-34:checked) .pub-td-viec:not([data-ht="34"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-35:checked) .pub-td-viec:not([data-ht="35"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-36:checked) .pub-td-viec:not([data-ht="36"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-37:checked) .pub-td-viec:not([data-ht="37"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-38:checked) .pub-td-viec:not([data-ht="38"]),
+.page .pub3 .pub-td-bang:has(#pub-td-ht-39:checked) .pub-td-viec:not([data-ht="39"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-0:checked) .pub-td-viec:not([data-dd="0"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-1:checked) .pub-td-viec:not([data-dd="1"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-2:checked) .pub-td-viec:not([data-dd="2"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-3:checked) .pub-td-viec:not([data-dd="3"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-4:checked) .pub-td-viec:not([data-dd="4"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-5:checked) .pub-td-viec:not([data-dd="5"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-6:checked) .pub-td-viec:not([data-dd="6"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-7:checked) .pub-td-viec:not([data-dd="7"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-8:checked) .pub-td-viec:not([data-dd="8"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-9:checked) .pub-td-viec:not([data-dd="9"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-10:checked) .pub-td-viec:not([data-dd="10"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-11:checked) .pub-td-viec:not([data-dd="11"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-12:checked) .pub-td-viec:not([data-dd="12"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-13:checked) .pub-td-viec:not([data-dd="13"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-14:checked) .pub-td-viec:not([data-dd="14"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-15:checked) .pub-td-viec:not([data-dd="15"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-16:checked) .pub-td-viec:not([data-dd="16"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-17:checked) .pub-td-viec:not([data-dd="17"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-18:checked) .pub-td-viec:not([data-dd="18"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-19:checked) .pub-td-viec:not([data-dd="19"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-20:checked) .pub-td-viec:not([data-dd="20"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-21:checked) .pub-td-viec:not([data-dd="21"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-22:checked) .pub-td-viec:not([data-dd="22"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-23:checked) .pub-td-viec:not([data-dd="23"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-24:checked) .pub-td-viec:not([data-dd="24"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-25:checked) .pub-td-viec:not([data-dd="25"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-26:checked) .pub-td-viec:not([data-dd="26"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-27:checked) .pub-td-viec:not([data-dd="27"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-28:checked) .pub-td-viec:not([data-dd="28"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-29:checked) .pub-td-viec:not([data-dd="29"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-30:checked) .pub-td-viec:not([data-dd="30"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-31:checked) .pub-td-viec:not([data-dd="31"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-32:checked) .pub-td-viec:not([data-dd="32"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-33:checked) .pub-td-viec:not([data-dd="33"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-34:checked) .pub-td-viec:not([data-dd="34"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-35:checked) .pub-td-viec:not([data-dd="35"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-36:checked) .pub-td-viec:not([data-dd="36"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-37:checked) .pub-td-viec:not([data-dd="37"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-38:checked) .pub-td-viec:not([data-dd="38"]),
+.page .pub3 .pub-td-bang:has(#pub-td-dd-39:checked) .pub-td-viec:not([data-dd="39"]) { display: none; }
+
+/* ── Một ngày ở Sata Robo ──────────────────────────────────────────────────── */
+.page .pub3 .pub-td-ngay-mo-ta { margin: var(--pub-space-3) 0 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-td-ngay-luoi { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--pub-space-4); margin-top: var(--pub-space-8); }
+.page .pub3 .pub-td-ngay-anh { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.page .pub3 .pub-td-ngay-anh--0 { grid-row: 1 / span 2; }
+.page .pub3 .pub-td-ngay-anh--0 .pub-khung { aspect-ratio: 4 / 3; }
+
+/* ── Chi tiết ──────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-td-ct-dau .pub-khoi-trong { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-4); padding-top: var(--pub-space-8); padding-bottom: var(--pub-space-8); }
+.page .pub3 .pub-td-thong-tin { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-self: stretch; margin: var(--pub-space-2) 0 0; border-top: 1px solid var(--pub-ink); border-bottom: 1px solid var(--pub-ink); }
+.page .pub3 .pub-td-thong-tin-o { padding: var(--pub-space-3) var(--pub-space-4); border-left: 1px solid var(--pub-line); }
+.page .pub3 .pub-td-thong-tin-o:first-child { border-left: 0; padding-left: 0; }
+.page .pub3 .pub-td-thong-tin dt { margin: 0; color: var(--pub-muted); }
+.page .pub3 .pub-td-thong-tin dd { margin: 2px 0 0; color: var(--pub-ink); overflow-wrap: anywhere; }
+.page .pub3 .pub-td-tat-ca { display: inline-flex; align-items: center; gap: 6px; min-height: var(--pub-touch-min); color: var(--pub-ink); }
+.page .pub3 .pub-td-tat-ca:hover { color: var(--pub-action); }
+.page .pub3 .pub-td-ct-anh { align-self: stretch; margin-top: var(--pub-space-4); }
+.page .pub3 .pub-td-ct-anh .pub-khung { aspect-ratio: 1280 / 340; }
+.page .pub3 .pub-td-ct-luoi { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--pub-space-12); align-items: start; padding-top: var(--pub-space-2); }
+.page .pub3 .pub-td-ct-muc { padding: var(--pub-space-6) 0; border-top: 1px solid var(--pub-ink); }
+.page .pub3 .pub-td-ct-h2 { margin: 0 0 var(--pub-space-4); font-family: var(--v3-font-tieu-de); text-transform: uppercase; color: var(--pub-ink); }
+.page .pub3 .pub-td-doan { margin: 0 0 var(--pub-space-3); color: var(--pub-ink-2); overflow-wrap: anywhere; }
+.page .pub3 .pub-td-gach { margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-td-gach li { position: relative; margin: 0 0 var(--pub-space-3); padding-left: var(--pub-space-6); color: var(--pub-ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+.page .pub3 .pub-td-gach li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 12px; height: 2px; background: var(--pub-cta); }
+.page .pub3 .pub-td-ung-tuyen { position: sticky; top: var(--pub-space-6); display: flex; flex-direction: column; gap: var(--pub-space-3); padding: var(--pub-space-6); border: 1px solid var(--pub-line); border-radius: var(--pub-radius-xl); background: var(--pub-surface); }
+.page .pub3 .pub-td-ung-tuyen h2,
+.page .pub3 .pub-td-ung-tuyen p { margin: 0; }
+.page .pub3 .pub-td-ung-tuyen-vt { color: var(--pub-action-ink); font-weight: 600; }
+.page .pub3 .pub-td-ung-tuyen-lh { display: flex; flex-direction: column; gap: var(--pub-space-2); padding-top: var(--pub-space-3); border-top: 1px solid var(--pub-line); }
+.page .pub3 .pub-td-ung-tuyen-lh a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: var(--pub-ink); overflow-wrap: anywhere; }
+.page .pub3 .pub-td-ung-tuyen-ghi-chu { color: var(--pub-muted); text-align: center; }
+
+/* ── Tablet / Mobile ───────────────────────────────────────────────────────── */
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-td-hero-luoi,
+  .page .pub3 .pub-td-ly-do-luoi,
+  .page .pub3 .pub-td-ct-luoi { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-8); }
+  .page .pub3 .pub-td-cach-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .pub3 .pub-td-ung-tuyen { position: static; }
+  .page .pub3 .pub-td-ct-anh .pub-khung { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-td-ly-do-dong { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-1); }
+  .page .pub3 .pub-td-cach-ds { grid-template-columns: minmax(0, 1fr); }
+  .page .pub3 .pub-td-viec-lk { flex-direction: column; align-items: flex-start; padding-inline: 0; }
+  .page .pub3 .pub-td-viec-phai { width: 100%; justify-content: space-between; }
+  .page .pub3 .pub-td-ngay-luoi { grid-template-columns: minmax(0, 1fr); }
+  .page .pub3 .pub-td-ngay-anh--0 { grid-row: auto; }
+  .page .pub3 .pub-td-hero-anh { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .page .pub3 .pub-td-anh--0 { grid-row: auto; grid-column: 1 / span 2; }
+  .page .pub3 .pub-td-thong-tin-o { border-left: 0; padding-left: 0; border-top: 1px solid var(--pub-line); }
+  .page .pub3 .pub-td-thong-tin-o:first-child { border-top: 0; }
+}
