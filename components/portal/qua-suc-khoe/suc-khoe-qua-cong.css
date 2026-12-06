@@ -1,0 +1,104 @@
+/* Kho quà Cổng PH — gói «Con lớn lên mỗi ngày» (HF6 W2). Chuyển từ Public Site (`app/(public)/pub-design/suc-khoe-qua.css`): Public chỉ còn XEM, mọi quy tắc IN
+   (và thước 10 cm) nằm ở đây. Mọi selector có phạm vi `.skq-cong` (khung bọc ở `suc-khoe-mon-cong.tsx`), không dựa vào lớp bọc trang của Public.
+   Vùng in A4 lề 12mm ⇒ 186×273mm: thước SVG khai kích thước bằng mm, KHÔNG co/zoom/width% (test nguồn: suc-khoe-qua-cong.test.ts). */
+
+/* Một «trang A4» trên màn hình (chép từ goc-gia-dinh-qua.css, đổi phạm vi): nền trắng chữ đậm ở cả hai chủ đề để bản xem giống bản in. */
+.skq-cong .ggd-trang-in{background:#fff;color:#1f1530;border:1px solid #e3dbee;border-radius:12px;padding:clamp(16px,4vw,40px);margin:0 auto 20px;width:100%;max-width:794px;overflow-wrap:anywhere}
+.skq-cong .ggd-trang-in h2,.skq-cong .ggd-trang-in h3{color:#241133}
+.skq-cong .ggd-trang-in a{color:#8a3d00}
+/* Cổng PH dùng preflight của Tailwind (tiêu đề không đậm sẵn) ⇒ khai đậm rõ ràng. */
+.skq-cong .ggd-trang-in h2,.skq-cong .ggd-trang-in h3{font-weight:700}
+
+:where(.skq-cong) .skq{font-size:14px;line-height:1.5}
+.skq-cong .skq h2{font-size:20px;line-height:1.35;margin:0}
+.skq-cong .skq h3{font-size:15px;line-height:1.4;margin:0 0 4px}
+:where(.skq-cong) .skq p{margin:8px 0}
+:where(.skq-cong) .skq-dau{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
+:where(.skq-cong) .skq-dau img{width:clamp(52px,14vw,72px);height:auto;flex:none}
+:where(.skq-cong) .skq-buoc,:where(.skq-cong) .skq-the ol,:where(.skq-cong) .skq-nguon ol{list-style:decimal}
+:where(.skq-cong) .skq-nhom ul{list-style:disc}
+:where(.skq-cong) .skq-chu{font-size:12px;color:#4a3d5c}
+:where(.skq-cong) .skq-dien{line-height:2}
+
+:where(.skq-cong) .skq-bang{font-size:12px;border-top:1px solid #5c4d70;border-left:1px solid #5c4d70}
+:where(.skq-cong) .skq-bang>div{display:grid;grid-template-columns:36% repeat(7,minmax(0,1fr))}
+:where(.skq-cong) .skq-bang span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 2px;border-right:1px solid #5c4d70;border-bottom:1px solid #5c4d70}
+:where(.skq-cong) .skq-bang [role="rowheader"]{justify-content:flex-start;padding-left:6px}
+:where(.skq-cong) .skq-bang [role="columnheader"]{font-weight:700}
+
+:where(.skq-cong) .skq-lich{list-style:none;margin:0;padding:0}
+:where(.skq-cong) .skq-lich li{display:grid;grid-template-columns:64px 1fr 26px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #d9d0e4}
+:where(.skq-cong) .skq-ngay{font-weight:700;border-radius:8px;padding:6px 4px;text-align:center}
+:where(.skq-cong) .skq-o{width:20px;height:20px;border:1.5px solid #5c4d70;border-radius:4px}
+
+:where(.skq-cong) .skq-the-luoi{display:grid;grid-template-columns:1fr;gap:0}
+:where(.skq-cong) .skq-the{display:flex;flex-direction:column;border:1.5px dashed #7a6a90;border-top:6px solid;padding:0 12px 10px;font-size:12.5px;break-inside:avoid}
+:where(.skq-cong) .skq-the-dau{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -12px 6px;padding:8px 12px}
+.skq-cong .skq-the-dau img{width:52px;height:52px;object-fit:contain;flex:none}
+:where(.skq-cong) .skq-the-dau small{font-weight:700}
+:where(.skq-cong) .skq .skq-da-choi{margin-top:auto;padding-top:8px;color:#4a3d5c}
+:where(.skq-cong) .skq-o-viet{min-height:64px;border:1.5px dashed #8d81a0;border-radius:10px;padding:6px 10px;color:#4a3d5c;margin-top:8px}
+:where(.skq-cong) .skq-the p{margin:4px 0}
+:where(.skq-cong) .skq-the ol{margin:6px 0;padding-left:18px}
+:where(.skq-cong) .skq-antoan{border-top:1px solid #d9d0e4;padding-top:4px}
+@media (min-width:560px){:where(.skq-cong) .skq-the-luoi{grid-template-columns:1fr 1fr}}
+
+:where(.skq-cong) .skq-buoc{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+/* Thước giữ kích thước thật (mm) kể cả trên màn hẹp: cuộn ngang trong khung, KHÔNG co hình. */
+:where(.skq-cong) .skq-cuon{overflow-x:auto}
+:where(.skq-cong) .skq-thuoc-hang{display:flex;align-items:flex-start;gap:8mm;width:max-content}
+:where(.skq-cong) .skq-thuoc-ben{width:78mm;display:flex;flex-direction:column;align-items:center;gap:3mm;text-align:center;font-size:12px}
+.skq-cong .skq-thuoc-ben img{width:34mm;height:auto;max-height:46mm;object-fit:contain}
+.skq-cong .skq-thuoc-ben img.skq-logo{width:22mm}
+:where(.skq-cong) .skq .skq-moc{border-bottom:1px solid #5c4d70;width:100%;padding-top:7mm;text-align:left}
+:where(.skq-cong) .skq-cuon svg{display:block;max-width:none}
+:where(.skq-cong) .skq-kiem{margin:3mm 0 0;font-size:11px}
+
+:where(.skq-cong) .skq-nhom{margin-top:12px;break-inside:avoid}
+:where(.skq-cong) .skq-nhom ul{margin:0;padding-left:18px}
+:where(.skq-cong) .skq-nguon{margin-top:12px;font-size:11.5px}
+:where(.skq-cong) .skq-nguon ol{margin:0;padding-left:18px}
+:where(.skq-cong) .skq-url{display:none;word-break:break-all}
+
+/* W2-17: màn hẹp thì tờ thước rộng hơn khung ⇒ nói là vuốt ngang được và đổ bóng ở mép còn nội dung. Bản in không đổi. */
+@media screen and (max-width:760px){
+  .skq-cong .skq-trang-thuoc::before{content:"Vuốt ngang để xem hết tờ thước →";display:block;margin-bottom:8px;text-align:center;font-size:13px;font-weight:700;color:#4e237d}
+  .skq-cong .skq-cuon{background:linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right center/36px 100% no-repeat local,linear-gradient(to left,rgba(78,35,125,.28),rgba(78,35,125,0)) right center/18px 100% no-repeat scroll;scrollbar-width:thin}
+}
+
+/* Thanh công cụ (nút In) chỉ có trên màn hình. */
+.skq-cong .skq-thanh{display:flex;justify-content:flex-end;max-width:794px;margin:0 auto 12px}
+
+/* Giấy A4 dọc, lề 12mm ⇒ vùng in 186×273mm (số mà các khối bên dưới và test nguồn dựa vào). Trang CÓ TÊN: chỉ các món này nhận khổ/lề này,
+   không đụng nút «In học bạ» hay trang in nào khác của cổng. */
+@page skq{size:A4 portrait;margin:12mm}
+.skq-cong{page:skq}
+@media print{
+  /* Khung Cổng PH không được lọt vào giấy: ẩn thanh đầu/bên/chân/nút nổi; mọi tổ tiên của món bỏ lề ngang để hàng thước (176mm) vừa 186mm. */
+  body:has(.skq-cong) :is(header,aside,nav,footer):not(.skq-dau),
+  body:has(.skq-cong) :is([class~="fixed"],[class~="sticky"]),
+  .skq-cong .skq-khong-in{display:none!important}
+  body :has(.skq-cong){padding-inline:0!important;margin-inline:0!important;max-width:none!important;width:auto!important;min-height:0!important;height:auto!important;overflow:visible!important;border:0!important}
+  .skq-cong .skq-trang-thuoc::before{content:none}
+  /* Vùng in 186 × 273 mm. Món chữ lấp trọn trang: khối cuối co giãn; chữ chính 11–12 pt cho phụ huynh đọc được trên giấy. */
+  .skq-cong .skq:not(.skq-trang-thuoc){display:flex;flex-direction:column;min-height:267mm;font-size:12pt;line-height:1.42}
+  /* chung.css đặt cỡ riêng cho p/li ⇒ phải bắt chúng nhận cỡ chữ in của trang quà. */
+  .skq-cong .skq:not(.skq-trang-thuoc) :is(p,li,ul,ol,div,span){font-size:inherit;line-height:inherit}
+  .skq-cong .skq .skq-lich li{grid-template-columns:21mm 1fr 26px}
+  .skq-cong .skq:not(.skq-trang-thuoc) h2{font-size:17pt}
+  .skq-cong .skq:not(.skq-trang-thuoc) h3{font-size:13pt}
+  .skq-cong .skq .skq-chu{font-size:10pt}
+  .skq-cong .skq .skq-o-viet{flex:1 1 auto}
+  :where(.skq-cong) .skq-the-luoi{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;flex:1 1 auto}
+  .skq-cong .skq .skq-the{min-height:122mm;font-size:11pt}
+  .skq-cong .skq .skq-the h3{margin:0}
+  .skq-cong .skq-the-dau img{width:18mm;height:18mm}
+  .skq-cong .skq-lich{flex:0 0 auto}
+  .skq-cong .skq-lich li{min-height:19mm;padding:1.5mm 0;font-size:11.5pt}
+  :where(.skq-cong) .skq-bang span{min-height:18mm}
+  .skq-cong .skq .skq-nguon{font-size:9.5pt}
+  /* Một tờ thước = 224mm hình + thước kiểm: phải nằm trọn trong 273mm. */
+  .skq-cong .ggd-trang-in.skq-trang-thuoc{padding:0}
+  :where(.skq-cong) .skq-cuon{overflow:visible;break-inside:avoid}
+  :where(.skq-cong) .skq-url{display:inline}
+}
