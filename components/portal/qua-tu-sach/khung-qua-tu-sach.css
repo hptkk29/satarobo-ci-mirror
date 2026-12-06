@@ -1,0 +1,6 @@
+/* Khung quà Tủ sách trong Cổng PH: nền trong suốt, không phóng to theo màn hình lớn của Public Site. Mọi selector có phạm vi .qts-cong. */
+.page.qts-cong{background:transparent;color:var(--text);zoom:1;overflow-x:visible;transition:none;margin:0}
+/* Một «trang A4» trên màn hình (chép từ goc-gia-dinh-qua.css, đổi phạm vi): nền trắng chữ đậm ở cả hai chủ đề để bản xem giống bản in. */
+.qts-cong .ggd-trang-in{background:#fff;color:#1f1530;border:1px solid var(--line,#e3dbee);border-radius:12px;padding:clamp(16px,4vw,40px);margin:0 auto 20px;width:100%;max-width:794px;overflow-wrap:anywhere}
+.qts-cong .ggd-trang-in h2,.qts-cong .ggd-trang-in h3{color:#241133;font-weight:700}
+.qts-cong .ggd-trang-in a{color:#8a3d00}

@@ -1,0 +1,31 @@
+/* PS-v3 KHUNG — bỏ phóng to toàn site ≥1920px (quyết định Owner 01/12/2026, CHỈ khi trang dùng khung V3).
+   `chung.css` đặt `.page { zoom: 1.18 … 4.4 }` và `phan-bo-sung.css` đặt `--pz` đúng hệ số đó. Khi khung V3 có mặt (`[data-pub3-khung]`)
+   ta đưa cả hai về 1 để header, thân trang (V2 lẫn V3) và chân trang cùng một tỉ lệ. Độ ưu tiên (0,2,0) thắng `.page` trong @media. Không `!important`.
+   Mọi selector đứng dưới `.page` (lưới [PUB2-04]). KHUNG TẮT ⇒ không có `[data-pub3-khung]` ⇒ tệp này không có tác dụng gì. */
+
+.page:has([data-pub3-khung]) { zoom: 1; --pz: 1; }
+
+/* Tiêu đề thân trang V3: bỏ hiệu ứng «hiện dần khi cuộn» của V2 (`phan-bo-sung.css`, `animation-timeline: view()` áp cho mọi `.page main :is(h1,h2)`).
+   Figma không có hiệu ứng này (PS-OD-01 = A: Figma thay hẳn); tiêu đề V3 luôn rõ nét, kể cả khi chụp trang dài / in. Độ ưu tiên (0,3,3) thắng (0,2,3) của luật V2. */
+html:not(.fx-lite) .page main .pub3 :is(h1, h2) { animation: none; }
+
+/* MobileBars: Mobile Web KHÔNG để hai thanh dính đáy cùng lúc (Figma «Quy tắc»). Trang có thanh hành động V3 (`pub-tdd`) thì thanh `.mbar` của V2 (`FloatingCta`) ẩn;
+   nút nổi `.fab` đã nằm trên mép đáy (84px) nên không phải dời. Selector `.mbar` là selector OD-06 sẵn có — không đổi cách nó bị ẩn khi có cảnh báo sức khoẻ. */
+.page:has([data-pub3-tdd]) .mbar { display: none; }
+
+/* Nút nổi Mobile Web (≤860px, cùng mốc `chung.css`): thanh đáy `.mbar` đã có «Gọi ngay» (cùng số `tel:`) ⇒ bỏ nút gọi TRÙNG trong cụm `.fab`
+   để cụm nổi bớt một tầng che nội dung (đo TEST 375: 5 nút cao 280px đè cột chữ). Chỉ khi `.mbar` còn hiện (trang không có thanh hành động V3).
+   Không đổi cách `.fab`/`.mbar` bị ẩn khi có cảnh báo sức khoẻ (OD-06) — luật này chỉ ẩn thêm một liên kết con. */
+@media (max-width: 860px) {
+  .page:has([data-pub3-khung]):not(:has([data-pub3-tdd])) .fab > a[href^="tel:"] { display: none; }
+}
+
+/* Chế độ tập trung DISC (Figma «DISC · Bắt đầu» 258:114829 và các màn làm bài): màn chỉ có «Thanh làm bài» (logo · «Khám phá Robot
+   tính cách» · «Thoát») — không header/footer site. Nhận biết bằng thanh `.dv2-dau` trong main; lối ra là «Thoát». Không chạm .fab/.mbar (rào OD-06).
+   Chỉ dùng thuộc tính `data-pub3-khung` (tệp V2 không mang lớp pub-* của V3 — lưới [PUB3-NG-01g]); độ ưu tiên (0,3,1) thắng `display: contents` (0,3,0). */
+.page [data-pub3-khung="dau"]:has(~ main .dv2-dau),
+.page main:has(.dv2-dau) ~ [data-pub3-khung="chan"] { display: none; }
+/* Màn «Robot lộ diện» (Figma 258:152431 / 258:161950) cũng là màn tập trung: thanh riêng `.dv2-lo-dau` («Kết quả của con» · «Bỏ qua hiệu ứng»), không header/footer site.
+   Lối đi tiếp là «Bỏ qua hiệu ứng» / tự chuyển sau hiệu ứng ⇒ không nhốt khách. */
+.page [data-pub3-khung="dau"]:has(~ main .dv2-lo-dau),
+.page main:has(.dv2-lo-dau) ~ [data-pub3-khung="chan"] { display: none; }
