@@ -1,0 +1,130 @@
+/* GÓC GIA ĐÌNH V2 — token, kiểu chữ và lớp nền dùng chung (Figma «Public · Design System», chế độ Sáng + Tối).
+   Cách dùng: gắn chuỗi lớp `LOP_GGD2` (`components/public/goc-gia-dinh/v2/phong.ts`) lên gốc khối V2. Mọi thứ ở đây chỉ có hiệu lực
+   TRONG `.page .ggd2` ⇒ trang không gắn lớp (cờ V2 tắt) không đổi gì.
+   Tên biến: `color/<x>` ↔ `--g2-<x>` · `radius/radius-<x>` ↔ `--g2-bo-<x>` · `spacing/space-<n>` ↔ `--g2-cach-<n>`.
+   Có tiền tố vì `chung.css` đã dùng `--line`, `--muted`… với giá trị khác: đè tên trần sẽ đổi cả `.btn/.inp` nằm trong khối.
+   Chủ đề theo lớp `.theme-light` / `.theme-dark` trên `.page` (cơ chế của repo), không dùng `data-theme`. */
+
+.page .ggd2{
+  --g2-surface:#ffffff;--g2-canvas:#ffffff;--g2-surface-2:#fff6ee;
+  --g2-ink:#1f1530;--g2-ink-2:#3f3352;--g2-muted:#6b5d7b;
+  --g2-line:#e5e2e6;--g2-line-strong:#d1cbd6;--g2-line-control:#8c7f99;
+  --g2-action:#4e237d;--g2-action-strong:#2a1145;--g2-action-soft:#f3e8ff;--g2-action-ink:#4e237d;--g2-on-action:#ffffff;
+  --g2-cta:#f97316;--g2-cta-strong:#ea580c;--g2-cta-soft:#fff6ee;--g2-cta-ink:#b34f0a;--g2-on-cta:#241133;
+  --g2-success-ink:#047857;--g2-success-soft:#e2f7f0;--g2-warning-ink:#92400e;--g2-warning-soft:#fef3e2;
+  --g2-danger-ink:#b91c1c;--g2-danger-soft:#fde9e9;--g2-info-ink:#1d4ed8;--g2-info-soft:#e8f0fe;
+  --g2-focus:#7c3aed;--g2-footer:#1c0b2c;--g2-on-footer:#ffffff;--g2-on-footer-2:#d2c1e3;
+  --g2-image-bg:#f3f1ef;--g2-scrim:#1c0b2c99;--g2-selected:#1f1530;--g2-price-old:#8c7f99;
+  /* Không đổi theo chủ đề: nền đỏ đậm của mức «Khẩn cấp» và chữ trắng trên nó (`danger-ink` bản Tối là hồng nhạt, chữ trắng sẽ mất). */
+  --g2-khan-cap:#b91c1c;--g2-on-khan-cap:#ffffff;
+
+  --g2-cach-1:4px;--g2-cach-2:8px;--g2-cach-3:12px;--g2-cach-4:16px;--g2-cach-5:20px;--g2-cach-6:24px;--g2-cach-8:32px;--g2-cach-12:48px;
+  --g2-bo-sm:8px;--g2-bo-md:10px;--g2-bo-lg:16px;--g2-bo-xl:20px;--g2-bo-2xl:28px;--g2-bo-nut:999px;--g2-bo-the:16px;
+  --g2-cao-o:44px;--g2-cao-o-nho:36px;--g2-cao-o-lon:52px;--g2-cham-toi-thieu:44px;
+
+  --g2-font-tieu-de:var(--font-g2-barlow),'Barlow Condensed','Arial Narrow',sans-serif;
+  --g2-font-chu:var(--font-g2-bevietnam),'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+
+  font-family:var(--g2-font-chu);font-size:15px;line-height:24px;color:var(--g2-ink);
+}
+.page.theme-dark .ggd2{
+  --g2-surface:#1c0b2c;--g2-canvas:#140820;--g2-surface-2:#22103a;
+  --g2-ink:#ffffff;--g2-ink-2:#e6daf2;--g2-muted:#d2c1e3;
+  --g2-line:#2c2136;--g2-line-strong:#3d2f4c;--g2-line-control:#8a7a9c;
+  --g2-action:#d6b0f5;--g2-action-strong:#e6cdf9;--g2-action-soft:#33194f;--g2-action-ink:#d6b0f5;--g2-on-action:#1c0b2c;
+  --g2-cta:#fe8f2d;--g2-cta-strong:#ffa24d;--g2-cta-soft:#3a2312;--g2-cta-ink:#ffa24d;--g2-on-cta:#241133;
+  --g2-success-ink:#6ee7b7;--g2-success-soft:#14332a;--g2-warning-ink:#fcd34d;--g2-warning-soft:#3a2e12;
+  --g2-danger-ink:#fca5a5;--g2-danger-soft:#3d1c1c;--g2-info-ink:#93c5fd;--g2-info-soft:#1b2a47;
+  --g2-focus:#d6b0f5;--g2-footer:#0e0517;--g2-on-footer:#ffffff;--g2-on-footer-2:#d2c1e3;
+  --g2-image-bg:#2a2233;--g2-scrim:#00000099;--g2-selected:#ffffff;--g2-price-old:#9d90ab;
+}
+
+/* ── Kiểu chữ «Public DS v2». Dùng lớp, không dựa vào thẻ: `.page h1,h2,h3` của chung.css gán Unbounded ở độ ưu tiên (0,1,1). ── */
+.page .ggd2 :is(.g2-hero,.g2-d1,.g2-d2,.g2-h1,.g2-h2,.g2-h3,.g2-h4,.g2-num,.g2-price){margin:0;font-family:var(--g2-font-tieu-de);font-weight:800;letter-spacing:0;text-wrap:balance}
+.page .ggd2 .g2-hero{font-size:96px;line-height:104px;letter-spacing:-.01em}
+.page .ggd2 .g2-d1{font-size:72px;line-height:78px;letter-spacing:-.01em}
+.page .ggd2 .g2-d2{font-size:56px;line-height:61px;letter-spacing:-.005em}
+.page .ggd2 .g2-h1{font-size:40px;line-height:44px;letter-spacing:-.005em}
+.page .ggd2 .g2-h2{font-size:30px;line-height:33px}
+.page .ggd2 .g2-h3{font-size:23px;line-height:26px}
+.page .ggd2 .g2-h4{font-size:18px;line-height:21px;font-weight:700;letter-spacing:.01em}
+.page .ggd2 .g2-num{font-size:44px;line-height:48px;letter-spacing:-.005em}
+.page .ggd2 .g2-price{font-size:28px;line-height:31px}
+/* Hiệu ứng tiêu đề theo cuộn của toàn site (phan-bo-sung.css, fx.js) không chạy trong khối V2: tiêu đề phải đọc được ngay. */
+.page .ggd2 :is(h1,h2,h3)[class]{opacity:1!important;animation:none!important;translate:none!important;clip-path:none!important;filter:none!important}
+@media (max-width:767.98px){
+  .page .ggd2 .g2-hero{font-size:50px;line-height:54px}
+  .page .ggd2 .g2-d1{font-size:42px;line-height:46px}
+  .page .ggd2 .g2-d2{font-size:34px;line-height:37px}
+  .page .ggd2 .g2-h1{font-size:29px;line-height:32px}
+}
+.page .ggd2 :is(.g2-lead,.g2-body-l,.g2-body,.g2-body-sb,.g2-small,.g2-small-sb,.g2-label,.g2-caption,.g2-eyebrow,.g2-nav,.g2-title,.g2-title-l,.g2-mono){margin:0;font-family:var(--g2-font-chu);letter-spacing:0}
+.page .ggd2 .g2-lead{font-size:19px;line-height:30px;font-weight:400}
+.page .ggd2 .g2-body-l{font-size:17px;line-height:27px;font-weight:400}
+.page .ggd2 .g2-body{font-size:15px;line-height:24px;font-weight:400}
+.page .ggd2 .g2-body-sb{font-size:15px;line-height:24px;font-weight:600}
+.page .ggd2 .g2-small{font-size:14px;line-height:22px;font-weight:400}
+.page .ggd2 .g2-small-sb{font-size:14px;line-height:22px;font-weight:600}
+.page .ggd2 .g2-label{font-size:13px;line-height:18px;font-weight:600}
+.page .ggd2 .g2-caption{font-size:12px;line-height:18px;font-weight:400}
+.page .ggd2 .g2-eyebrow{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.page .ggd2 .g2-nav{font-size:15px;line-height:20px;font-weight:600}
+.page .ggd2 .g2-title{font-size:17px;line-height:24px;font-weight:600}
+.page .ggd2 .g2-title-l{font-size:20px;line-height:28px;font-weight:600}
+.page .ggd2 .g2-mono{font-size:13px;line-height:18px;font-weight:500;letter-spacing:.02em}
+
+/* ── SR/Button · SR/Button L · SR/Text Link. Lớp riêng, KHÔNG sửa `.btn` của chung.css. ── */
+.page .ggd2 .g2-nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border:1.5px solid transparent;border-radius:var(--g2-bo-nut);font-family:var(--g2-font-chu);font-size:15px;line-height:20px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.page .ggd2 .g2-nut--lon{min-height:56px;padding:10px 28px;font-size:16px}
+.page .ggd2 .g2-nut--rong{width:100%}
+.page .ggd2 .g2-nut--cta{background:var(--g2-cta);color:var(--g2-on-cta)}
+.page .ggd2 .g2-nut--cta:hover{background:var(--g2-cta-strong)}
+.page .ggd2 .g2-nut--muc{background:var(--g2-ink);color:var(--g2-surface)}
+.page .ggd2 .g2-nut--muc:hover{background:var(--g2-action);color:var(--g2-on-action)}
+.page .ggd2 .g2-nut--vien{background:transparent;border-color:var(--g2-ink);color:var(--g2-ink)}
+.page .ggd2 .g2-nut--vien:hover{background:var(--g2-ink);color:var(--g2-surface)}
+.page .ggd2 .g2-nut:disabled,.page .ggd2 .g2-nut[aria-disabled="true"]{background:var(--g2-line);border-color:transparent;color:var(--g2-muted);cursor:not-allowed}
+.page .ggd2 .g2-lk{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--g2-ink-2);font-family:var(--g2-font-chu);font-size:15px;line-height:24px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.page .ggd2 .g2-lk:hover{color:var(--g2-action-ink)}
+.page .ggd2 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--g2-focus);outline-offset:2px}
+
+/* ── SR/Input · SR/Checkbox ── */
+.page .ggd2 .g2-truong{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%}
+.page .ggd2 .g2-nhan{font-size:13px;line-height:18px;font-weight:600;color:var(--g2-ink)}
+.page .ggd2 .g2-bat-buoc{color:var(--g2-danger-ink);margin-left:2px}
+/* 16px (Figma 15px): dưới 16px thì iOS tự phóng trang khi chạm ô. */
+.page .ggd2 .g2-o{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--g2-line-control);border-radius:var(--g2-bo-md);background:var(--g2-surface);color:var(--g2-ink);font-family:var(--g2-font-chu);font-size:16px;line-height:24px}
+.page .ggd2 .g2-o::placeholder{color:var(--g2-muted)}
+.page .ggd2 .g2-o:focus{outline:none;border-color:var(--g2-action);box-shadow:0 0 0 1px var(--g2-action)}
+.page .ggd2 .g2-o[aria-invalid="true"]{border-color:var(--g2-danger-ink);box-shadow:0 0 0 1px var(--g2-danger-ink)}
+/* Toàn site đặt quầng cam `!important` cho input:focus-visible; trong khối V2 viền đang chọn theo SR/Input (viền tím 2px, lỗi thì đỏ). */
+.page .ggd2 .g2-o:focus-visible{box-shadow:0 0 0 1px var(--g2-action)!important}
+.page .ggd2 .g2-o[aria-invalid="true"]:focus-visible{box-shadow:0 0 0 1px var(--g2-danger-ink)!important}
+.page .ggd2 .g2-o:disabled{background:var(--g2-line);color:var(--g2-muted)}
+.page .ggd2 .g2-goi-y{margin:0;font-size:12px;line-height:18px;color:var(--g2-muted)}
+.page .ggd2 .g2-loi{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:18px;color:var(--g2-danger-ink)}
+.page .ggd2 .g2-loi svg{flex:0 0 16px;margin-top:1px}
+.page .ggd2 .g2-ck{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 0;cursor:pointer}
+.page .ggd2 .g2-ck-hop{position:relative;display:block;flex:0 0 22px;width:22px;height:22px;margin-top:1px}
+.page .ggd2 .g2-ck-hop input{-webkit-appearance:none;appearance:none;display:block;width:22px;height:22px;margin:0;border:1.5px solid var(--g2-line-control);border-radius:6px;background:var(--g2-surface);cursor:pointer}
+.page .ggd2 .g2-ck-hop input:checked{background:var(--g2-action);border-color:var(--g2-action)}
+.page .ggd2 .g2-ck-hop input[aria-invalid="true"]{border:2px solid var(--g2-danger-ink)}
+.page .ggd2 .g2-ck-hop svg{position:absolute;top:3px;left:3px;width:16px;height:16px;color:var(--g2-on-action);opacity:0;pointer-events:none}
+.page .ggd2 .g2-ck-hop input:checked + svg{opacity:1}
+.page .ggd2 .g2-ck-hop input:disabled{opacity:.55;cursor:not-allowed}
+@media (forced-colors:active){.page .ggd2 .g2-ck-hop input{-webkit-appearance:auto;appearance:auto}.page .ggd2 .g2-ck-hop svg{display:none}}
+.page .ggd2 .g2-ck-chu{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px;line-height:22px;color:var(--g2-ink)}
+.page .ggd2 .g2-ck-chu small{font-size:12px;line-height:18px;color:var(--g2-muted)}
+.page .ggd2 .g2-ck-chu small.g2-can{color:var(--g2-danger-ink)}
+
+/* ── SR/Alert ── */
+.page .ggd2 .g2-bao{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 16px;border-radius:var(--g2-bo-md);font-size:14px;line-height:22px;color:var(--g2-ink-2)}
+.page .ggd2 .g2-bao svg{flex:0 0 20px;margin-top:1px}
+.page .ggd2 .g2-bao b{display:block}
+.page .ggd2 .g2-bao--loi{background:var(--g2-danger-soft)}
+.page .ggd2 .g2-bao--loi b,.page .ggd2 .g2-bao--loi svg{color:var(--g2-danger-ink)}
+.page .ggd2 .g2-bao--tin{background:var(--g2-info-soft)}
+.page .ggd2 .g2-bao--tin b,.page .ggd2 .g2-bao--tin svg{color:var(--g2-info-ink)}
+
+.page .ggd2 .g2-an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.page .ggd2 *,.page .ggd2 *::before,.page .ggd2 *::after{animation:none!important;transition:none!important}}
