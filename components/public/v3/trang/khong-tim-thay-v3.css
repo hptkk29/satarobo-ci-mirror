@@ -1,0 +1,52 @@
+/* Trang 404 V3 — Figma 225:289475 (desktop: hai cột 600 + 600, khoảng 80, lề 64/120) · 225:292604 (mobile 390: ảnh trên, nút xếp dọc, «Đặt học thử» lên đầu). */
+.page .pub3 .pub-404 { background: var(--pub-surface); color: var(--pub-ink); }
+.page .pub3 .pub-404-trong {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 80px 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 600px);
+  gap: 80px;
+  align-items: start;
+}
+.page .pub3 .pub-404-chu { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-6); min-width: 0; }
+.page .pub3 .pub-404-nho { margin: 0; color: var(--pub-muted); }
+.page .pub3 .pub-404-h1 { margin: 0; color: var(--pub-ink); font-family: var(--v3-font-tieu-de); text-transform: uppercase; overflow-wrap: anywhere; }
+.page .pub3 .pub-404-mo-ta { margin: 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-404-nut { display: flex; flex-wrap: wrap; gap: var(--pub-space-3); }
+.page .pub3 .pub-404-loi { width: 100%; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--pub-ink); }
+.page .pub3 .pub-404-loi-muc {
+  display: flex;
+  align-items: center;
+  gap: var(--pub-space-4);
+  min-height: var(--pub-touch-min);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--pub-line);
+  color: var(--pub-ink);
+  text-decoration: none;
+}
+.page .pub3 .pub-404-loi-muc:hover .pub-t-title { text-decoration: underline; }
+.page .pub3 .pub-404-loi-muc:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-404-loi-icon { flex: none; }
+.page .pub3 .pub-404-loi-chu { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.page .pub3 .pub-404-loi-mo-ta { color: var(--pub-muted); }
+/* Ảnh: Figma là ảnh lớp học có trẻ em (D-ANH) ⇒ linh vật robot đã duyệt cho «Trang 404», đặt trên nền ảnh của khung (cao 720 như Figma). */
+.page .pub3 .pub-404-anh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 720px;
+  border-radius: var(--pub-radius-lg);
+  background: var(--pub-image-bg);
+}
+.page .pub3 .pub-404-anh-img { width: 55%; max-width: 330px; height: auto; }
+
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-404-trong { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-8); padding: var(--pub-space-6) 20px 80px; }
+  .page .pub3 .pub-404-anh { order: -1; min-height: 0; height: 220px; }
+  .page .pub3 .pub-404-anh-img { width: auto; height: 190px; }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-404-nut { flex-direction: column; align-items: stretch; width: 100%; }
+  .page .pub3 .pub-404-nut > :last-child { order: -1; }
+}

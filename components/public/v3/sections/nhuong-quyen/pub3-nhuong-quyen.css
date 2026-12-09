@@ -1,0 +1,94 @@
+/* PS-v3 — khu «Nhượng quyền» (Figma 225:275081 desktop, 225:279086 mobile; gói 225:282327; form lỗi 225:282424 / thành công 225:282534). Chỉ biến `--pub-*`. Tiền tố `pub-nq-`. Form ở `ui/hop-tac-form-v3.tsx` dùng chung tệp này. */
+
+.page .pub3 .pub-nq-an-nhan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
+.page .pub3 .pub-nq-h1,
+.page .pub3 .pub-nq-h2 { margin: 0; color: var(--pub-ink); overflow-wrap: anywhere; text-transform: uppercase; }
+.page .pub3 .pub-nq-nhan { margin: 0 0 var(--pub-space-2); color: var(--pub-action); }
+.page .pub3 .pub-nq-dan { margin: var(--pub-space-3) 0 0; max-width: 720px; color: var(--pub-ink-2); }
+.page .pub3 .pub-nq-rong { margin: var(--pub-space-4) 0 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-nq-ghi-chu { margin: var(--pub-space-4) 0 0; color: var(--pub-muted); }
+.page .pub3 .pub-nq-nguon { margin: var(--pub-space-2) 0 0; color: var(--pub-muted); }
+
+/* ── Hero ──────────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-nq-hero-luoi { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--pub-space-12); align-items: center; }
+.page .pub3 .pub-nq-hero-chu { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-4); min-width: 0; }
+.page .pub3 .pub-nq-hero-chu .pub-nq-h1 { margin-top: var(--pub-space-2); }
+.page .pub3 .pub-nq-nut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pub-space-3); margin-top: var(--pub-space-3); }
+.page .pub3 .pub-nq-hero-anh { display: flex; justify-content: center; min-width: 0; }
+.page .pub3 .pub-nq-hero-anh img.pub-nq-hero-hinh { width: 100%; max-width: 380px; height: auto; }
+
+/* ── Thống kê ──────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-nq-so-ds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--pub-space-8); margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-nq-so { display: flex; flex-direction: column; gap: var(--pub-space-1); min-width: 0; }
+.page .pub3 .pub-nq-so-tri { color: var(--pub-ink); overflow-wrap: anywhere; }
+.page .pub3 .pub-nq-so-nhan { color: var(--pub-ink-2); }
+
+/* ── Hai cột (tiêu đề | nội dung) ──────────────────────────────────────────── */
+.page .pub3 .pub-nq-hai-cot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pub-space-12); align-items: start; }
+.page .pub3 .pub-nq-cot-tieu { display: flex; flex-direction: column; min-width: 0; }
+.page .pub3 .pub-nq-ly-do-ds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--pub-ink); }
+.page .pub3 .pub-nq-ly-do { padding: var(--pub-space-5) 0; border-bottom: 1px solid var(--pub-line); }
+.page .pub3 .pub-nq-ly-do h3,
+.page .pub3 .pub-nq-ly-do p { margin: 0; }
+.page .pub3 .pub-nq-ly-do h3 { color: var(--pub-ink); }
+.page .pub3 .pub-nq-ly-do p + p { margin-top: var(--pub-space-2); }
+.page .pub3 .pub-nq-ly-do .pub-t-body { margin-top: var(--pub-space-2); color: var(--pub-ink-2); }
+
+/* ── Bảng (phí, số liệu tỉnh) ──────────────────────────────────────────────── */
+.page .pub3 .pub-nq-phi { background: var(--pub-cta-soft); }
+.page .pub3 .pub-nq-bang { margin-top: var(--pub-space-6); overflow-x: auto; }
+.page .pub3 .pub-nq-bang:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-nq-bang table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.page .pub3 .pub-nq-bang thead th { padding: var(--pub-space-3) var(--pub-space-3); border-bottom: 1px solid var(--pub-ink); color: var(--pub-ink); text-align: left; vertical-align: bottom; }
+.page .pub3 .pub-nq-bang tbody th,
+.page .pub3 .pub-nq-bang tbody td { padding: var(--pub-space-3); border-bottom: 1px solid var(--pub-line); color: var(--pub-ink); text-align: left; vertical-align: top; font-weight: inherit; }
+.page .pub3 .pub-nq-goi-nhan { display: block; margin-bottom: var(--pub-space-1); color: var(--pub-action); }
+.page .pub3 .pub-nq-luu-y { display: flex; align-items: flex-start; gap: var(--pub-space-2); margin: var(--pub-space-4) 0 0; padding: var(--pub-space-3) var(--pub-space-4); border-radius: var(--pub-radius-md); background: var(--pub-info-soft); color: var(--pub-info-ink); }
+.page .pub3 .pub-nq-luu-y svg { flex: none; margin-top: 2px; }
+
+/* ── Lộ trình ──────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-nq-buoc-ds { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--pub-space-6); margin: var(--pub-space-8) 0 0; padding: 0; list-style: none; }
+.page .pub3 .pub-nq-buoc { display: flex; flex-direction: column; gap: var(--pub-space-2); min-width: 0; }
+.page .pub3 .pub-nq-buoc h3,
+.page .pub3 .pub-nq-buoc p { margin: 0; }
+.page .pub3 .pub-nq-buoc p { color: var(--pub-ink-2); }
+.page .pub3 .pub-nq-so-buoc { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--pub-btn-radius); background: var(--pub-ink); color: var(--pub-surface); }
+
+/* ── Đăng ký (nền tối) + thẻ form ──────────────────────────────────────────── */
+.page .pub3 .pub-nq-dang-ky { background: var(--pub-footer); color: var(--pub-on-footer); }
+.page .pub3 .pub-nq-dang-ky .pub-nq-h2,
+.page .pub3 .pub-nq-dang-ky .pub-nq-dan { color: var(--pub-on-footer); }
+.page .pub3 .pub-nq-dang-ky .pub-nq-nhan,
+.page .pub3 .pub-nq-dang-ky .pub-nq-ghi-chu { color: var(--pub-on-footer-2); }
+.page .pub3 .pub-nq-the { display: flex; flex-direction: column; gap: var(--pub-space-4); min-width: 0; padding: var(--pub-space-8); border-radius: var(--pub-radius-xl); background: var(--pub-surface); color: var(--pub-ink); scroll-margin-top: var(--pub-space-12); }
+.page .pub3 .pub-nq-form { display: flex; flex-direction: column; gap: var(--pub-space-5); }
+.page .pub3 .pub-nq-bay { display: none; }
+.page .pub3 .pub-nq-chon { position: relative; display: block; }
+.page .pub3 .pub-nq-chon select { appearance: none; padding-right: 44px; }
+.page .pub3 .pub-nq-chon svg { position: absolute; right: 14px; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--pub-ink); }
+.page .pub3 .pub-nq-dong-y { display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .pub3 .pub-nq-dong-y-dong { display: flex; align-items: flex-start; gap: var(--pub-space-3); }
+.page .pub3 .pub-nq-dong-y-chu { display: block; min-height: 24px; line-height: 24px; color: var(--pub-ink); }
+.page .pub3 .pub-nq-dong-y-nhan { color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-nq-tich { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-nq-tich:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-nq-lk { display: inline-flex; align-items: center; min-height: 24px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.page .pub3 .pub-nq-loi-gui { padding: var(--pub-space-3) var(--pub-space-4); border-radius: var(--pub-radius-md); background: var(--pub-danger-soft); }
+.page .pub3 .pub-nq-gui .pub-nut { width: 100%; }
+.page .pub3 .pub-nq-xong { align-items: center; text-align: center; padding-top: var(--pub-space-12); padding-bottom: var(--pub-space-12); }
+.page .pub3 .pub-nq-xong h3,
+.page .pub3 .pub-nq-xong p { margin: 0; }
+.page .pub3 .pub-nq-xong-dau { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--pub-radius-xl); background: var(--pub-success-soft); color: var(--pub-success-ink); }
+
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-nq-hero-luoi,
+  .page .pub3 .pub-nq-hai-cot { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-8); }
+  .page .pub3 .pub-nq-hero-anh { justify-content: flex-start; order: -1; }
+  .page .pub3 .pub-nq-hero-anh img.pub-nq-hero-hinh { max-width: 220px; }
+}
+
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-nq-the { padding: var(--pub-space-5); }
+  .page .pub3 .pub-nq-so-ds { grid-template-columns: minmax(0, 1fr); }
+  .page .pub3 .pub-nq-buoc-ds { grid-template-columns: minmax(0, 1fr); }
+}
