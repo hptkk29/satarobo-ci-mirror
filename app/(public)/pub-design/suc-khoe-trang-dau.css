@@ -1,0 +1,187 @@
+/* Trang đầu «Sức khỏe cả nhà» V2 — Figma 227:211864 (1440) / 227:232428 (390). Mọi selector dưới `.page .skv*`.
+ * Màu, phông, kiểu chữ `g2-*`, nút và liên kết là của dùng chung (`ggd2-token.css`, gắn bằng `LOP_GGD2` ở gốc khối). Tệp này chỉ bày bố cục. */
+.page .skv{background:var(--g2-surface)}
+:where(.page) .skv-khung{width:100%;max-width:1440px;margin:0 auto;padding-left:clamp(20px,5.6vw,80px);padding-right:clamp(20px,5.6vw,80px)}
+.page .skv p{margin:0}
+.page .skv :is(.g2-hero,.g2-d1,.g2-d2){text-transform:uppercase}
+.page .skv a.g2-lk{color:var(--g2-ink);font-size:14px;line-height:22px;justify-self:start}
+.page .skv a.g2-nut{width:100%;color:var(--g2-on-cta)}
+.page .skv .g2-nut svg{width:18px;height:18px;flex:none}
+.page .skv ul{list-style:none;margin:0;padding:0}
+.page .skv .skv-nhan{color:var(--g2-action-ink)}
+.page .skv .skv-nhan-mo{color:var(--g2-muted)}
+.page .skv .skv-nhan+h2{padding-top:12px}
+
+/* Đường dẫn */
+.page .skv-duong{border-bottom:1px solid var(--g2-line)}
+.page .skv-duong .skv-khung{display:flex;align-items:center;gap:8px;min-height:53px;font-size:14px;line-height:22px}
+.page .skv .skv-duong a{display:inline-flex;align-items:center;min-height:44px;color:var(--g2-muted);text-decoration:none}
+.page .skv-duong span{color:var(--g2-muted)}
+.page .skv-duong span[aria-current]{color:var(--g2-ink);font-weight:600}
+
+/* Bìa */
+.page .skv-bia{border-bottom:1px solid var(--g2-line)}
+.page .skv-bia .skv-khung{display:grid;gap:32px;padding-top:32px;padding-bottom:44px}
+.page .skv-bia-chu{display:flex;flex-direction:column;gap:20px;min-width:0}
+.page .skv-bia h1 span{display:block}
+.page .skv-bia h1 span+span{margin-top:6px}
+.page .skv-bia h1:focus{outline:none}
+.page .skv-bia h1{scroll-margin-top:88px}
+.page .skv .skv-dan{font-size:17px;line-height:27px;color:var(--g2-ink-2);max-width:640px}
+.page .skv .skv-cam{display:flex;flex-direction:column;gap:10px}
+.page .skv-cam li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:22px;font-weight:600}
+.page .skv-cam svg{flex:none;width:18px;height:18px;margin-top:2px}
+.page .skv-hanh-dong{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.page .skv-anh{position:relative;border-radius:16px;overflow:hidden;background:var(--g2-image-bg);aspect-ratio:35/30}
+.page .skv-anh{display:flex;align-items:center;justify-content:center}
+.page .skv-anh img{width:70%;height:auto;max-height:78%;object-fit:contain}
+.page .skv-anh .skv-ghi{display:none;position:absolute;left:16px;bottom:16px;width:230px;padding:14px;border:1px solid var(--g2-line);border-radius:10px;background:var(--g2-surface)}
+.page .skv-ghi b{display:block;font-size:13px;line-height:18px;font-weight:600}
+.page .skv-ghi span{display:block;margin-top:2px;font-size:12px;line-height:18px;color:var(--g2-muted)}
+
+/* Danh sách công cụ */
+.page .skv-muc-luc{scroll-margin-top:72px}
+.page .skv-muc-luc .skv-khung{padding-top:48px;padding-bottom:48px}
+.page .skv-muc-luc h2{max-width:820px}
+.page .skv .skv-phu{margin-top:12px;font-size:15px;line-height:24px;color:var(--g2-ink-2)}
+.page .skv-hai-nhom{display:grid;gap:28px;margin-top:32px;align-items:start}
+.page .skv-nhom{min-width:0}
+.page .skv-nhom-dau{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--g2-ink)}
+.page .skv-nhom-dau small{flex:none;font-size:14px;line-height:22px;color:var(--g2-muted)}
+.page .skv-ds li{border-bottom:1px solid var(--g2-line)}
+.page .skv-ds button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"hinh hoi mui" "hinh phu mui" "hinh do mui";column-gap:16px;align-items:center;width:100%;min-height:96px;padding:20px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.page .skv-ds i{grid-area:hinh;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;background:var(--g2-action-soft);color:var(--g2-action-ink)}
+.page .skv-nhom-do .skv-ds i{width:40px;height:40px;background:var(--g2-surface-2);color:var(--g2-ink)}
+.page .skv-ds i svg{width:22px;height:22px}
+.page .skv-ds b{grid-area:hoi;font-size:17px;line-height:24px;font-weight:600}
+.page .skv-ds span{grid-area:phu;margin-top:4px;font-size:14px;line-height:22px;color:var(--g2-muted)}
+.page .skv-ds em{grid-area:do;justify-self:start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--g2-warning-soft);color:var(--g2-warning-ink);font-style:normal;font-size:12px;line-height:18px;font-weight:600}
+.page .skv-ds .skv-mui{grid-area:mui;width:18px;height:18px}
+.page .skv-ds button:hover b{text-decoration:underline;text-underline-offset:3px}
+.page .skv-meo{margin-top:12px;padding:16px;border-radius:12px;background:var(--g2-surface-2)}
+.page .skv-meo p{display:flex;align-items:center;gap:8px;font-size:14px;line-height:22px;color:var(--g2-ink-2)}
+.page .skv-meo p:first-child{margin-bottom:6px;font-size:17px;line-height:24px;color:var(--g2-ink)}
+.page .skv-meo svg{width:18px;height:18px;flex:none}
+
+/* Mỗi kết quả gồm */
+.page .skv-gom{background:var(--g2-surface-2)}
+.page .skv-gom .skv-khung{display:grid;gap:28px;padding-top:48px;padding-bottom:48px;align-items:center}
+.page .skv-gom dl{margin:16px 0 0}
+.page .skv-gom dt{padding-top:16px;border-top:1px solid var(--g2-line);font-size:17px;line-height:24px;font-weight:600}
+.page .skv-gom dd{margin:4px 0 16px;font-size:15px;line-height:24px;color:var(--g2-ink-2)}
+.page .skv-gom dd:last-child{margin-bottom:0}
+.page .skv-mau{margin:0;padding:16px;border:1px solid var(--g2-line);border-radius:16px;background:var(--g2-surface);min-width:0}
+.page .skv-mau-dau{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;line-height:18px;font-weight:600;color:var(--g2-muted)}
+.page .skv-mau-dau small{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:400}
+.page .skv-mau-dau svg{width:13px;height:13px}
+.page .skv-mau-muc{display:flex;gap:14px;margin-top:14px;padding:16px;border-radius:12px;background:var(--g2-warning-soft)}
+.page .skv-mau-muc i{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--g2-surface);color:var(--g2-warning-ink)}
+.page .skv-mau-muc i svg{width:20px;height:20px}
+.page .skv-mau-muc em{display:block;font-style:normal;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g2-warning-ink)}
+.page .skv-mau-muc b{display:block;margin-top:4px;font-size:17px;line-height:24px;font-weight:600}
+.page .skv .skv-mau-muc p{margin-top:6px;font-size:14px;line-height:22px;color:var(--g2-ink-2)}
+.page .skv-thang{margin-top:18px}
+.page .skv-ranh{position:relative;height:14px;margin:0 8px;border-radius:999px;background:var(--g2-line)}
+.page .skv-ranh i{position:absolute;top:0;bottom:0;border:1px solid var(--g2-success-ink);background:var(--g2-success-soft)}
+.page .skv-ranh u{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--g2-ink)}
+.page .skv-vach{position:relative;height:18px;margin:8px 8px 0;font-size:12px;line-height:18px;color:var(--g2-muted)}
+.page .skv-vach span{position:absolute;transform:translateX(-50%)}
+.page .skv .skv-thang p{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;line-height:18px;color:var(--g2-ink-2)}
+.page .skv-thang p span{display:inline-flex;align-items:center;gap:6px}
+.page .skv-cg-kn::before{content:"";width:14px;height:10px;border:1px solid var(--g2-success-ink);border-radius:3px;background:var(--g2-success-soft)}
+.page .skv-cg-con::before{content:"";width:3px;height:12px;background:var(--g2-ink)}
+.page .skv-thang small{color:var(--g2-muted)}
+.page .skv .skv-mau-viec{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.page .skv-mau-viec li{display:flex;gap:8px;font-size:14px;line-height:22px}
+.page .skv-mau-viec svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--g2-success-ink)}
+
+/* Bộ quà (OD-06: khối này mang `skv-moi-qua`) */
+.page .skv-qua .skv-khung{padding-top:48px;padding-bottom:48px}
+.page .skv-qua-dau{display:grid;gap:12px;align-items:end}
+.page .skv .skv-qua-dau>p{font-size:15px;line-height:24px;color:var(--g2-ink-2);max-width:440px}
+.page .skv .skv-qua-chu{margin-top:20px;font-size:14px;line-height:22px;color:var(--g2-muted)}
+/* Tranh trang trí vẽ một lần ở khổ 1280×538; thu theo bề ngang khung bằng đơn vị cqi (--k = 1px thiết kế). */
+.page .skv-tranh-khung{margin-top:24px;container-type:inline-size}
+.page .skv-tranh{--k:calc(100cqi / 1280);position:relative;width:100%;height:calc(538 * var(--k));border-radius:16px;overflow:hidden;background:linear-gradient(var(--g2-surface-2) 0 80%,var(--g2-image-bg) 80%)}
+.page .skv-tranh>*{position:absolute}
+.page .skv-tu{left:calc(60 * var(--k));top:calc(40 * var(--k));width:calc(440 * var(--k));height:calc(498 * var(--k));border:1px solid var(--g2-line-strong);border-radius:calc(18 * var(--k)) calc(18 * var(--k)) 0 0;background:var(--g2-surface)}
+.page .skv-nam-cham{position:absolute;left:calc(213 * var(--k));top:calc(60 * var(--k));width:calc(18 * var(--k));height:calc(18 * var(--k));border-radius:999px;background:var(--g2-cta);z-index:1}
+.page .skv-bang{position:absolute;left:calc(28 * var(--k));top:calc(70 * var(--k));width:calc(370 * var(--k));padding:calc(10 * var(--k));border:1px solid var(--g2-line);border-radius:calc(4 * var(--k));background:var(--g2-surface)}
+.page .skv-bang b{display:block;margin-bottom:calc(12 * var(--k));font-size:calc(13 * var(--k));line-height:calc(18 * var(--k));text-transform:uppercase;white-space:nowrap}
+.page .skv-bang>div{display:grid;grid-template-columns:calc(116 * var(--k)) repeat(7,minmax(0,1fr));gap:calc(4 * var(--k));margin-top:calc(6 * var(--k));align-items:center}
+.page .skv-bang i{height:calc(6 * var(--k));margin-right:calc(18 * var(--k));border-radius:3px;background:var(--g2-line-strong)}
+.page .skv-bang u{height:calc(43 * var(--k));border:1px solid var(--g2-line-strong);border-radius:calc(6 * var(--k))}
+.page .skv-bang u.co{border-color:var(--g2-success-ink);background:var(--g2-success-soft)}
+.page .skv-lich{left:calc(560 * var(--k));top:calc(30 * var(--k));display:grid;grid-template-columns:repeat(5,calc(32 * var(--k)));gap:calc(4 * var(--k));padding:calc(16 * var(--k)) calc(10 * var(--k)) calc(10 * var(--k));border:1px solid var(--g2-line);border-radius:4px;background:var(--g2-surface);font-size:calc(12 * var(--k));color:var(--g2-muted)}
+.page .skv-lich span{height:calc(31 * var(--k));padding:0 calc(4 * var(--k));overflow:hidden;line-height:calc(20 * var(--k));border:1px solid var(--g2-line);border-radius:calc(4 * var(--k))}
+.page .skv-lich span.co{background:var(--g2-surface-2);color:var(--g2-ink)}
+.page .skv-cam-nang{left:calc(600 * var(--k));top:calc(280 * var(--k));width:calc(130 * var(--k));height:calc(170 * var(--k));border:1px solid var(--g2-line);border-radius:calc(8 * var(--k));background:var(--g2-surface-2)}
+.page .skv-cam-nang b{position:absolute;left:calc(14 * var(--k));top:calc(14 * var(--k));font-size:calc(14 * var(--k));line-height:calc(18 * var(--k));text-transform:uppercase;white-space:nowrap;color:var(--g2-action-ink)}
+.page .skv-cam-nang img{position:absolute;right:calc(12 * var(--k));bottom:calc(10 * var(--k));width:calc(56 * var(--k));height:auto}
+.page .skv-the{left:calc(800 * var(--k));top:calc(180 * var(--k));width:calc(260 * var(--k));height:calc(210 * var(--k))}
+.page .skv-the span{position:absolute;width:calc(135 * var(--k));height:calc(182 * var(--k));border:1px solid var(--g2-line);border-radius:calc(8 * var(--k));background:linear-gradient(var(--g2-info-soft) 0 50%,var(--g2-surface) 50%)}
+.page .skv-the span:nth-child(1){left:0;top:calc(26 * var(--k))}
+.page .skv-the span:nth-child(2){left:calc(62 * var(--k));top:calc(13 * var(--k));background:linear-gradient(var(--g2-success-soft) 0 50%,var(--g2-surface) 50%)}
+.page .skv-the span:nth-child(3){left:calc(125 * var(--k));top:0;background:linear-gradient(var(--g2-surface-2) 0 50%,var(--g2-surface) 50%)}
+.page .skv-thuoc{left:calc(1130 * var(--k));top:calc(40 * var(--k));display:flex;flex-direction:column;justify-content:space-around;width:calc(62 * var(--k));height:calc(386 * var(--k));padding-left:calc(2 * var(--k));overflow:hidden;border:1px solid var(--g2-line);border-radius:4px;background:var(--g2-surface);font-size:calc(12 * var(--k))}
+.page .skv-thuoc span::before{content:"";display:inline-block;width:calc(24 * var(--k));height:2px;margin-right:calc(4 * var(--k));vertical-align:middle;background:var(--g2-ink)}
+
+/* Công cụ mở rộng */
+.page .skv-mo-rong{border-top:1px solid var(--g2-line)}
+.page .skv-mo-rong .skv-khung{padding-top:40px;padding-bottom:40px}
+.page .skv-mo-rong-dau{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.page .skv-mo-rong-dau>div{display:contents}
+.page .skv-mo-rong-dau .skv-nhan{grid-column:1/-1}
+.page .skv .skv-mo-rong ul{display:grid;margin-top:20px}
+.page .skv-mo-rong li{min-width:0;border-bottom:1px solid var(--g2-line)}
+.page .skv .skv-mo-rong li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"hinh ten mui" "hinh phu mui";column-gap:14px;align-items:center;min-height:74px;padding:12px 0;color:var(--g2-ink);text-decoration:none}
+.page .skv-mo-rong li a>svg{grid-area:hinh;width:20px;height:20px}
+.page .skv-mo-rong li b{grid-area:ten;font-size:17px;line-height:24px;font-weight:600}
+.page .skv-mo-rong li span{grid-area:phu;font-size:14px;line-height:22px;color:var(--g2-muted)}
+.page .skv-mo-rong li a>svg.skv-mui{grid-area:mui;width:18px;height:18px;color:var(--g2-muted)}
+.page .skv-mo-rong li a:hover b{text-decoration:underline;text-underline-offset:3px}
+
+/* Trước khi dùng */
+.page .skv-truoc{background:var(--g2-surface-2);color:var(--g2-ink-2)}
+.page .skv-truoc .skv-khung{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:40px;padding-bottom:48px;font-size:15px;line-height:24px}
+.page .skv-truoc p{margin:0;max-width:880px}
+.page .skv-truoc .skv-truoc-t{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--g2-ink)}
+.page .skv-truoc-t svg{width:20px;height:20px;color:var(--g2-action-ink)}
+.page .skv-truoc a{color:var(--g2-ink);font-weight:600}
+
+@media (min-width:640px){
+  .page .skv a.g2-nut{width:auto}
+}
+@media (min-width:640px) and (max-width:899px){.page .skv-anh{aspect-ratio:16/10}}
+/* Tablet (Figma 227:227518): H1 hai dòng cỡ d1; H2 danh mục cỡ d2, các H2 còn lại 34px; công cụ mở rộng một cột. */
+@media (min-width:768px) and (max-width:899px){
+  .page .ggd2.skv .skv-bia h1.g2-hero{font-size:72px;line-height:78px}
+  .page .skv-bia h1 span:nth-child(-n+2){display:inline}
+  .page .skv-bia h1 span+span{margin-top:0}
+  .page .ggd2.skv .skv-muc-luc h2.g2-d1{font-size:56px;line-height:61px}
+  .page .ggd2.skv h2.g2-d2{font-size:34px;line-height:37px}
+}
+@media (min-width:768px){.page .skv-bia h1 span+span{margin-top:10px}}
+/* Hai cột hẹp (900–1199): 96px làm «KHỎE MẠNH» tràn cột. */
+@media (min-width:900px) and (max-width:1199px){.page .ggd2.skv .skv-bia h1.g2-hero{font-size:clamp(68px,7.6vw,88px);line-height:1.1}}
+@media (min-width:900px){
+  .page .skv .skv-mo-rong ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .page .skv-bia .skv-khung{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5.6vw,80px);align-items:center;padding-top:56px;padding-bottom:72px}
+  .page .skv-bia-chu{gap:24px}
+  .page .skv .skv-dan{font-size:19px;line-height:30px}
+  .page .skv-cam li{font-size:15px;line-height:24px}
+  .page .skv-anh{aspect-ratio:560/620}
+  .page .skv-anh .skv-ghi{display:block}
+  .page .skv-muc-luc .skv-khung{padding-top:72px;padding-bottom:72px}
+  .page .skv-hai-nhom{grid-template-columns:minmax(0,736fr) minmax(0,480fr);gap:clamp(32px,4.4vw,64px)}
+  .page .skv-ds b{font-size:20px;line-height:28px}
+  .page .skv-nhom-do .skv-ds b{font-size:17px;line-height:24px}
+  .page .skv-gom .skv-khung{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(40px,6.7vw,96px);padding-top:72px;padding-bottom:72px}
+  .page .skv-mau{padding:20px}
+  .page .skv-qua .skv-khung{padding-top:80px;padding-bottom:64px}
+  .page .skv-qua-dau{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+  .page .skv-mo-rong .skv-khung{padding-top:72px;padding-bottom:64px}
+}
+/* Bìa đúng khổ thiết kế: cột chữ 640, ảnh 560. */
+@media (min-width:1200px){.page .skv-bia .skv-khung{grid-template-columns:minmax(0,1fr) minmax(0,560px)}}
+@media (min-width:1100px){.page .skv .skv-mo-rong ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
