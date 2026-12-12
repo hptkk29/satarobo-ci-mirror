@@ -1,0 +1,4 @@
+/* «Mở quà đã nhận» ở đầu trang tính năng — Góc gia đình V2. */
+.page .ggd-lv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:12px;margin-bottom:0;font-size:14px;color:var(--muted)}
+.page .ggd-lv .btn{min-height:44px;display:inline-flex;align-items:center}
+@media print{.page .ggd-lv{display:none}}

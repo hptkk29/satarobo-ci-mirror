@@ -1,0 +1,4 @@
+{
+  "ghiChu": "Lệch SEO ĐÃ DUYỆT khi cờ V3 BẬT (ADR-PS-02 §7.2). Mỗi mục: khoa (khoá phẳng), tu/den (chuỗi JSON, tuỳ chọn), lyDo (≥ 10 ký tự). Rỗng = cờ BẬT phải khớp V2 tuyệt đối. Thêm mục chỉ khi Owner/Điều phối duyệt lệch đó; mục không còn xảy ra cũng bị lưới báo lỗi.",
+  "lech": []
+}
