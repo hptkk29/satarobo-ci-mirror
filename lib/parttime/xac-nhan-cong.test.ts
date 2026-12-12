@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { xetBuoiDay, xetXacNhanTruc } from "./xac-nhan-cong";
+
+const h = (hh: number, mm = 0) => hh * 60 + mm;
+const TOI = { tu: h(17, 15), den: h(21) };
+const x = (p: Partial<Parameters<typeof xetXacNhanTruc>[0]> = {}) =>
+  xetXacNhanTruc({ ca: TOI, vao: h(17, 15), ra: h(21), duocDenLuc: null, duocVeLuc: null, ...p });
+
+describe("xetXacNhanTruc", () => {
+  it("[XNC-01] vào đúng giờ, ra đúng giờ ⇒ DU, không trừ", () => {
+    expect(x()).toMatchObject({ trangThai: "DU", truDeXuat: 0 });
+  });
+
+  it("[XNC-02] ca thật 09/12: quét 17:05–20:15 ca Tối ⇒ về sớm 45′ ⇒ đề xuất trừ 0,25, KHÔNG còn 'đủ ca'", () => {
+    const r = x({ vao: h(17, 5), ra: h(20, 15) });
+    expect(r).toMatchObject({ trangThai: "CHO_QLCS_DE_XUAT", veSomPhut: 45, diMuonPhut: 0, truDeXuat: 0.25 });
+  });
+
+  it("[XNC-03] ngưỡng muộn: 14′ không trừ, 15′ trừ 0,25", () => {
+    expect(x({ vao: h(17, 29) }).truDeXuat).toBe(0);
+    expect(x({ vao: h(17, 30) }).truDeXuat).toBe(0.25);
+  });
+
+  it("[XNC-04] ngưỡng sớm: 30′ không trừ, 31′ trừ 0,25, 60′ trừ 0,5", () => {
+    expect(x({ ra: h(20, 30) }).truDeXuat).toBe(0);
+    expect(x({ ra: h(20, 29) }).truDeXuat).toBe(0.25);
+    expect(x({ ra: h(20) }).truDeXuat).toBe(0.5);
+  });
+
+  it("[XNC-05] muộn + sớm cộng lại, trần 1 công", () => {
+    expect(x({ vao: h(17, 40), ra: h(20, 20) }).truDeXuat).toBe(0.5);
+    expect(x({ vao: h(19), ra: h(19, 30) }).truDeXuat).toBe(1);
+  });
+
+  it("[XNC-06] đơn về sớm đã duyệt: về đúng giờ đã xin ⇒ DU; vượt giờ đã xin ⇒ chỉ phần vượt vào đề xuất", () => {
+    expect(x({ ra: h(20, 15), duocVeLuc: h(20, 15) })).toMatchObject({ trangThai: "DU", veSomPhut: 0 });
+    expect(x({ ra: h(19, 45), duocVeLuc: h(20, 15) })).toMatchObject({ veSomPhut: 30, truDeXuat: 0 });
+    expect(x({ ra: h(19, 30), duocVeLuc: h(20, 15) })).toMatchObject({ veSomPhut: 45, truDeXuat: 0.25 });
+  });
+
+  it("[XNC-07] đơn đi muộn đã duyệt: đến trong giờ đã xin ⇒ DU; vượt ⇒ phần vượt", () => {
+    expect(x({ vao: h(17, 50), duocDenLuc: h(18) })).toMatchObject({ trangThai: "DU", diMuonPhut: 0 });
+    expect(x({ vao: h(18, 20), duocDenLuc: h(18) }).truDeXuat).toBe(0.25);
+  });
+
+  it("[XNC-08] thiếu lượt: không đoán — chờ QLCS; không có lượt nào ⇒ đề xuất trừ trọn 1", () => {
+    expect(x({ vao: null })).toMatchObject({ trangThai: "CHO_QLCS_THIEU_LUOT", truDeXuat: 0 });
+    expect(x({ ra: null })).toMatchObject({ trangThai: "CHO_QLCS_THIEU_LUOT", truDeXuat: 0 });
+    expect(x({ vao: null, ra: null })).toMatchObject({ trangThai: "CHO_QLCS_THIEU_LUOT", truDeXuat: 1 });
+  });
+
+  it("[XNC-09] đơn xin rộng hơn khung ca không làm rộng thêm ca", () => {
+    expect(x({ vao: h(17, 5), duocDenLuc: h(16) }).diMuonPhut).toBe(0);
+    expect(x({ ra: h(21, 30), duocVeLuc: h(22) }).veSomPhut).toBe(0);
+  });
+});
+
+describe("xetBuoiDay", () => {
+  const b = (p: Partial<Parameters<typeof xetBuoiDay>[0]> = {}) =>
+    xetBuoiDay({ daQuaGioKetThuc: true, daDiemDanh: true, soHocVien: 8, soNhanXet: 8, ...p });
+  it("[XNC-10] chỉ DA_DAY khi đã qua giờ, đã điểm danh và nhận xét đủ", () => {
+    expect(b()).toBe("DA_DAY");
+    expect(b({ daQuaGioKetThuc: false })).toBe("CHUA_DIEN_RA");
+    expect(b({ daDiemDanh: false })).toBe("THIEU_DIEM_DANH");
+    expect(b({ soNhanXet: 7 })).toBe("THIEU_NHAN_XET");
+  });
+});
+
+import { soCaHopLe } from "./xac-nhan-cong";
+describe("soCaHopLe", () => {
+  it("XNC-11 chỉ nhận bội số 0,25 trong [0,1]", () => {
+    for (const x of [0, 0.25, 0.5, 0.75, 1]) expect(soCaHopLe(x)).toBe(true);
+    for (const x of [-0.25, 0.3, 1.25, Number.NaN]) expect(soCaHopLe(x)).toBe(false);
+  });
+});
+
+import { lyDoBuoiChuaDu } from "./xac-nhan-cong";
+describe("lyDoBuoiChuaDu", () => {
+  const ok = { attendanceRecorded: 8, attendanceExpected: 8, commentsCompleted: 8, commentsExpected: 8 };
+  it("XNC-12 đủ điểm danh + nhận xét ⇒ null; không có dữ liệu ⇒ null (không đoán)", () => {
+    expect(lyDoBuoiChuaDu(ok)).toBeNull();
+    expect(lyDoBuoiChuaDu(null)).toBeNull();
+  });
+  it("XNC-13 thiếu điểm danh / thiếu nhận xét / chưa biết sĩ số ⇒ có lý do", () => {
+    expect(lyDoBuoiChuaDu({ ...ok, attendanceRecorded: 5 })).toMatch(/điểm danh/);
+    expect(lyDoBuoiChuaDu({ ...ok, commentsCompleted: 3 })).toMatch(/nhận xét/);
+    expect(lyDoBuoiChuaDu({ ...ok, commentsExpected: null })).toMatch(/nhận xét/);
+  });
+});

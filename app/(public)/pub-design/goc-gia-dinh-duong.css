@@ -1,0 +1,7 @@
+/* ── Dòng đường dẫn trên đầu các trang khu quà ── */
+:where(.page) .ggd-duong{border-bottom:1px solid var(--g2-line)}
+:where(.page) .ggd-duong ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;max-width:1240px;min-height:53px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.page .ggd-duong li{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;line-height:22px;color:var(--g2-muted)}
+.page .ggd-duong li+li::before{content:"/"}
+.page .ggd-duong li a{display:inline-flex;align-items:center;min-height:44px;color:var(--g2-muted);text-decoration:none}
+.page .ggd-duong li [aria-current]{color:var(--g2-ink);font-weight:600}
