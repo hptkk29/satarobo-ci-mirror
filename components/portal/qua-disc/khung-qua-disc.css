@@ -1,0 +1,4 @@
+/* Khung quà DISC trong Cổng PH: một tấm nền SÁNG riêng (chữ trong tờ quà dùng token sáng; nền Cổng có thể tối), không phóng to theo màn hình lớn của Public Site. Mọi selector có phạm vi .qd-cong. */
+.page.qd-cong{background:var(--bg);color:var(--text);zoom:1;overflow-x:visible;transition:none;margin:0;padding:16px;border-radius:16px}
+.page.qd-cong .dv2-qua-nut{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.page.qd-cong .dv2-o-ten{margin:0 0 12px}
