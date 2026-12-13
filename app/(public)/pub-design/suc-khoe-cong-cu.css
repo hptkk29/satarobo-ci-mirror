@@ -1,0 +1,187 @@
+/* Màn MỘT CÔNG CỤ của «Sức khỏe cả nhà» V2 — Figma 227:215307/215695 (1440), 227:235332/235658 (390), 227:219692 (khẩn cấp).
+ * Chỉ bày lại: cấu trúc và lớp `sk2-*` của mã giữ nguyên (cổng OD-06 và bản in bám vào chúng). Màu và phông là token dùng chung. */
+.page .skv-cc{background:var(--g2-surface)}
+.page .skv-cc .skv-khung{width:100%;max-width:1440px;margin:0 auto;padding-left:clamp(20px,5.6vw,80px);padding-right:clamp(20px,5.6vw,80px)}
+.page .skv-cc a{color:var(--g2-ink)}
+.page .skv-cc .skv-duong{border-bottom:1px solid var(--g2-line)}
+.page .skv-cc .skv-duong .skv-khung{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:53px;font-size:14px;line-height:22px}
+.page .skv-cc .skv-duong a{display:inline-flex;align-items:center;min-height:44px;color:var(--g2-muted);text-decoration:none}
+.page .skv-cc .skv-duong span{color:var(--g2-muted)}
+.page .skv-cc .skv-duong span[aria-current]{color:var(--g2-ink);font-weight:600}
+
+/* Thanh công cụ: điện thoại = tên đang mở + «Tất cả công cụ»; màn rộng = dãy thẻ. */
+.page .skv-tab{border-bottom:1px solid var(--g2-line)}
+.page .skv-cc .skv-tab .skv-khung{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.page .skv-tab-dang{margin:0;font-size:17px;line-height:24px;font-weight:600}
+.page .skv-tab-dang small{display:block;font-size:12px;line-height:18px;font-weight:400;color:var(--g2-muted)}
+.page .skv-tab button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;color:var(--g2-ink);font:inherit;font-weight:600;font-size:14px;line-height:20px;cursor:pointer;white-space:nowrap}
+.page .skv-tab button svg{width:18px;height:18px;flex:none}
+.page .skv-tab .skv-tab-ve{padding:0 16px;border:1px solid var(--g2-line-strong);border-radius:var(--g2-bo-nut)}
+.page .skv-tab ul,.page .skv-tab-so{display:none}
+
+/* Thân: một cột; màn rộng chia cột chính + cột ghi chú. */
+.page .skv-cc .skv-cc-than{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px;padding-bottom:56px;align-items:start}
+.page .skv-cc-dau p{margin:0}
+.page .skv-cc-dau>p:first-child{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;font-weight:600;color:var(--g2-action-ink)}
+.page .skv-cc-dau i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--g2-action-soft)}
+.page .skv-cc-dau i svg{width:20px;height:20px}
+.page .skv-cc-dau h1{margin-top:12px;text-transform:uppercase}
+.page .skv-cc-dau h1:focus{outline:none}
+.page .skv-cc-dau h1{scroll-margin-top:88px}
+.page .skv-cc .skv-cc-dau .skv-cc-mo-ta{margin-top:10px;font-size:15px;line-height:24px;color:var(--g2-ink-2)}
+.page .skv-cc-chinh{min-width:0}
+.page .skv-cc-ben{display:flex;flex-direction:column;gap:20px;min-width:0}
+.page .skv-cc-ben>div{padding-top:20px;border-top:1px solid var(--g2-line)}
+.page .skv-cc-ben p{margin:0;font-size:15px;line-height:24px;color:var(--g2-ink-2)}
+.page .skv-cc-ben p:first-child{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:17px;color:var(--g2-ink)}
+.page .skv-cc-ben svg{width:18px;height:18px;flex:none}
+
+/* ── Phiếu hỏi ── */
+.page .skv-cc .sk2-cc{display:flex;flex-direction:column}
+.page .skv-cc .sk2-hoi{gap:0}
+.page .skv-cc .sk2-hoi>*{margin-top:20px}
+.page .skv-cc .sk2-hoi>.sk2-cau,.page .skv-cc .sk2-hoi>.sk2-hang,.page .skv-cc .sk2-hoi>.sk2-chon,.page .skv-cc .sk2-hoi>.sk2-nhom{padding-top:20px;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-nhom .sk2-cau+.sk2-cau{padding-top:20px;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-nhom h3{padding-top:0;border:0;font-family:var(--g2-font-chu);font-size:20px;line-height:28px;font-weight:600;letter-spacing:0}
+.page .skv-cc .sk2-nhom .sk2-cau+h3,.page .skv-cc .sk2-nhom h3+.sk2-cau{margin-top:0}
+.page .skv-cc .sk2-chon legend,.page .skv-cc .sk2-so>span:first-child{margin-bottom:10px;font-size:17px;line-height:24px;font-weight:600;color:var(--g2-ink)}
+.page .skv-cc .sk2-an+div{margin-top:0}
+.page .skv-cc .sk2-hang .sk2-chon legend{margin-bottom:6px;font-size:13px;line-height:18px}
+.page .skv-cc .sk2-hang .sk2-chon label{min-width:88px}
+/* Lựa chọn (radio card): MỖI ô một khung viền riêng, cách nhau 12px — không còn dải xám chung khiến hai ô chưa chọn trông dính làm một (HF4, chỉ
+   thị Owner 02/12 mục 5). Đã chọn = nền đậm + dấu ✓ (không chỉ dựa vào màu); chưa chọn = nền mặt + viền điều khiển. Sáng/Tối dùng chung token. */
+.page .skv-cc .sk2-chon>div{gap:12px;padding:0;border-radius:0;background:none}
+.page .skv-cc .sk2-chon label{flex:1 1 0;min-width:min(100%,132px)}
+.page .skv-cc .sk2-chon label span{justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 16px;border:1.5px solid var(--g2-line-control);border-radius:var(--g2-bo-md);background:var(--g2-surface);font-size:15px;line-height:20px;font-weight:600;text-align:center;color:var(--g2-ink);transition:border-color .15s,background-color .15s,color .15s}
+.page .skv-cc .sk2-chon label:hover input:not(:checked)+span{border-color:var(--g2-ink);background:var(--g2-surface-2)}
+.page .skv-cc .sk2-chon input:checked+span{border-color:var(--g2-selected);background:var(--g2-selected);color:var(--g2-surface)}
+.page .skv-cc .sk2-chon input:checked+span::before{content:"✓";font-weight:700}
+.page .skv-cc .sk2-chon input:focus-visible+span{outline:2px solid var(--g2-focus);outline-offset:3px}
+.page .skv-cc .sk2-o{font-size:13px;line-height:18px;color:var(--g2-ink)}
+.page .skv-cc :is(.sk2-o input,.sk2-o select,.sk2-so input){min-height:52px;padding:0 14px;border:1px solid var(--g2-line-control);border-radius:var(--g2-bo-md);background:var(--g2-surface);color:var(--g2-ink);font-size:16px}
+.page .skv-cc .sk2-so input[aria-invalid="true"]{border-color:var(--g2-danger-ink);box-shadow:0 0 0 1px var(--g2-danger-ink)}
+/* Toàn site ép quầng cam `!important` cho ô đang chọn (`fx.js`); ở đây theo viền SR/Input của V2. */
+.page .skv-cc :is(.sk2-o input,.sk2-o select,.sk2-so input):focus-visible{box-shadow:0 0 0 2px var(--g2-action)!important}
+.page .skv-cc .sk2-so input[aria-invalid="true"]:focus-visible{box-shadow:0 0 0 2px var(--g2-danger-ink)!important}
+/* Tiêu đề trong phiếu và kết quả phải đọc được ngay: tắt hiệu ứng mờ-theo-cuộn của site (`phan-bo-sung.css`), như khối dùng chung đã làm. */
+.page .skv-cc .sk2-cc :is(h2,h3){opacity:1!important;animation:none!important;translate:none!important;clip-path:none!important}
+.page .skv-cc .sk2-ck input{accent-color:var(--g2-action)}
+.page .skv-cc .sk2-goiy{font-size:12px;line-height:18px;color:var(--g2-muted)}
+.page .skv-cc .sk2-loi{font-size:13px;line-height:20px;color:var(--g2-danger-ink)}
+.page .skv-cc .sk2-xem{align-self:stretch}
+.page .skv-cc .sk2-xem:hover{color:var(--g2-on-cta)}
+.page .skv-cc .sk2-link{align-self:flex-start;font-size:14px;color:var(--g2-ink)}
+.page .skv-cc .sk2-giu .sk2-ck span{font-size:14px;color:var(--g2-ink)}
+.page .skv-cc .sk2-giu small{color:var(--g2-muted)}
+
+/* ── Cảnh báo y tế: nền đỏ đậm không đổi theo chủ đề (Figma «Khẩn cấp»). ── */
+.page .skv-cc .sk2-do{padding:18px;border:0;border-radius:12px;background:var(--g2-khan-cap);color:var(--g2-on-khan-cap)}
+.page .skv-cc .sk2-do b{display:block;font-size:17px;line-height:24px}
+.page .skv-cc .sk2-do p{margin-top:6px;font-size:15px;line-height:24px}
+.page .skv-cc .sk2-do a{color:var(--g2-on-khan-cap);font-weight:600}
+.page .skv-cc .sk2-do .sk2-goi{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:14px;border-radius:var(--g2-bo-nut);background:var(--g2-on-khan-cap);color:var(--g2-khan-cap);font-size:16px;text-decoration:none}
+
+/* ── Kết quả ── Màn riêng (Figma 227:215695 / 235658 / 219336): phiếu hỏi ẩn (`hidden`), đầu trang và cột ghi chú của phiếu không dựng. */
+.page .skv-cc .sk2-hoi[hidden]{display:none}
+.page .skv-cc .sk2-kq{margin:0;padding:0;border:0;border-radius:0;background:var(--g2-surface);gap:24px}
+.page .skv-cc .sk2-kq-chinh,.page .skv-cc .sk2-kq-hieu{display:flex;flex-direction:column;gap:18px;min-width:0}
+.page .skv-cc .sk2-kq-dau h1{font-family:var(--g2-font-chu);font-size:13px;line-height:18px;font-weight:600;letter-spacing:0;color:var(--g2-muted)}
+.page .skv-cc .sk2-kq-hieu{padding-top:20px;border-top:1px solid var(--g2-line);gap:14px}
+.page .skv-cc .sk2-kq-hieu h2{font-family:var(--g2-font-chu);font-size:17px;line-height:24px;font-weight:600;letter-spacing:0}
+.page .skv-cc .sk2-kq-hieu .sk2-gioihan{border:0;padding:0}
+.page .skv-cc .sk2-kq-lam{display:grid;gap:28px;padding-top:28px;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-kq-lam>div{min-width:0}
+.page .skv-cc .sk2-kq-lam h3{margin:0 0 14px}
+.page .skv-cc .sk2-kq .sk2-in>.sk2-giu{margin-top:8px;padding-top:12px;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-in-nut{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.page .skv-cc .sk2-in-nut .sk2-link{align-self:center;justify-self:start}
+.page .skv-cc .sk2-in-nut .g2-nut{width:100%}
+.page .skv-cc .sk2-solieu{font-family:var(--g2-font-tieu-de);font-size:44px;line-height:48px;font-weight:800;color:var(--g2-ink)}
+.page .skv-cc .sk2-kq h3{margin-top:12px;font-family:var(--g2-font-tieu-de);font-size:23px;line-height:26px;font-weight:800;letter-spacing:0;text-transform:uppercase}
+.page .skv-cc .sk2-kq .sk2-who{padding:0;border:0}
+.page .skv-cc .sk2-kq .sk2-who h3{margin:0}
+.page .skv-cc .sk2-kq .sk2-who>.sk2-who-so{font-family:var(--g2-font-tieu-de);font-size:44px;line-height:48px;font-weight:800;color:var(--g2-ink)}
+.page .skv-cc .sk2-kq .sk2-who .sk2-who-canh{border:0;background:var(--g2-danger-soft);color:var(--g2-ink)}
+.page .skv-cc .sk2-nguoi{margin:0;font-size:14px;line-height:22px;color:var(--g2-muted)}
+.page .skv-cc .sk2-than{background:var(--g2-line)}
+.page .skv-cc .sk2-dai{background:var(--g2-success-soft);box-shadow:inset 0 0 0 1px var(--g2-success-ink)}
+.page .skv-cc .sk2-vach{background:var(--g2-line-control)}
+.page .skv-cc .sk2-vach small,.page .skv-cc .sk2-hinh figcaption{color:var(--g2-muted)}
+.page .skv-cc .sk2-kim{width:4px;margin-left:-2px;background:var(--g2-ink);box-shadow:0 0 0 2px var(--g2-surface)}
+.page .skv-cc .sk2-cot i{background:var(--g2-line)}
+.page .skv-cc .sk2-cot i b{background:var(--g2-action)}
+.page .skv-cc .sk2-odem span{border-color:var(--g2-line-strong)}
+.page .skv-cc .sk2-odem span.day{border-color:var(--g2-success-ink);background:var(--g2-success-soft)}
+.page .skv-cc .sk2-odem span.nua{border-color:var(--g2-success-ink);background:linear-gradient(90deg,var(--g2-success-soft) 50%,transparent 50%)}
+.page .skv-cc .sk2-dong{gap:0}
+.page .skv-cc .sk2-dong li{padding:14px 0;border-bottom:1px solid var(--g2-line)}
+.page .skv-cc .sk2-dong small,.page .skv-cc .sk2-nguon{color:var(--g2-muted)}
+.page .skv-cc .sk2-viec{list-style:none;padding:0;gap:0;counter-reset:viec;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-viec li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--g2-line);counter-increment:viec}
+.page .skv-cc .sk2-viec li::before{content:counter(viec);display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:999px;background:var(--g2-ink);color:var(--g2-surface);font-size:12px;line-height:1;font-weight:600}
+.page .skv-cc .sk2-gioihan{padding-top:16px;border-top:1px solid var(--g2-line);color:var(--g2-muted)}
+.page .skv-cc .sk2-in{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan{display:flex;flex-direction:column;gap:16px;min-width:0;padding-bottom:0}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan :is(.ggd-tk,.ggd-p){max-width:none;margin-left:0;margin-right:0}
+/* Phiếu nhận quà trong khung dùng chung: rộng hết cột chính (không co về 480–560px căn giữa) — Owner 02/12 mục 5 «không để form quá hẹp». */
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd-p.wrap{width:100%;padding-left:0;padding-right:0}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd2.ggd-p .ggd-p-khung,.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd2 .g2-pn{max-width:none}
+/* HF5 §2: ô nhập ĐẦU khối — phiếu (SĐT/nút) lên trước, giới thiệu bộ quà (lời mời, ảnh 3 món, danh sách món) xuống SAU phiếu. Phần giới thiệu không có
+   phần tử nhận Tab ⇒ thứ tự Tab vẫn bắt đầu ở ô nhập; trình đọc màn hình vẫn đọc theo DOM (giới thiệu trước). Tiêu đề phiếu trùng tiêu đề khung ⇒ ẩn. */
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd2.ggd-p .ggd-p-khung{display:flex;flex-direction:column}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd-p-khung>:is(.g2-pn,.ggd-p-da-nhan){order:-1}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd-p-khung>.g2-pn{margin-top:0;padding-top:0;border-top:0}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd-p-khung>.ggd-p-moi{margin-top:24px;padding-top:20px;border-top:1px solid var(--g2-line)}
+.page .skv-cc .sk2-kq>.sk2-moqua--nhan .ggd-p-khung>.g2-pn>.g2-h1{display:none}
+.page .skv-cc .sk2-chan{border-top:1px solid var(--g2-line);color:var(--g2-muted)}
+
+@media (min-width:640px){
+  .page .skv-cc .sk2-in-nut .g2-nut{width:auto}
+  .page .skv-cc .sk2-xem{align-self:flex-start;min-width:200px}
+  .page .skv-cc .sk2-do .sk2-goi{display:inline-flex;padding:0 40px}
+  .page .skv-cc .sk2-solieu{font-size:56px;line-height:61px}
+}
+@media (min-width:1100px){
+  .page .skv-tab-dang{display:none}
+  .page .skv-cc .skv-tab .skv-khung{justify-content:flex-start;gap:24px}
+  .page .skv-tab .skv-tab-ve{padding:0 14px}
+  .page .skv-tab ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;align-self:stretch}
+  .page .skv-tab li{display:flex}
+  .page .skv-tab li button{padding:0;border-bottom:2px solid transparent;color:var(--g2-ink-2);font-size:14px}
+  .page .skv-tab li button[aria-current]{border-bottom-color:var(--g2-ink);color:var(--g2-ink)}
+  .page .skv-cc .skv-tab-so{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+}
+@media (min-width:1280px){.page .skv-tab ul{gap:28px}.page .skv-tab li button{font-size:15px}}
+/* Chữ công cụ dài: ở khoảng 1100–1279 bỏ biểu tượng để dãy thẻ không tràn. */
+@media (min-width:1100px) and (max-width:1279px){.page .skv-tab li button svg{display:none}.page .skv-cc .skv-tab .skv-khung{gap:16px}.page .skv-tab ul{gap:14px}}
+/* Màn kết quả và màn khẩn cấp: một cột thân trang. */
+.page .skv-cc[data-man="ket-qua"] .skv-cc-than,.page .skv-cc[data-man="khan-cap"] .skv-cc-than{grid-template-columns:minmax(0,1fr);grid-template-areas:"chinh"}
+.page .skv-cc[data-man="ket-qua"] .skv-cc-chinh,.page .skv-cc[data-man="khan-cap"] .skv-cc-chinh{grid-area:chinh}
+/* Khẩn cấp (Figma 227:219692 / 239205): một cột giữa trang, nút «Gọi 115» to nhất. Chữ giữ nguyên chữ của mã. */
+.page .skv-cc[data-man="khan-cap"] .skv-cc-chinh{width:100%;max-width:720px;margin:0 auto}
+.page .skv-cc[data-man="khan-cap"] .sk2-kq .sk2-do{padding:22px}
+.page .skv-cc[data-man="khan-cap"] .sk2-kq .sk2-do b{font-family:var(--g2-font-tieu-de);font-size:34px;line-height:38px;font-weight:800;text-transform:uppercase}
+.page .skv-cc[data-man="khan-cap"] .sk2-kq .sk2-do p{font-size:17px;line-height:27px}
+.page .skv-cc[data-man="khan-cap"] .sk2-kq .sk2-do .sk2-goi{display:flex;min-height:60px;margin-top:18px;font-size:19px}
+@media (min-width:900px){
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq{display:grid;grid-template-columns:minmax(0,653fr) minmax(0,400fr);column-gap:clamp(32px,4.8vw,69px);row-gap:40px;align-items:start}
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq>*{grid-column:1/-1}
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq>.sk2-kq-chinh{grid-column:1;grid-row:1}
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq>.sk2-kq-hieu{grid-column:2;grid-row:1}
+  /* HF5 §2 (Owner: form ở 1785px = FAIL): CÓ khối nhận (cổng !khongMoi mở) ⇒ khối nhận hồ sơ/email đứng CẠNH tóm tắt (cột phải, hàng 1, ở màn đầu),
+     «Hiểu kết quả» xuống dưới tóm tắt ở cột chính. Mức cảnh báo / không mời ⇒ không có khối nhận, «Hiểu kết quả» giữ cột bên. */
+  /* Khối nhận trải hàng 1–2 (hàng 2 là 1fr) ⇒ hàng 1 chỉ cao bằng tóm tắt, «Hiểu kết quả» nối ngay dưới tóm tắt — không hố trắng cột trái.
+     Hai cột bằng nhau khi có khối nhận: ở 900–1100px ô nhập vẫn ~330px (cột 400fr chỉ còn ~250px — Owner «không để form quá hẹp»). */
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq:has(>.sk2-moqua--nhan){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq>.sk2-moqua--nhan{grid-column:2;grid-row:1/span 2}
+  .page .skv-cc[data-man="ket-qua"] .sk2-kq:has(>.sk2-moqua--nhan)>.sk2-kq-hieu{grid-column:1;grid-row:2}
+  .page .skv-cc .sk2-kq-lam{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4.8vw,69px)}
+  .page .skv-cc[data-man="ket-qua"] .sk2-chan,.page .skv-cc[data-man="ket-qua"] .skv-cc-chinh{max-width:none}
+}
+@media (min-width:900px){
+  .page .skv-cc .skv-cc-than{grid-template-columns:minmax(0,784fr) minmax(0,400fr);grid-template-areas:"dau dau" "chinh ben";column-gap:clamp(40px,6.7vw,96px);padding-top:48px;padding-bottom:96px}
+  .page .skv-cc-dau{grid-area:dau}
+  .page .skv-cc-chinh{grid-area:chinh}
+  .page .skv-cc-ben{grid-area:ben}
+  .page .skv-cc .sk2-hoi>:first-child{margin-top:0;padding-top:20px;border-top:1px solid var(--g2-line)}
+}

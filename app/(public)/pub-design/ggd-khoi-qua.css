@@ -1,0 +1,65 @@
+/* KHỐI QUÀ TẶNG DÙNG CHUNG của Góc gia đình — tự nạp theo component (không phụ thuộc trang nào nạp `goc-gia-dinh-mo-qua.css`).
+   Dùng ở: «Niềm vui chưa dừng lại» (`niem-vui-tiep-theo.tsx`), CTA gọn «Khám phá bộ quà tặng» (`khoi-kham-pha-qua.tsx`), lời mời tài khoản (`khoi-tai-khoan-gia-dinh.tsx`).
+   Token `--g2-*` do gốc `.ggd2` (LOP_GGD2) cấp, nên tự theo sáng/tối. Mọi selector có phạm vi .page. Mốc 375px là chính.
+   Trước đây khối `.ggd-nv` nằm trong `goc-gia-dinh-mo-qua.css` — trang DISC/Sức khỏe/Tủ sách không nạp tệp đó nên khối hiện KHÔNG kiểu (ba hình xếp dọc). */
+
+/* «Niềm vui chưa dừng lại ở đây!» — khu giới thiệu sau khi nhận quà (Owner 01/12). Chỉ dùng token g2 ⇒ tự theo sáng/tối. */
+.page .ggd-nv{display:grid;gap:20px;width:100%;max-width:920px;margin:8px auto 0;padding:24px 20px;border:1px solid var(--g2-line);border-radius:var(--g2-bo-xl);background:var(--g2-action-soft);text-align:center;overflow:hidden}
+.page .ggd-nv-hinh{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;min-height:128px}
+.page .ggd-nv-hinh img{display:block;height:auto;max-width:none}
+.page .ggd-nv-qua{width:96px;margin-right:-14px;transform:rotate(-7deg)}
+.page .ggd-nv-robot{width:128px;position:relative;z-index:1}
+.page .ggd-nv-sao{width:60px;margin-left:-6px;transform:rotate(9deg)}
+.page .ggd-nv-chu{display:flex;flex-direction:column;align-items:center;gap:14px}
+.page .ggd-nv-chu>p{max-width:46ch;margin:0;color:var(--g2-muted)}
+.page .ggd-nv-ds{display:grid;grid-template-columns:1fr;gap:10px;width:100%;margin:4px 0 6px;padding:0;list-style:none;text-align:left}
+.page .ggd-nv-ds li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;margin:0;padding:8px;border:1px solid var(--g2-line);border-radius:var(--g2-bo-lg);background:var(--g2-surface)}
+.page .ggd-nv-bia{display:block;width:72px;height:56px;overflow:hidden;border-radius:8px;background:var(--g2-surface-2)}
+.page .ggd-nv-bia img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.page .ggd2 .ggd-nv-bia .g2-bia{gap:2px;padding:4px;border-radius:6px}
+.page .ggd2 .ggd-nv-bia .g2-bia :is(.g2-caption,.g2-h3){font-size:9px;line-height:11px;overflow-wrap:anywhere}
+.page .ggd-nv-ten{display:flex;flex-direction:column;gap:2px;min-width:0}
+.page .ggd-nv-ten .g2-caption{color:var(--g2-muted)}
+/* Chia cột theo BỀ RỘNG KHUNG CHỨA (container query), không theo viewport: DISC/Sức khỏe/Tủ sách đặt khối trong khung hẹp hơn màn hình.
+   Cột hình PHẢI rộng hơn ba hình ghép (96−14+128−6+60 ≈ 264px cỡ nhỏ; 120−14+156−6+60 ≈ 316px cỡ lớn), nếu không robot tràn mép/đè chữ. Khung hẹp ⇒ một cột. */
+/* Vỏ ngoài luôn đầy bề rộng: trong cha flex/grid căn giữa, vỏ container (không có bề rộng tự nhiên) sẽ co về 0 nếu không có dòng này. */
+.page .ggd-kp-vo{width:100%}
+.page .ggd-nv-vo{container-type:inline-size;container-name:ggd-nv;width:100%}
+@container ggd-nv (min-width:700px){
+  .page .ggd-nv{grid-template-columns:284px minmax(0,1fr);align-items:center;gap:24px;padding:28px 32px;text-align:left}
+  .page .ggd-nv-hinh{min-height:180px}
+  .page .ggd-nv-chu{align-items:flex-start}
+  /* Số cột theo bề rộng THẬT của cột chữ (không ép 2 cột): mỗi ô ≥ 200px để tên quà không gãy từng chữ; cột chữ hẹp (≈354px ở khung 700–859) ⇒ một cột. */
+  .page .ggd-nv-ds{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+}
+@container ggd-nv (min-width:860px){
+  .page .ggd-nv{grid-template-columns:340px minmax(0,1fr);gap:28px}
+  .page .ggd-nv-qua{width:120px}
+  .page .ggd-nv-robot{width:156px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .page .ggd-nv-robot{animation:ggd-nv-nhun 4s ease-in-out infinite}
+  @keyframes ggd-nv-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+}
+
+/* ── CTA gọn «Khám phá bộ quà tặng» (bien="gon"): một dòng chữ + một nút, không hình. ── */
+.page .ggd-kp-gon{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:920px;margin:8px auto 0;padding:16px 20px;border:1px solid var(--g2-line);border-radius:var(--g2-bo-xl);background:var(--g2-action-soft)}
+.page .ggd-kp-gon>p{margin:0;color:var(--g2-ink-2)}
+@media (min-width:640px){
+  .page .ggd-kp-gon{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px}
+}
+
+/* ── Lời mời «tài khoản gia đình»: nhẹ, không bắt buộc, không chặn kết quả. ── */
+.page .ggd-tk{display:grid;gap:12px;width:100%;max-width:920px;margin:8px auto 0;padding:20px;border:1px solid var(--g2-line);border-radius:var(--g2-bo-xl);background:var(--g2-surface)}
+.page .ggd-tk-dau{display:flex;align-items:center;gap:12px}
+.page .ggd-tk-dau-hinh{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--g2-action-soft);color:var(--g2-action-ink)}
+.page .ggd-tk>p{margin:0;color:var(--g2-ink-2)}
+.page .ggd-tk-ich{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.page .ggd-tk-ich li{display:flex;align-items:flex-start;gap:8px;margin:0;color:var(--g2-ink-2)}
+.page .ggd-tk-ich svg{flex:none;margin-top:3px;color:var(--g2-success-ink)}
+.page .ggd-tk-hanh{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.page .ggd-tk-ghi{margin:0;color:var(--g2-muted)}
+@media (min-width:640px){
+  .page .ggd-tk{padding:24px 28px}
+  .page .ggd-tk-hanh{flex-direction:row;flex-wrap:wrap;align-items:center}
+}

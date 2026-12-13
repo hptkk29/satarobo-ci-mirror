@@ -1,0 +1,19 @@
+/**
+ * Catalog bộ quà «Nhà phát minh nhí». Chỉ bật (`bat: true`) món đã HOÀN CHỈNH và có renderer ở `components/public/goc-gia-dinh/qua/tu-sach`.
+ * `quyMo` là chữ cố định (không import nội dung vào catalog, để trang công khai không kéo cả bộ quà); `tu-sach.test.ts` đếm lại từ dữ liệu.
+ */
+import type { BoQua } from "../hop-dong";
+
+export const BO_QUA_TU_SACH: BoQua = {
+  nguon: "tu-sach",
+  ten: "Nhà phát minh nhí",
+  moTa: "Quà thử thách tư duy và hoạt động khám phá cho bé.",
+  phienBan: "1",
+  mon: [
+    { id: "30-thu-thach", ten: "30 thử thách tư duy", moTa: "Câu đố quy luật, suy luận, đếm hình, không gian cho ba nhóm tuổi 6–7, 8–9, 10–12; đáp án và lời giải ở trang riêng.", loai: "in", quyMo: "30 thử thách", bat: true },
+    { id: "21-stem", ten: "21 hoạt động STEM tại nhà", moTa: "Thí nghiệm và mẫu thử bằng đồ dễ kiếm; mỗi hoạt động có các bước, câu hỏi gợi mở, giải thích và lưu ý an toàn.", loai: "in", quyMo: "21 hoạt động", bat: true },
+    { id: "robot-giay", ten: "Robot giấy tự lắp", moTa: "Robot Sata Robo phiên bản khối giấy: thân, đầu, hai tay, hai chân, hai ăng-ten. In ở 100%, cắt, gấp, dán theo hướng dẫn. Cần người lớn khi dùng kéo.", loai: "in", quyMo: "1 Robot · 4 trang A4", bat: true },
+    { id: "khong-may-tinh", ten: "Lập trình không cần máy tính", moTa: "Bài làm bằng bút chì về trình tự, điều hướng, vòng lặp, gỡ lỗi và thuật toán đơn giản, có đáp án.", loai: "in", quyMo: "10 bài tập", bat: true },
+    { id: "tro-choi-mo-rong", ten: "Màn Robot nâng cao", moTa: "Các màn khó hơn của trò «Đưa Robot về trạm năng lượng», chơi ngay trên web.", loai: "choi", quyMo: "5 màn nâng cao", bat: true },
+  ],
+};
