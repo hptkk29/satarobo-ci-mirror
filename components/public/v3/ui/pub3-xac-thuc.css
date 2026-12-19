@@ -1,0 +1,120 @@
+/* PS-v3 AUTH — khung hai cột + biểu mẫu Đăng nhập / Kích hoạt / Quên mật khẩu / Nhận bài DISC (Figma SRD·07).
+   Desktop 1440: ảnh bên trái 720 + cột phải 720 (thanh thương hiệu 64, thẻ biểu mẫu rộng 440, dải pháp lý dưới đáy).
+   Dưới 1024 (tablet 820, mobile 390): một cột — thanh thương hiệu, dải ảnh, thẻ biểu mẫu, dải pháp lý. Chỉ dùng token `--pub-*`. */
+
+.page .pub3.pub-xt {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  grid-template-areas: "anh bar" "anh the" "anh phap"; min-height: 100vh; background: var(--pub-canvas);
+}
+
+/* ── Cột ảnh ───────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-xt-anh {
+  grid-area: anh; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; overflow: hidden;
+  padding: var(--pub-space-12) var(--v3-le-ngang) 56px; background: var(--pub-footer); color: var(--pub-on-footer);
+}
+.page .pub3 .pub-xt-anh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent 30%, var(--pub-scrim) 100%); }
+.page .pub3 .pub-xt-anh-hinh { position: absolute; z-index: -2; top: 5%; left: 8%; right: 8%; height: min(36%, 320px); }
+.page .pub3 .pub-xt-anh-hinh img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.page .pub3 .pub-xt-anh-chu { display: flex; flex-direction: column; gap: var(--pub-space-4); max-width: 600px; }
+.page .pub3 .pub-xt-anh-nho { color: var(--pub-on-footer-2); }
+.page .pub3 .pub-xt-anh-h { color: var(--pub-on-footer); text-transform: uppercase; }
+.page .pub3 .pub-xt-anh-mo-ta { color: var(--pub-on-footer-2); }
+.page .pub3 .pub-xt-diem { display: flex; flex-direction: column; gap: var(--pub-space-3); margin: var(--pub-space-2) 0 0; padding: var(--pub-space-5) 0 0; border-top: 1px solid var(--pub-line-control); list-style: none; }
+.page .pub3 .pub-xt-diem li { display: flex; align-items: flex-start; gap: var(--pub-space-3); }
+.page .pub3 .pub-xt-diem svg { flex: none; margin-top: 3px; }
+
+/* ── Cột phải ──────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-xt-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: var(--pub-space-4); min-height: 64px; margin: var(--pub-space-4) var(--v3-le-ngang) 0; }
+.page .pub3 .pub-xt-thuong-hieu { display: inline-flex; align-items: center; gap: var(--pub-space-2); min-height: var(--pub-touch-min); color: var(--pub-ink); }
+.page .pub3 .pub-xt-thuong-hieu img { width: 36px; height: 36px; border-radius: var(--pub-radius-md); }
+.page .pub3 .pub-xt-ten { font-family: var(--v3-font-tieu-de); font-size: var(--pub-type-title-size); line-height: var(--pub-type-title-line); font-weight: 800; text-transform: uppercase; }
+.page .pub3 .pub-xt-ve { display: inline-flex; align-items: center; gap: var(--pub-space-2); min-height: var(--pub-touch-min); color: var(--pub-ink); }
+.page .pub3 .pub-xt-ve:hover { color: var(--pub-action); text-decoration: underline; }
+.page .pub3 .pub-xt-the-vung { grid-area: the; display: flex; justify-content: center; min-width: 0; padding: var(--pub-space-8) var(--v3-le-ngang); }
+.page .pub3 .pub-xt-the { display: flex; flex-direction: column; gap: var(--pub-space-4); width: 100%; max-width: 440px; min-width: 0; }
+.page .pub3 .pub-xt-h1 { color: var(--pub-ink); text-transform: uppercase; overflow-wrap: anywhere; }
+.page .pub3 .pub-xt-mo-ta { margin: 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-xt-phap { grid-area: phap; display: flex; flex-wrap: wrap; gap: var(--pub-space-1) var(--pub-space-3); margin: 0 var(--v3-le-ngang) var(--pub-space-8); color: var(--pub-muted); }
+.page .pub3 .pub-xt-phap a { display: inline-flex; align-items: center; min-height: 24px; color: var(--pub-muted); text-decoration: underline; }
+.page .pub3 .pub-xt-phap a:hover { color: var(--pub-ink); }
+
+/* ── Biểu mẫu ──────────────────────────────────────────────────────────────── */
+.page .pub3 .pub-xt-bieu-mau { display: flex; flex-direction: column; gap: var(--pub-space-4); }
+.page .pub3 .pub-xt-nhan-hang { display: flex; align-items: baseline; justify-content: space-between; gap: var(--pub-space-3); }
+.page .pub3 .pub-xt-nut { width: 100%; min-height: 52px; }
+.page .pub3 .pub-xt-chan { margin: 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-xt-hang-phu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pub-space-2) var(--pub-space-4); margin: 0; color: var(--pub-muted); }
+.page .pub3 .pub-xt-hang-phu b { color: var(--pub-ink); font-weight: 700; }
+.page .pub3 .pub-xt-ghi-chu { margin: 0; color: var(--pub-muted); }
+.page .pub3 .pub-xt-ghi-chu b { color: var(--pub-ink); font-weight: 700; }
+.page .pub3 .pub-xt-lk { display: inline; min-height: 24px; padding: 0; border: 0; background: none; color: var(--pub-ink); font-family: var(--v3-font-chu); text-decoration: underline; cursor: pointer; }
+.page .pub3 .pub-xt-lk:hover { color: var(--pub-action); }
+.page .pub3 .pub-xt-lk:disabled { color: var(--pub-muted); cursor: not-allowed; }
+.page .pub3 .pub-xt-lk:focus-visible,
+.page .pub3 .pub-xt-ve:focus-visible,
+.page .pub3 .pub-xt-thuong-hieu:focus-visible,
+.page .pub3 .pub-xt-phap a:focus-visible,
+.page .pub3 .pub-xt-chan a:focus-visible,
+.page .pub3 .pub-xt-mat-nut:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-xt-chan a { font-weight: 700; text-decoration: underline; color: var(--pub-ink); }
+.page .pub3 .pub-xt-ma { text-transform: uppercase; letter-spacing: 0.08em; }
+.page .pub3 .pub-xt-dong-y { padding: var(--pub-space-1) 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-xt-dong-y-nhan { display: flex; align-items: flex-start; gap: var(--pub-space-3); min-height: var(--pub-touch-min); cursor: pointer; }
+.page .pub3 .pub-xt-o-tich { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pub-action); }
+.page .pub3 .pub-xt-o-tich:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+
+/* Ô mật khẩu: nút con mắt nằm trong ô, vùng chạm 44. */
+.page .pub3 .pub-xt-mat { position: relative; }
+.page .pub3 .pub-xt-mat .pub-o-dieu-khien { padding-right: 52px; }
+.page .pub3 .pub-xt-mat-nut { position: absolute; top: 2px; right: 4px; display: flex; align-items: center; justify-content: center; width: var(--pub-touch-min); height: 44px; border: 0; border-radius: var(--pub-radius-md); background: none; color: var(--pub-ink-2); cursor: pointer; }
+.page .pub3 .pub-xt-mat-nut:hover { color: var(--pub-action); }
+.page .pub3 .pub-xt-do-manh { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: var(--pub-space-2); }
+.page .pub3 .pub-xt-do-manh span { height: 4px; border-radius: var(--pub-btn-radius); background: var(--pub-line); }
+.page .pub3 .pub-xt-do-manh .pub-xt-do-manh--1 { background: var(--pub-danger-ink); }
+.page .pub3 .pub-xt-do-manh .pub-xt-do-manh--2 { background: var(--pub-warning-ink); }
+.page .pub3 .pub-xt-do-manh .pub-xt-do-manh--3,
+.page .pub3 .pub-xt-do-manh .pub-xt-do-manh--4 { background: var(--pub-success-ink); }
+
+/* Mã 6 số. */
+.page .pub3 .pub-xt-otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--pub-space-2); }
+.page .pub3 .pub-xt-otp input { width: 100%; min-width: 0; height: 56px; padding: 0; border: 1px solid var(--pub-line-control); border-radius: var(--pub-radius-md); background: var(--pub-surface); color: var(--pub-ink); font-family: var(--v3-font-tieu-de); font-size: 28px; font-weight: 800; text-align: center; }
+.page .pub3 .pub-xt-otp input:hover { border-color: var(--pub-ink-2); }
+.page .pub3 .pub-xt-otp input:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-xt-otp input:disabled { background: var(--pub-line); border-color: var(--pub-line); color: var(--pub-muted); }
+
+/* Thanh bước (Figma: ba vạch phía trên tiêu đề, bước hiện tại/đã qua đậm). */
+.page .pub3 .pub-xt-buoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pub-space-3); }
+.page .pub3 .pub-xt-buoc-muc { display: flex; flex-direction: column; gap: 6px; color: var(--pub-muted); }
+.page .pub3 .pub-xt-buoc-muc i { display: block; height: 3px; border-radius: var(--pub-btn-radius); background: var(--pub-line); }
+.page .pub3 .pub-xt-buoc-muc--qua i,
+.page .pub3 .pub-xt-buoc-muc--nay i { background: var(--pub-action); }
+.page .pub3 .pub-xt-buoc-muc--nay { color: var(--pub-ink); font-weight: 700; }
+
+/* Hộp thông báo. */
+.page .pub3 .pub-xt-bao { display: flex; align-items: flex-start; gap: var(--pub-space-2); padding: var(--pub-space-3) var(--pub-space-4); border: 1px solid transparent; border-radius: var(--pub-radius-md); }
+.page .pub3 .pub-xt-bao svg { flex: none; margin-top: 2px; }
+.page .pub3 .pub-xt-bao--loi { background: var(--pub-danger-soft); border-color: var(--pub-danger-ink); color: var(--pub-danger-ink); }
+.page .pub3 .pub-xt-bao--luu-y { background: var(--pub-warning-soft); border-color: var(--pub-warning-ink); color: var(--pub-warning-ink); }
+.page .pub3 .pub-xt-bao--thong-tin { background: var(--pub-info-soft); border-color: var(--pub-info-ink); color: var(--pub-info-ink); }
+.page .pub3 .pub-xt-bao a { font-weight: 700; text-decoration: underline; }
+
+/* Màn hoàn tất. */
+.page .pub3 .pub-xt-xong { display: flex; flex-direction: column; gap: var(--pub-space-4); }
+
+/* ── Tablet + mobile: một cột ──────────────────────────────────────────────── */
+@media (max-width: 1023.98px) {
+  .page .pub3.pub-xt { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "bar" "anh" "the" "phap"; }
+  .page .pub3 .pub-xt-bar { min-height: 48px; margin-top: var(--pub-space-2); }
+  .page .pub3 .pub-xt-anh { min-height: 280px; padding: var(--pub-space-8) var(--v3-le-ngang) var(--pub-space-6); }
+  .page .pub3 .pub-xt-anh-hinh { top: 12%; left: auto; right: 3%; width: 40%; height: 70%; }
+  .page .pub3 .pub-xt-anh-mo-ta,
+  .page .pub3 .pub-xt-diem { display: none; }
+  .page .pub3 .pub-xt-the-vung { padding-block: var(--pub-space-8) var(--pub-space-6); }
+  .page .pub3 .pub-xt-phap { margin-bottom: var(--pub-space-6); }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .page .pub3 .pub-xt-anh-chu { max-width: 62%; }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-xt-anh { min-height: 220px; }
+}

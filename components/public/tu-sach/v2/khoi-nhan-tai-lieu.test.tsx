@@ -1,0 +1,117 @@
+// @vitest-environment jsdom
+/**
+ * [GGD-TS-P004] Tủ sách «Nhận bộ tài liệu» không hỏi lại SĐT (lõi phiên của W2, `/api/goc-gia-dinh/phien`).
+ *   chưa có gì / lỗi mạng ⇒ phiếu hiện có · có phiên SĐT ⇒ nút nhận, POST chỉ `{ loai: "tu-sach" }` · CHUA_CO_PHIEN ⇒ về phiếu · đã nhận ⇒ mở + email
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { BO_QUA_TU_SACH } from "@/lib/goc-gia-dinh/qua/tu-sach";
+import { DUONG_DAN_API_PHIEN, NGUOI_DUNG_TRONG, VAN_BAN_NHAN_THEO_PHIEN, type NguoiDung } from "@/lib/goc-gia-dinh/phien-nguoi-dung-hop-dong";
+import { KhoiNhanTaiLieuTuSach } from "./khoi-nhan-tai-lieu";
+
+vi.mock("@/components/public/goc-gia-dinh/khoi-nhan-qua", () => ({
+  KhoiNhanQua: ({ nguCanh }: { nguCanh: string }) => <div data-testid="khoi-nhan-qua">{nguCanh}</div>,
+}));
+
+type GoiFetch = [string, RequestInit | undefined];
+let goi: GoiFetch[];
+let assign: ReturnType<typeof vi.fn>;
+
+function giaMayChu(nguoiDung: NguoiDung | "loi-mang", post: unknown = { ok: true, duongDanQua: "/goc-gia-dinh/qua/tu-sach?man=mo-qua" }) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      goi.push([url, init]);
+      if (url === DUONG_DAN_API_PHIEN && (init?.method ?? "GET") === "GET") {
+        if (nguoiDung === "loi-mang") throw new TypeError("mạng");
+        return { ok: true, json: async () => nguoiDung } as Response;
+      }
+      return { ok: true, json: async () => post } as Response;
+    }),
+  );
+}
+
+const dung = async () => {
+  render(<KhoiNhanTaiLieuTuSach boQua={BO_QUA_TU_SACH} nguCanh="chi-tiet-sach" />);
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+};
+const coPhien: NguoiDung = { ...NGUOI_DUNG_TRONG, boQuaDaNhan: [], daCoSdt: true, soCuoi4: "0401" };
+
+beforeEach(() => {
+  goi = [];
+  window.localStorage.clear();
+  assign = vi.fn();
+  Object.defineProperty(window, "location", { configurable: true, value: { ...window.location, assign } });
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("[GGD-TS-P004] nhận bộ tài liệu theo phiên", () => {
+  it("chưa có phiên ⇒ phiếu SĐT hiện có (ngữ cảnh giữ nguyên)", async () => {
+    giaMayChu({ ...NGUOI_DUNG_TRONG, boQuaDaNhan: [] });
+    await dung();
+    expect(screen.getByTestId("khoi-nhan-qua").textContent).toBe("chi-tiet-sach");
+    expect(screen.queryByTestId("tsv-nhan-theo-phien")).toBeNull();
+  });
+
+  it("lỗi mạng khi đọc phiên ⇒ an toàn: phiếu hiện có", async () => {
+    giaMayChu("loi-mang");
+    await dung();
+    expect(screen.getByTestId("khoi-nhan-qua")).toBeTruthy();
+  });
+
+  it("có phiên SĐT ⇒ KHÔNG phiếu SĐT; nút nhận + câu xử lý dữ liệu; POST chỉ mang loại quyền lợi; ok ⇒ sang trang quà", async () => {
+    giaMayChu(coPhien);
+    await dung();
+    expect(screen.queryByTestId("khoi-nhan-qua")).toBeNull();
+    expect(document.querySelector("input[type=tel]")).toBeNull();
+    const khoi = screen.getByTestId("tsv-nhan-theo-phien");
+    expect(khoi.textContent).toContain(VAN_BAN_NHAN_THEO_PHIEN.xuLy);
+    expect(khoi.textContent).toContain("đuôi 0401");
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: /^Nhận bộ tài liệu/ })));
+    const post = goi.filter(([, i]) => i?.method === "POST");
+    expect(post.map(([u, i]) => [u, JSON.parse(String(i!.body))])).toEqual([[DUONG_DAN_API_PHIEN, { loai: "tu-sach" }]]);
+    expect(assign).toHaveBeenCalledWith("/goc-gia-dinh/qua/tu-sach?man=mo-qua");
+  });
+
+  it("máy chủ báo CHUA_CO_PHIEN lúc bấm ⇒ về phiếu SĐT hiện có", async () => {
+    giaMayChu(coPhien, { ok: false, ma: "CHUA_CO_PHIEN", thongBao: "x", thuLaiDuoc: false });
+    await dung();
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: /^Nhận bộ tài liệu/ })));
+    expect(screen.getByTestId("khoi-nhan-qua")).toBeTruthy();
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("lỗi ghi ⇒ báo lỗi, KHÔNG nói «đã nhận», không chuyển trang", async () => {
+    giaMayChu(coPhien, { ok: false, ma: "CHUA_GHI_DUOC", thongBao: "Hệ thống đang bận", thuLaiDuoc: true });
+    await dung();
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: /^Nhận bộ tài liệu/ })));
+    expect(screen.getByRole("alert").textContent).toContain("Hệ thống đang bận");
+    expect(document.body.textContent).not.toMatch(/đã được ghi nhận/);
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("đã nhận bộ Tủ sách (máy chủ) ⇒ «đã ghi nhận», nút mở bộ tài liệu, ô email; không phiếu SĐT", async () => {
+    giaMayChu({ ...coPhien, daNhanQuyenLoi: true, boQuaDaNhan: ["tu-sach"] });
+    await dung();
+    expect(screen.getByTestId("tsv-da-nhan").textContent).toContain("đã được ghi nhận");
+    expect(screen.getByRole("link", { name: /Mở bộ tài liệu/ }).getAttribute("href")).toBe("/goc-gia-dinh/qua/tu-sach?man=mo-qua");
+    expect(document.querySelector("input[type=email]")).not.toBeNull();
+    expect(screen.queryByTestId("khoi-nhan-qua")).toBeNull();
+  });
+});
+
+describe("[GGD-TS-P004] mốc ẩn lời mời", () => {
+  it("có phiên SĐT nhưng máy còn mốc «ẩn lời mời» ⇒ không mời nhận theo phiên (về phiếu hiện có, phiếu tự ẩn theo mốc)", async () => {
+    window.localStorage.setItem("sata.an-loi-moi.v1", String(Date.now() + 3_600_000));
+    giaMayChu(coPhien);
+    await dung();
+    expect(screen.queryByTestId("tsv-nhan-theo-phien")).toBeNull();
+    expect(screen.getByTestId("khoi-nhan-qua")).toBeTruthy();
+  });
+});

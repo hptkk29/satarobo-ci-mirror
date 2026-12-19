@@ -1,0 +1,52 @@
+/*
+ * HF6 W1 — CSS IN của món quà DISC trong kho quà Cổng PH (cẩm nang · 14 thử thách). Quyết định Coordinator/Owner 02/12: «trong kho quà Cổng PH các món vốn in được vẫn in được».
+ * KHÔNG nạp ở Public Site (Public đã gỡ mọi CSS in — HF4/HF5 F3; lưới canh: `in-qua-disc.test.ts`). Dàn trang giữ đúng bản gốc (A4, mỗi trang quà một tờ).
+ *
+ * Mọi luật nằm trong `@media print` VÀ chỉ bật khi `<html data-qd-in>`: nút «In» đặt cờ ngay trước `window.print()` rồi gỡ sau khi in.
+ * Lý do: tệp CSS này còn nằm lại trên trình duyệt sau khi điều hướng sang trang khác của Cổng; không có cờ thì bản in của trang đó bị ẩn mất.
+ * Cách chỉ in vùng quà (`.qd-cong`) lấy từ bản gốc đã đo ngày 29/11: BỎ KHỎI BỐ CỤC mọi nhánh ngoài vùng quà (chỉ ẩn bằng visibility thì khung Cổng
+ * vẫn chiếm chỗ ⇒ thừa một tờ TRẮNG).
+ * ⚠️ CHƯA đo bằng bản xem trước khi in (cấm mở trình duyệt ở W1) — việc của W6.
+ */
+@media print{
+  html[data-qd-in],html[data-qd-in] body{background:#fff!important}
+  .qd-khong-in{display:none!important}
+
+  @supports selector(body:has(a)){
+    html[data-qd-in] body:has(.qd-cong) *:not(.qd-cong):not(.qd-cong *):not(:has(.qd-cong)){display:none!important}
+    html[data-qd-in] body:has(.qd-cong) .qd-cong,html[data-qd-in] body:has(.qd-cong) .qd-cong *{visibility:visible!important}
+    html[data-qd-in] body *:has(.qd-cong){display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important;filter:none!important;background:none!important;box-shadow:none!important}
+  }
+  /* Trình duyệt cũ không hiểu :has — giữ cách ẩn bằng visibility (có thể thừa một tờ trắng ở cuối). */
+  @supports not selector(body:has(a)){
+    html[data-qd-in] body *{visibility:hidden}
+    html[data-qd-in] .qd-cong,html[data-qd-in] .qd-cong *{visibility:visible}
+    html[data-qd-in] .qd-cong{position:absolute;left:0;top:0;width:100%}
+  }
+
+  html[data-qd-in] .page.qd-cong{zoom:1!important;min-height:0!important;padding:0;border-radius:0;background:#fff}
+  html[data-qd-in] .qd-cong *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  html[data-qd-in] .page.qd-cong .ggd-trang-in{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page}
+  html[data-qd-in] .page.qd-cong .ggd-trang-in:last-child{break-after:auto}
+
+  /* Dàn trang một tờ A4 (khôi phục nguyên bản của `disc-qua.css` trước HF5 F3, thêm tiền tố phạm vi). 273mm là vùng in; chừa vài mm để làm tròn không đẩy sang tờ mới. */
+  html[data-qd-in] .page.qd-cong .dq-trang{min-height:267mm;font-size:11pt;line-height:1.42;gap:3mm}
+  html[data-qd-in] .page.qd-cong .dq-trang h2{font-size:15pt}
+  html[data-qd-in] .page.qd-cong .dq-trang h3{font-size:11.5pt}
+  html[data-qd-in] .page.qd-cong .dq-trang.dq-trang :is(h2,h3){margin:0}
+  html[data-qd-in] .page.qd-cong .dq-trang .dq-o-viet{min-height:16mm}
+  html[data-qd-in] .page.qd-cong .dq-trang.dq-trang :is(p,li,ul,ol){font-size:inherit;line-height:inherit}
+  html[data-qd-in] .page.qd-cong .dq-trang.dq-trang :is(.dq-nhe,.dq-rao,.dq-o-viet),html[data-qd-in] .page.qd-cong .dq-trang.dq-trang .dq-viet p{font-size:10pt}
+  html[data-qd-in] .page.qd-cong .dq-dau{font-size:9pt}
+  html[data-qd-in] .page.qd-cong .dq-dau img{width:10mm;height:10mm}
+  html[data-qd-in] .page.qd-cong .dq-bia-anh img{height:30mm}
+  html[data-qd-in] .page.qd-cong .dq-bia .dq-bia-anh img{max-width:none}
+  html[data-qd-in] .page.qd-cong .dq-nhom-dau img{height:15mm}
+  html[data-qd-in] .page.qd-cong .dq-hai-cot{grid-template-columns:1fr 1fr;gap:3mm}
+  html[data-qd-in] .page.qd-cong .dq-gon{font-size:10pt;line-height:1.36}
+  html[data-qd-in] .page.qd-cong .dq-viet>span{height:8mm}
+  html[data-qd-in] .page.qd-cong .dq-tt-dau img{height:17mm}
+  /* Chia đều chiều cao TỜ GIẤY cho hai thử thách — chỉ khi in (trên màn hình khung không có chiều cao cố định: để flex:1 1 0 ở ngoài là thẻ co còn 16px). */
+  html[data-qd-in] .page.qd-cong .dq-tt{flex:1 1 0;min-height:0}
+  html[data-qd-in] .page.qd-cong .ggd-trang-in h2{font-size:15pt}
+}
