@@ -1,0 +1,77 @@
+/* PS-v3 — danh sách thẻ có bộ lọc (Figma «Khoá online · danh sách»). Số đo: Desktop 1440 (bộ lọc 280 + lưới 3 cột), Tablet 820 (lưới 2 cột), Mobile 390 (lưới 1 cột, bộ lọc xếp trên). */
+
+.page .pub3 .pub-loc { display: flex; flex-direction: column; gap: 0; }
+.page .pub3 .pub-loc-thanh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pub-space-3) var(--pub-space-6); padding: var(--pub-space-4) 0; border-top: 1px solid var(--pub-line); border-bottom: 1px solid var(--pub-line); }
+.page .pub3 .pub-loc-dem { margin: 0; flex: 1 1 auto; color: var(--pub-ink); }
+.page .pub3 .pub-loc-nut-loc { min-height: var(--pub-touch-min); padding: 0 var(--pub-space-2); border: 0; background: transparent; color: var(--pub-ink); text-decoration: underline; cursor: pointer; }
+.page .pub3 .pub-loc-sap-xep { display: inline-flex; align-items: center; gap: var(--pub-space-2); color: var(--pub-ink-2); }
+.page .pub3 .pub-loc-chon { min-height: var(--pub-control-h); padding: 0 var(--pub-space-3); border: 1px solid var(--pub-line-control); border-radius: var(--pub-btn-radius); background: var(--pub-surface); color: var(--pub-ink); }
+.page .pub3 .pub-loc-than { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; padding-top: var(--pub-space-8); }
+.page .pub3 .pub-loc-than[data-loc="dong"] { grid-template-columns: minmax(0, 1fr); }
+.page .pub3 .pub-loc-bo { display: flex; flex-direction: column; gap: var(--pub-space-6); }
+.page .pub3 .pub-loc-bo[hidden] { display: none; }
+.page .pub3 .pub-loc-nhom { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 0 0 var(--pub-space-6); border: 0; border-bottom: 1px solid var(--pub-line); }
+.page .pub3 .pub-loc-nhom-tieu-de { margin: 0 0 var(--pub-space-2); padding: 0; color: var(--pub-ink); }
+.page .pub3 .pub-loc-muc { display: flex; align-items: center; gap: var(--pub-space-3); min-height: var(--pub-touch-min); color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-loc-muc input { flex: none; width: 20px; height: 20px; accent-color: var(--pub-action); }
+.page .pub3 .pub-loc-muc-nhan { flex: 1 1 0; min-width: 0; }
+.page .pub3 .pub-loc-muc-dem { color: var(--pub-muted); }
+.page .pub3 .pub-loc-gat { display: flex; align-items: center; justify-content: space-between; gap: var(--pub-space-3); min-height: var(--pub-touch-min); color: var(--pub-ink); }
+.page .pub3 .pub-loc-gat input { width: 44px; height: 24px; accent-color: var(--pub-action); }
+.page .pub3 .pub-loc-dat-lai { align-self: flex-start; min-height: var(--pub-touch-min); padding: 0; border: 0; background: transparent; color: var(--pub-action-ink); text-decoration: underline; cursor: pointer; }
+.page .pub3 .pub-loc-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 34px; margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-loc-than[data-loc="dong"] .pub-loc-ds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page .pub3 .pub-loc-the { min-width: 0; }
+.page .pub3 .pub-loc-rong { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-3); padding: var(--pub-space-12) 0; color: var(--pub-ink); }
+.page .pub3 .pub-loc-rong p { margin: 0; }
+.page .pub3 .pub-loc-nut-loc:focus-visible,
+.page .pub3 .pub-loc-chon:focus-visible,
+.page .pub3 .pub-loc-muc input:focus-visible,
+.page .pub3 .pub-loc-gat input:focus-visible,
+.page .pub3 .pub-loc-dat-lai:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+
+@media (max-width: 1279.98px) {
+  .page .pub3 .pub-loc-than { grid-template-columns: 240px minmax(0, 1fr); gap: var(--pub-space-6); }
+  .page .pub3 .pub-loc-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pub-space-8) var(--pub-space-4); }
+  .page .pub3 .pub-loc-than[data-loc="dong"] .pub-loc-ds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-loc-than,
+  .page .pub3 .pub-loc-than[data-loc="dong"] { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-6); }
+  .page .pub3 .pub-loc-ds,
+  .page .pub3 .pub-loc-than[data-loc="dong"] .pub-loc-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-loc-bo[data-mac-dinh] { display: none; } /* chưa bấm: điện thoại đóng sẵn, không chờ JS */
+  .page .pub3 .pub-loc-ds,
+  .page .pub3 .pub-loc-than[data-loc="dong"] .pub-loc-ds { grid-template-columns: minmax(0, 1fr); }
+}
+.page .pub3 .pub-loc-chip-ds { display: flex; flex-wrap: wrap; gap: var(--pub-space-2); margin: 0 0 var(--pub-space-4); padding: 0; list-style: none; }
+.page .pub3 .pub-loc-chip { display: inline-flex; align-items: center; gap: 6px; min-height: var(--pub-touch-min); padding: 0 var(--pub-space-3); border: 1px solid var(--pub-ink); border-radius: var(--pub-btn-radius); background: var(--pub-ink); color: var(--pub-canvas); cursor: pointer; }
+.page .pub3 .pub-loc-chip:hover { background: var(--pub-ink-2); }
+.page .pub3 .pub-loc-chip:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-loc-muc[data-trong] { color: var(--pub-muted); cursor: not-allowed; }
+
+/* ── Khung phát bài học Online (Figma «SR/Online Player»), dùng chung tệp với bộ lọc vì cùng nhóm catalogue ───────── */
+.page .pub3 .pub-tp { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--pub-radius-lg); background: var(--pub-footer); color: var(--pub-on-footer); }
+.page .pub3 .pub-tp[data-trang-thai="bi-khoa"],
+.page .pub3 .pub-tp[data-trang-thai="loi-phat"],
+.page .pub3 .pub-tp[data-trang-thai="dang-tai"] { background: var(--pub-footer); }
+.page .pub3 .pub-tp-dau { position: absolute; top: var(--pub-space-4); left: var(--pub-space-4); display: flex; align-items: center; gap: var(--pub-space-2); margin: 0; }
+.page .pub3 .pub-tp-nhan { padding: 2px 8px; border-radius: var(--pub-btn-radius); background: var(--pub-scrim); color: var(--pub-on-footer); }
+.page .pub3 .pub-tp-phat { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--pub-canvas); color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-tp-phat:focus-visible,
+.page .pub3 .pub-tp-nut:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-tp-gio { position: absolute; left: var(--pub-space-4); bottom: var(--pub-space-4); margin: 0; }
+.page .pub3 .pub-tp-dieu-khien { position: absolute; right: var(--pub-space-4); bottom: var(--pub-space-3); left: var(--pub-space-4); display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .pub3 .pub-tp-thanh { height: 4px; border-radius: 2px; background: var(--pub-on-footer-2); }
+.page .pub3 .pub-tp-thanh span { display: block; height: 100%; border-radius: 2px; background: var(--pub-canvas); }
+.page .pub3 .pub-tp-hang { display: flex; align-items: center; gap: var(--pub-space-3); }
+.page .pub3 .pub-tp-nut { display: inline-flex; align-items: center; justify-content: center; min-width: var(--pub-touch-min); min-height: var(--pub-touch-min); border: 0; background: transparent; color: var(--pub-on-footer); cursor: pointer; }
+.page .pub3 .pub-tp-giua { display: inline-flex; align-items: center; gap: var(--pub-space-2); margin: 0; text-align: center; }
+.page .pub3 .pub-tp-giua--cot { flex-direction: column; justify-content: center; padding: var(--pub-space-4); }
+.page .pub3 .pub-tp-giua--cot p { margin: 0; }
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-tp-phat { width: 48px; height: 48px; }
+  .page .pub3 .pub-tp-dau { top: var(--pub-space-2); left: var(--pub-space-2); }
+}

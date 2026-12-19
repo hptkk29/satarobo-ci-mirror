@@ -1,0 +1,56 @@
+/* Trò chơi «Đưa Robot về trạm năng lượng». Viết mới cho repo, dùng token của chung.css; mọi selector có phạm vi .page. Không canvas, không thư viện. */
+
+:where(.page) .tc{display:flex;flex-direction:column;gap:14px}
+:where(.page) .tc-man{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:thin}
+:where(.page) .tc-so{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+:where(.page) .tc-so.xong{border-color:var(--mint);color:var(--mint)}
+:where(.page) .tc-so.dang{background:var(--acc);border-color:var(--acc);color:#241133}
+:where(.page) .tc-khung{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:900px){:where(.page) .tc-khung{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}}
+:where(.page) .tc-ten{margin:0 0 10px;display:flex;flex-direction:column;gap:2px}
+:where(.page) .tc-ten span{color:var(--muted);font-size:14px;line-height:1.5}
+:where(.page) .tc-san{position:relative;display:grid;width:100%;margin:0 auto;border:2px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}
+:where(.page) .tc-o{aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 .5px var(--line2);font-size:clamp(18px,5vw,28px);line-height:1}
+.page .tc-o.tram{background:#4e237d}
+:where(.page) .tc-o.tuong{background:repeating-linear-gradient(45deg,#5b4a72 0 6px,#3b2c52 6px 12px)}
+:where(.page) .tc-pin{width:34%;height:34%;border-radius:99px;background:#0f9d83;border:3px solid #b9f0e2}
+.page .tc-robot{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;transition:transform .32s cubic-bezier(.3,.7,.3,1);pointer-events:none;will-change:transform}
+.page .tc-robot img{width:94%;height:94%;object-fit:contain}
+.page .tc-robot.loi img{filter:drop-shadow(0 0 6px #e5484d)}
+.page .tc-mui{position:absolute;inset:0}
+.page .tc-mui i{position:absolute;left:50%;top:1px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:11px solid #d95f00;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+@media (max-width:899px){.page .tc-san{width:min(100%,calc(36vh * var(--tc-ti-le,1)))}}
+:where(.page) .tc-san{scroll-margin-top:84px}
+:where(.page) .tc-chu-thich,:where(.page) .tc-phim{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+:where(.page) .tc-phai{display:flex;flex-direction:column;gap:10px;min-width:0}
+:where(.page) .tc-dem{margin:0;display:flex;justify-content:space-between;gap:10px}
+:where(.page) .tc-dem span{color:var(--muted);font-variant-numeric:tabular-nums}
+:where(.page) .tc-ct{list-style:none;margin:0;padding:10px;min-height:68px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;border:1.5px dashed var(--line2);border-radius:12px;background:var(--bg2)}
+:where(.page) .tc-trong{color:var(--muted);font-size:14px;align-self:center}
+:where(.page) .tc-khoi{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line2);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+:where(.page) .tc-khoi i{font-style:normal;color:var(--muted)}
+.page .tc-khoi.sang{background:#fe8f2d;border-color:#fe8f2d;color:#241133}
+.page .tc-khoi.sang i{color:#241133}
+:where(.page) .tc-lap{flex:1 1 100%;border:2px solid var(--purT);border-radius:12px;padding:8px;background:var(--panel)}
+.page .tc-lap.mo{box-shadow:0 0 0 3px color-mix(in srgb,var(--purT) 35%,transparent)}
+:where(.page) .tc-lap-dau{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;font-size:14px}
+:where(.page) .tc-lap-dau [role=group]{display:flex;gap:4px}
+:where(.page) .tc-lap-dau button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line2);background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.page .tc-lap-dau button[aria-pressed=true]{background:var(--purT);border-color:var(--purT);color:var(--bg)}
+:where(.page) .tc-lap-dau .tc-bo{margin-left:auto}
+:where(.page) .tc-lap-than{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-left:10px}
+:where(.page) .tc-lap-nut{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px dashed var(--purT);background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+:where(.page) .tc-bang{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
+:where(.page) .tc-them{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+:where(.page) .tc-them span{font-size:22px;line-height:1}
+:where(.page) .tc-them:active{transform:scale(.97)}
+.page .tc button:disabled{opacity:.42;cursor:not-allowed}
+:where(.page) .tc-dieu-khien{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.page .tc-dieu-khien .btn{padding:0 10px;font-size:14px}
+/* Khi cuộn ô báo thắng vào khung nhìn, chừa một khoảng dưới để nút «Sang màn» không dính mép. */
+:where(.page) .tc-bao{min-height:24px;scroll-margin:84px 0 24px}
+:where(.page) .tc-bao p{margin:0 0 8px;line-height:1.55}
+.page .tc-bao.thang,.page .tc-bao.thua{border-radius:12px;padding:12px 14px;border:1.5px solid}
+.page .tc-bao.thang{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent)}
+.page .tc-bao.thua{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+@media (prefers-reduced-motion:reduce){.page .tc-robot{transition:none}.page .tc-them:active{transform:none}}

@@ -1,0 +1,55 @@
+/* GÓC GIA ĐÌNH V2 — mega menu (thanh trên ≥1181px) và nhóm trong menu điện thoại. Chỉ nạp khi trang phát tín hiệu V2.
+   Thanh trên / menu điện thoại giữ nguyên; chỉ bảng «Góc gia đình» đổi. `.page .nav-links .nav-goc-panel a` của khung chung nặng (0,3,1)
+   ⇒ liên kết trong bảng phải khai bằng bộ chọn nặng hơn. */
+
+/* Bảng bám theo cả thanh trên (header dính là khối chứa), không bám theo nút. */
+.page .nav-goc:has(.g2-mega-trong){position:static}
+.page .nav-links .nav-goc-panel:has(.g2-mega-trong){position:absolute;top:100%;left:0;right:0;translate:none;display:block;min-width:0;max-height:calc(100vh / var(--pz,1) - 80px);overflow-y:auto;padding:0;border-width:0 0 1px;border-radius:0;animation:none}
+
+.page .ggd2.g2-mega-trong{width:100%;max-width:1392px;margin:0 auto;padding:24px 48px 20px;background:var(--g2-surface);text-align:left;white-space:normal}
+.page .nav-goc-panel:has(.g2-mega-trong){background:var(--g2-surface,var(--panel))}
+.page .ggd2 ul.g2-mega-cot{list-style:none;display:grid;grid-template-columns:minmax(0,1.8fr) repeat(auto-fit,minmax(260px,1fr));gap:32px;margin:0;padding:0}
+.page .ggd2 .g2-mega-cot li{display:flex;align-items:flex-start;gap:20px;min-width:0}
+.page .ggd2 .g2-mega-cot li + li{padding-left:32px;border-left:1px solid var(--g2-line)}
+.page .ggd2 .g2-mega-cot li > div{min-width:0}
+.page .ggd2 .g2-mega-cot li p{margin-top:6px;color:var(--g2-ink-2)}
+.page .nav-links .nav-goc-panel .ggd2 a.g2-mega-ten{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0;border-radius:4px;background:none;font-family:var(--g2-font-tieu-de);font-size:23px;line-height:26px;font-weight:800;text-transform:uppercase;color:var(--g2-ink)}
+.page .nav-links .nav-goc-panel .ggd2 a.g2-mega-ten:hover{color:var(--g2-action-ink)}
+.page .ggd2 .g2-menu-bon{grid-template-columns:repeat(4,72px);gap:8px;flex:0 0 auto}
+.page .ggd2 .g2-menu-bon .g2-bon-san{aspect-ratio:72/88;padding:8px 4px;border-radius:12px}
+.page .ggd2 .g2-menu-bon .g2-bon-san b{display:none}
+.page .ggd2 .g2-mega-chan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px;padding-top:12px;border-top:1px solid var(--g2-line)}
+.page .ggd2 .g2-mega-chan p{color:var(--g2-muted)}
+.page .ggd2 .g2-mega-qua{display:flex;flex-wrap:wrap;gap:4px 16px}
+.page .nav-links .nav-goc-panel .ggd2 .g2-mega-chan a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border-radius:4px;background:none;font-size:14px;color:var(--g2-ink);text-decoration:none}
+.page .nav-links .nav-goc-panel .ggd2 .g2-mega-qua a{text-decoration:underline;text-underline-offset:3px}
+.page .nav-links .nav-goc-panel .ggd2 a.g2-mega-het{margin-left:auto;font-size:15px}
+
+.page .ggd2 .g2-menu-hinh{display:flex;flex:0 0 56px;align-items:flex-end;justify-content:center;width:56px;height:56px;overflow:hidden;border-radius:12px;background:var(--g2-cta-soft)}
+.page .ggd2 .g2-menu-hinh img{width:auto;height:50px;object-fit:contain}
+.page .ggd2 .g2-menu-hinh--suc-khoe{background:var(--g2-success-soft)}
+.page .ggd2 .g2-menu-hinh--tu-sach{background:#1f1530}
+.page .ggd2 .g2-menu-hinh .g2-ke-sach{height:38px;gap:2px;margin-bottom:6px}
+.page .ggd2 .g2-menu-hinh .g2-ke-sach i{width:5px;border-radius:1px 1px 0 0}
+.page .ggd2 .g2-mega-cot .g2-menu-hinh{flex-basis:96px;width:96px;height:88px}
+.page .ggd2 .g2-mega-cot .g2-menu-hinh img{height:76px}
+.page .ggd2 .g2-mega-cot .g2-menu-hinh .g2-ke-sach{height:60px;gap:4px;margin-bottom:8px}
+.page .ggd2 .g2-mega-cot .g2-menu-hinh .g2-ke-sach i{width:9px}
+@media (max-width:1340px){
+  .page .ggd2 ul.g2-mega-cot{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .page .ggd2 .g2-menu-bon{grid-template-columns:repeat(2,44px)}
+  .page .ggd2 .g2-menu-bon .g2-bon-o:nth-child(n+5){display:none}
+}
+
+/* ── Menu điện thoại ── */
+.page .ggd2.g2-mnav{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 0 8px}
+.page .mnav-links .mnav-nhom .ggd2 a.g2-mnav-muc{display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 4px;border:0;color:var(--text);text-decoration:none}
+/* Khung chung tự chèn mũi tên vào MỌI liên kết của menu điện thoại; hàng V2 có mũi tên riêng. */
+.page .mnav-links .mnav-nhom .ggd2 a::after{content:none}
+.page .ggd2 .g2-mnav-chu{display:flex;flex:1;flex-direction:column;min-width:0}
+.page .ggd2 .g2-mnav-chu .g2-caption{color:var(--muted)}
+.page .ggd2 .g2-mnav-muc > svg{flex:0 0 18px;color:var(--muted)}
+.page .ggd2 .g2-mnav-qua{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:0 4px}
+.page .ggd2 .g2-mnav-qua:not(:has(a)){display:none}
+.page .mnav-links .mnav-nhom .ggd2 .g2-mnav-qua a,.page .mnav-links .mnav-nhom .ggd2 a.g2-mnav-het{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;font-size:15px;font-weight:600;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.page .mnav-links .mnav-nhom .ggd2 a.g2-mnav-het{align-self:flex-start;padding:0 4px;font-size:14px;color:var(--muted)}
