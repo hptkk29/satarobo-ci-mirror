@@ -1,0 +1,48 @@
+/* IN quà Tủ sách TRONG KHO QUÀ CỔNG PH (HF6 W3, Owner 02/12: «xem và tải đúng quyền lợi» — món vốn in được thì vẫn in được).
+   CHỈ nằm ở đây (nạp bởi `khung-qua-tu-sach.tsx`, tức chỉ trang kho Cổng). Public Site KHÔNG còn @media print (HF4/HF5-F3) — test nguồn canh.
+   Dàn trang là bản GỐC trước HF4/HF5-F3 (A4 lề 12mm, mỗi `.ggd-trang-in` một tờ, cỡ chữ pt, ô lưới 7,6 mm), chỉ đổi phạm vi `.page`/`.ggd-vung-in` ⇒ `.qts-cong`.
+   Mọi luật chỉ bật khi trang ĐANG có khung `.qts-cong`: tệp CSS còn nằm lại sau khi điều hướng phía trình duyệt, không được làm trắng bản in trang khác. */
+@media print{
+  @page{size:A4;margin:12mm}
+  @supports selector(body:has(a)){
+    html:has(.qts-cong),body:has(.qts-cong){background:#fff!important}
+    /* BỎ KHỎI BỐ CỤC mọi nhánh ngoài khung quà (menu, đầu trang Cổng, nút nổi…): chỉ ẩn bằng visibility thì vẫn chiếm chỗ ⇒ thừa tờ trắng. */
+    body:has(.qts-cong) *:not(.qts-cong):not(.qts-cong *):not(:has(.qts-cong)){display:none!important}
+    body:has(.qts-cong) .qts-cong,body:has(.qts-cong) .qts-cong *{visibility:visible!important}
+    /* Tổ tiên của khung: trả về dòng chảy thường để không cắt trang (h-screen, overflow-hidden, sticky…). */
+    body:has(.qts-cong) *:has(.qts-cong){display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important}
+  }
+  @supports not selector(body:has(a)){
+    body *{visibility:hidden}
+    .qts-cong,.qts-cong *{visibility:visible}
+    .qts-cong{position:absolute;left:0;top:0;width:100%}
+  }
+  .qts-cong{zoom:1!important;min-height:0!important;background:#fff!important;color:#1f1530!important}
+  .qts-cong .qts-khong-in{display:none!important}
+  .qts-cong .ggd-trang-in{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page;box-shadow:none}
+  .qts-cong .ggd-trang-in:last-child{break-after:auto}
+  .qts-cong *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+
+  /* Cỡ chữ và lưới của quà (gốc `tu-sach-qua.css` trước HF5-F3). */
+  .qts-cong .tsq{font-size:10.5pt;line-height:1.4}
+  .qts-cong .tsq h2{font-size:13pt}
+  .qts-cong .tsq h3{font-size:11pt}
+  /* chung.css đặt cỡ riêng cho p/li ⇒ bắt chúng nhận cỡ chữ in của trang quà. */
+  .qts-cong .tsq.tsq :is(p,li,ul,ol){font-size:inherit;line-height:inherit}
+  .qts-cong .tsq .tsq-hd{font-size:10.4pt;line-height:1.34}
+  .qts-cong .tsq .tsq-hd h2{font-size:11.5pt}
+  .qts-cong .tsq-o{width:7.6mm;height:7.6mm}
+  .qts-cong .tsq-dau img{height:7mm}
+  .qts-cong .tsq .tsq-mau-robot img{width:26mm}
+  .qts-cong .tsq .tsq-svg,.qts-cong .tsq .tsq-manh svg{max-width:none}
+
+  /* Trình xem MỘT tờ: bản in luôn đủ bộ, bỏ cột số trang / «Dùng worksheet» / nút chuyển. */
+  .qts-cong .tsq-xem{display:block}
+  .qts-cong .tsq-xem .tsq-rail,.qts-cong .tsq-xem .tsq-dung,.qts-cong .tsq-xem .tsq-truoc-sau{display:none!important}
+  .qts-cong .tsq-cac-to>.ggd-trang-in{display:block!important;box-shadow:none}
+}
+
+/* Nút «In» trên màn hình. */
+.qts-cong .qts-thanh-in{display:flex;justify-content:flex-end;margin:0 0 12px}
+.qts-cong .qts-nut-in{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1.5px solid var(--purT,#5b4a72);border-radius:10px;background:var(--panel,#fff);color:var(--text,#1f1530);font:600 14px/1.2 inherit;cursor:pointer}
+.qts-cong .qts-nut-in:focus-visible{outline:2px solid var(--purT,#5b4a72);outline-offset:2px}
