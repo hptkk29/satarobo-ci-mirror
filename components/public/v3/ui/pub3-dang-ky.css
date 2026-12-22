@@ -1,0 +1,22 @@
+/* PS-v3 — popup «Đăng ký học thử / Nhận tư vấn» (Figma 246:128613, 246:128669, 246:128725). Chỉ biến `--pub-*`. Tiền tố `pub-hop-`. */
+
+.page .pub3 .pub-hop-nen { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: var(--pub-space-4); background: var(--pub-scrim); overflow-y: auto; }
+.page .pub3 .pub-hop { position: relative; width: 100%; max-width: 400px; max-height: calc(100dvh - 2 * var(--pub-space-4)); overflow-y: auto; padding: var(--pub-space-6); border-radius: var(--pub-radius-xl); background: var(--pub-surface); color: var(--pub-ink); }
+.page .pub3 .pub-hop-form,
+.page .pub3 .pub-hop-xong { display: flex; flex-direction: column; gap: var(--pub-space-4); }
+.page .pub3 .pub-hop-xong { align-items: flex-start; }
+.page .pub3 .pub-hop-h { margin: 0; padding-right: var(--pub-space-8); color: var(--pub-ink); font-size: var(--pub-type-h2-size); line-height: var(--pub-type-h2-line); }
+.page .pub3 .pub-hop-mo-ta { margin: 0; color: var(--pub-ink-2); }
+.page .pub3 .pub-hop-khoa { display: inline-flex; flex-wrap: wrap; gap: var(--pub-space-2); align-self: flex-start; margin: 0; padding: var(--pub-space-2) var(--pub-space-3); border-radius: var(--pub-radius-sm); background: var(--pub-cta-soft); color: var(--pub-muted); }
+.page .pub3 .pub-hop-khoa b { color: var(--pub-ink); font-weight: 600; }
+.page .pub3 .pub-hop-dong { position: absolute; top: var(--pub-space-4); right: var(--pub-space-4); display: inline-flex; align-items: center; justify-content: center; width: var(--pub-touch-min); height: var(--pub-touch-min); border: 0; border-radius: var(--pub-btn-radius); background: transparent; color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-hop-dong:focus-visible,
+.page .pub3 .pub-hop-de-sau:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 select.pub-o-dieu-khien { appearance: auto; }
+.page .pub3 .pub-hop-bay { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.page .pub3 .pub-hop-dong-y { display: flex; align-items: flex-start; gap: var(--pub-space-3); color: var(--pub-ink); cursor: pointer; }
+.page .pub3 .pub-hop-dong-y input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--pub-action); }
+.page .pub3 .pub-hop-dong-y a { text-decoration: underline; text-underline-offset: 3px; }
+.page .pub3 .pub-hop-form .pub-nut { width: 100%; justify-content: center; }
+.page .pub3 .pub-hop-form .pub-nut:disabled { opacity: 0.6; cursor: not-allowed; }
+.page .pub3 .pub-hop-de-sau { align-self: center; min-height: var(--pub-touch-min); padding: 0 var(--pub-space-4); border: 0; background: transparent; color: var(--pub-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }

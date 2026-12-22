@@ -1,0 +1,72 @@
+/* PS-v3 — hai trang nhóm «Lập trình Robot» (Figma 246:117868) và «SataWorld» (246:118519). Chỉ biến `--pub-*` / `--v3-*`. Tiền tố `pub-kh-`. */
+
+/* ── Bản đồ 5 năm ──────────────────────────────────────────────────────────── */
+.page .pub3 .pub-kh-bd .pub-khoi-trong { display: flex; flex-direction: column; gap: var(--pub-space-8); }
+.page .pub3 .pub-kh-bd-ds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--pub-space-6); margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-kh-bd-muc { display: flex; flex-direction: column; gap: var(--pub-space-1); padding-top: var(--pub-space-3); border-top: 2px solid var(--pub-ink); min-width: 0; }
+.page .pub3 .pub-kh-bd-muc p { margin: 0; }
+.page .pub3 .pub-kh-bd-nam { color: var(--pub-action-ink); }
+.page .pub3 .pub-kh-bd-lop { color: var(--pub-ink); }
+.page .pub3 .pub-kh-bd-gia { margin-top: var(--pub-space-3); color: var(--pub-ink); }
+.page .pub3 .pub-kh-bd-lk { display: inline-flex; align-items: center; gap: var(--pub-space-2); min-height: var(--pub-touch-min); color: var(--pub-ink); }
+.page .pub3 .pub-kh-bd-lk:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+
+/* ── SataWorld: hero chọn bảng ─────────────────────────────────────────────── */
+.page .pub3 .pub-kh-cb-luoi { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--pub-space-12); align-items: start; }
+.page .pub3 .pub-kh-cb-trai { display: flex; flex-direction: column; gap: var(--pub-space-5); min-width: 0; }
+.page .pub3 .pub-kh-cb-nhan { margin: 0; color: var(--pub-action-ink); }
+.page .pub3 .pub-kh-cb-tso { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pub-space-4) var(--pub-space-8); }
+.page .pub3 .pub-kh-cb-phai { position: relative; display: flex; flex-direction: column; gap: var(--pub-space-4); padding: var(--pub-space-6); border: 1px solid var(--pub-line); border-radius: var(--pub-radius-xl); background: var(--pub-surface); min-width: 0; }
+.page .pub3 .pub-kh-bang-radio { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.page .pub3 .pub-kh-bang-tab { display: flex; flex-wrap: wrap; gap: var(--pub-space-2); }
+.page .pub3 .pub-kh-bang-muc { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pub-space-3); }
+.page .pub3 .pub-kh-bang-muc p { margin: 0; }
+.page .pub3 .pub-kh-bang-muc .pub-nut { width: 100%; justify-content: center; }
+.page .pub3 .pub-kh-bang-gia { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--pub-space-3); }
+.page .pub3 .pub-kh-bang-so { font-size: 44px; }
+.page .pub3 .pub-kh-bang-goc { display: inline-flex; flex-direction: column; color: var(--pub-price-old); }
+.page .pub3 .pub-kh-bang-goc b { color: var(--pub-danger-ink); font-weight: 600; }
+.page .pub3 .pub-kh-bang-radio:nth-of-type(1):checked ~ .pub-kh-bang-muc:not(:nth-of-type(1)),
+.page .pub3 .pub-kh-bang-radio:nth-of-type(2):checked ~ .pub-kh-bang-muc:not(:nth-of-type(2)),
+.page .pub3 .pub-kh-bang-radio:nth-of-type(3):checked ~ .pub-kh-bang-muc:not(:nth-of-type(3)),
+.page .pub3 .pub-kh-bang-radio:nth-of-type(4):checked ~ .pub-kh-bang-muc:not(:nth-of-type(4)) { display: none; }
+.page .pub3 .pub-kh-bang-radio:nth-of-type(1):checked ~ .pub-kh-bang-tab .pub-kh-bang-chip--0,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(2):checked ~ .pub-kh-bang-tab .pub-kh-bang-chip--1,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(3):checked ~ .pub-kh-bang-tab .pub-kh-bang-chip--2,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(4):checked ~ .pub-kh-bang-tab .pub-kh-bang-chip--3 { background: var(--pub-selected); border-color: var(--pub-selected); color: var(--pub-surface); }
+.page .pub3 .pub-kh-bang-radio:nth-of-type(1):focus-visible ~ .pub-kh-bang-tab .pub-kh-bang-chip--0,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(2):focus-visible ~ .pub-kh-bang-tab .pub-kh-bang-chip--1,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(3):focus-visible ~ .pub-kh-bang-tab .pub-kh-bang-chip--2,
+.page .pub3 .pub-kh-bang-radio:nth-of-type(4):focus-visible ~ .pub-kh-bang-tab .pub-kh-bang-chip--3 { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+
+/* ── SataWorld: ba chặng + đồng hồ + kết quả ───────────────────────────────── */
+.page .pub3 .pub-kh-chang .pub-khoi-trong { display: flex; flex-direction: column; gap: var(--pub-space-8); }
+.page .pub3 .pub-kh-chang-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pub-space-6); margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-kh-chang-muc { display: flex; flex-direction: column; gap: var(--pub-space-2); padding-top: var(--pub-space-3); border-top: 2px solid var(--pub-ink); }
+.page .pub3 .pub-kh-chang-muc p,
+.page .pub3 .pub-kh-chang-muc h3 { margin: 0; }
+.page .pub3 .pub-kh-chang-duoi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--pub-space-12); align-items: center; }
+.page .pub3 .pub-kh-chang-duoi .pub-khung { aspect-ratio: 11 / 7; }
+.page .pub3 .pub-kh-chang-dh { display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .pub3 .pub-kh-chang-dh p { margin: 0; }
+.page .pub3 .pub-kh-chang-so { color: var(--pub-ink); }
+.page .pub3 .pub-kh-kqhv { background: var(--pub-action-strong); color: var(--pub-on-footer); }
+.page .pub3 .pub-kh-kqhv .pub-khoi-trong { display: flex; flex-direction: column; gap: var(--pub-space-4); padding-top: var(--pub-space-8); padding-bottom: var(--pub-space-8); }
+.page .pub3 .pub-kh-kqhv-nhan { margin: 0; color: var(--pub-on-footer-2); }
+.page .pub3 .pub-kh-kqhv-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pub-space-6); margin: 0; padding: 0; list-style: none; }
+.page .pub3 .pub-kh-kqhv-so { margin: 0; font-family: var(--v3-font-tieu-de); font-weight: 800; font-size: 64px; line-height: 1; color: var(--pub-on-footer); }
+.page .pub3 .pub-kh-kqhv-ct { margin: 0; color: var(--pub-on-footer-2); }
+
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-kh-bd-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .pub3 .pub-kh-cb-luoi,
+  .page .pub3 .pub-kh-chang-duoi { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-6); }
+  .page .pub3 .pub-kh-chang-ds,
+  .page .pub3 .pub-kh-kqhv-ds { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-kh-bd-ds,
+  .page .pub3 .pub-kh-cb-tso { grid-template-columns: minmax(0, 1fr); }
+  .page .pub3 .pub-kh-kqhv-so { font-size: 48px; }
+  .page .pub3 .pub-kh-cb-phai { padding: var(--pub-space-4); }
+}

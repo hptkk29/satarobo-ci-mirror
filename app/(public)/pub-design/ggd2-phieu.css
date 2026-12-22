@@ -1,0 +1,24 @@
+/* GÓC GIA ĐÌNH V2 — SR/Lead Form (rộng 480 tại chỗ; trong tờ trượt đáy thì rộng theo tờ). Mọi luật trong `.page .ggd2`. */
+
+.page .ggd2 .g2-pn{display:flex;flex-direction:column;align-items:stretch;gap:18px;width:100%;max-width:480px;margin:24px auto 0;padding-top:24px;border-top:1px solid var(--g2-line);text-align:left}
+.page .ggd2 .g2-pn--tam{margin:0 auto;padding-top:0;border-top:0;gap:16px}
+.page .ggd2 .g2-pn-nguon{display:flex;align-items:center;gap:12px;margin:0}
+.page .ggd2 .g2-pn-nguon p{color:var(--g2-action-ink)}
+.page .ggd2 .g2-pn-dau{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;overflow:hidden;border-radius:999px;background:var(--g2-action-soft)}
+.page .ggd2 .g2-pn-dau img{width:36px;height:40px;object-fit:contain}
+.page .ggd2 .g2-pn-mo{color:var(--g2-ink-2)}
+.page .ggd2 .g2-pn-khoi{display:flex;flex-direction:column;gap:18px;min-width:0;margin:0;padding:0;border:0}
+.page .ggd2 .g2-pn--tam .g2-pn-khoi{gap:16px}
+.page .ggd2 .g2-pn-khoi:disabled .g2-o{background:var(--g2-line);color:var(--g2-muted)}
+.page .ggd2 .g2-pn-khoi:disabled .g2-ck{cursor:default;opacity:.7}
+.page .ggd2 .g2-pn-dy{display:flex;flex-direction:column;padding-top:4px;border-top:1px solid var(--g2-line)}
+.page .ggd2 .g2-pn-loi-dy{padding:0 0 6px 34px}
+.page .ggd2 .g2-pn-quen{align-self:flex-start;justify-content:flex-start;font-size:14px;text-align:left}
+.page .ggd2 .g2-pn-chan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;font-size:12px;line-height:18px;color:var(--g2-muted)}
+.page .ggd2 .g2-pn-chan p{margin:0}
+.page .ggd2 .g2-pn-chan a{display:inline-flex;align-items:center;min-height:44px;color:var(--g2-ink-2);text-decoration:underline;text-underline-offset:3px}
+.page .ggd2 .g2-pn-hanh{display:flex;flex-direction:column;align-items:center;gap:4px}
+.page .ggd2 .g2-pn-hanh .g2-goi-y{text-align:center}
+.page .ggd2 .g2-pn-hanh .g2-nut:disabled{cursor:progress}
+.page .ggd2 .g2-pn-xong{align-items:flex-start;margin-top:0;padding-top:0;border-top:0}
+.page .ggd2 .g2-pn-ok{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;background:var(--g2-success-soft);color:var(--g2-success-ink)}

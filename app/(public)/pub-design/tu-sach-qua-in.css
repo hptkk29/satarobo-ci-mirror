@@ -1,0 +1,70 @@
+/* IN worksheet «30 thử thách tư duy» TRÊN PUBLIC SITE — [ĐẢO HF4/HF5-F3, Owner 19/12/2026: phản hồi khách «ko làm được»].
+   Nạp bởi `components/public/goc-gia-dinh/qua/tu-sach/xem-tung-to.tsx` (trình xem từng tờ), KHÔNG nạp ở trang nào khác.
+   CỔNG KHOÁ: mọi luật in chỉ bật khi nút trên trang đặt cờ `html[data-tsq-in]` ("bo" = cả bộ · "to" = tờ đang xem) và trang đang có `.tsq-xem`.
+   Ctrl+P thường (không bấm nút) và các trang Public khác KHÔNG bị luật này chạm — tệp CSS còn nằm lại sau khi điều hướng phía trình duyệt.
+   Dàn trang theo bản in đã chạy thật trong kho quà Cổng phụ huynh (A4 lề 12mm, mỗi `.ggd-trang-in` một tờ, cỡ chữ pt, ô lưới 7,6 mm). */
+
+/* ── Màn hình: thanh hành động (Xem đáp án · In tờ này · In cả bộ) ── */
+.page .tsq-xem .tsq-hanh{display:flex;flex-wrap:wrap;gap:8px}
+.page .tsq-xem .tsq-hanh-nut{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:1.5px solid var(--purT,#5b4a72);border-radius:999px;background:var(--panel,#fff);color:var(--text,#1f1530);font:600 14px/1.2 inherit;cursor:pointer}
+.page .tsq-xem .tsq-hanh-nut--chinh{background:var(--purT,#5b4a72);color:#fff}
+.page .tsq-xem .tsq-hanh-nut:focus-visible{outline:2px solid var(--purT,#5b4a72);outline-offset:2px}
+@media (min-width:1024px){
+  .page .tsq-xem{grid-template-rows:auto 1fr}
+  .page .tsq-xem .tsq-rail{grid-column:1;grid-row:1 / span 2}
+  .page .tsq-xem .tsq-cac-to{grid-column:2;grid-row:1 / span 2}
+  .page .tsq-xem .tsq-hanh{grid-column:3;grid-row:1;flex-direction:column;align-items:stretch}
+  .page .tsq-xem .tsq-dung{grid-column:3;grid-row:2}
+}
+@media (max-width:1023px){
+  .page .tsq-xem .tsq-hanh{order:2}
+  .page .tsq-xem .tsq-hanh-nut{flex:1 1 auto;min-height:48px}
+  .page .tsq-xem .tsq-cac-to{order:3}
+  .page .tsq-xem .tsq-dung{order:4}
+  .page .tsq-xem .tsq-truoc-sau{order:5}
+}
+
+/* ── In: chỉ khi nút đặt cờ ── */
+@media print{
+  @page{size:A4;margin:12mm}
+  @supports selector(body:has(a)){
+    html[data-tsq-in]:has(.tsq-xem),html[data-tsq-in] body:has(.tsq-xem){background:#fff!important}
+    /* BỎ KHỎI BỐ CỤC mọi nhánh ngoài trình xem (menu, đầu trang, chân trang, popup, nút nổi…): chỉ ẩn bằng visibility thì vẫn chiếm chỗ ⇒ thừa tờ trắng. */
+    html[data-tsq-in] body:has(.tsq-xem) *:not(.tsq-xem):not(.tsq-xem *):not(:has(.tsq-xem)){display:none!important}
+    html[data-tsq-in] body:has(.tsq-xem) .tsq-xem,html[data-tsq-in] body:has(.tsq-xem) .tsq-xem *{visibility:visible!important}
+    /* Tổ tiên của trình xem: trả về dòng chảy thường để không cắt trang (sticky, overflow, zoom màn hình lớn…). */
+    html[data-tsq-in] body:has(.tsq-xem) *:has(.tsq-xem){display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important;zoom:1!important;background:#fff!important}
+  }
+  @supports not selector(body:has(a)){
+    html[data-tsq-in] body *{visibility:hidden}
+    html[data-tsq-in] .tsq-xem,html[data-tsq-in] .tsq-xem *{visibility:visible}
+    html[data-tsq-in] .tsq-xem{position:absolute;left:0;top:0;width:100%}
+  }
+  html[data-tsq-in] .tsq-xem{display:block!important;color:#1f1530!important}
+  html[data-tsq-in] .tsq-xem .tsq-rail,html[data-tsq-in] .tsq-xem .tsq-hanh,html[data-tsq-in] .tsq-xem .tsq-dung,html[data-tsq-in] .tsq-xem .tsq-truoc-sau{display:none!important}
+  html[data-tsq-in] .tsq-xem .tsq-cac-to>.ggd-trang-in{display:block!important;border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page;box-shadow:none}
+  html[data-tsq-in] .tsq-xem .tsq-cac-to>.ggd-trang-in:last-child{break-after:auto}
+  html[data-tsq-in] .tsq-xem *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+
+  /* «In tờ này»: chỉ tờ đang chọn (`data-to`) — `@media screen` ẩn tờ khác không áp khi in nên cần luật riêng. */
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="1"]>.ggd-trang-in:not(:nth-child(1)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="2"]>.ggd-trang-in:not(:nth-child(2)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="3"]>.ggd-trang-in:not(:nth-child(3)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="4"]>.ggd-trang-in:not(:nth-child(4)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="5"]>.ggd-trang-in:not(:nth-child(5)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="6"]>.ggd-trang-in:not(:nth-child(6)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="7"]>.ggd-trang-in:not(:nth-child(7)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="8"]>.ggd-trang-in:not(:nth-child(8)),
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to[data-to="9"]>.ggd-trang-in:not(:nth-child(9)){display:none!important}
+  html[data-tsq-in="to"] .tsq-xem .tsq-cac-to>.ggd-trang-in{break-after:auto}
+
+  /* Cỡ chữ và lưới (gốc trước HF5-F3) + chỗ viết câu trả lời rộng hơn một dòng. */
+  html[data-tsq-in] .tsq-xem .tsq{font-size:10.5pt;line-height:1.4}
+  html[data-tsq-in] .tsq-xem .tsq h2{font-size:13pt}
+  html[data-tsq-in] .tsq-xem .tsq h3{font-size:11pt}
+  html[data-tsq-in] .tsq-xem .tsq.tsq :is(p,li,ul,ol){font-size:inherit;line-height:inherit}
+  html[data-tsq-in] .tsq-xem .tsq-o{width:7.6mm;height:7.6mm}
+  html[data-tsq-in] .tsq-xem .tsq-dau img{height:7mm}
+  html[data-tsq-in] .tsq-xem .tsq .tsq-tra-loi{min-height:12mm}
+  html[data-tsq-in] .tsq-xem .tsq-cau>li{break-inside:avoid}
+}
