@@ -1,0 +1,35 @@
+/* PS-v3 — trang chuyên mục / thẻ của tin tức (dùng lại lưới thẻ `pub-tt-lq-ds` và masthead `pub-tt-dau` của `/tin-tuc`). Chỉ biến `--pub-*`. Tiền tố `pub-cm-`. */
+
+/* ── Đầu trang: nhãn nhỏ + tiêu đề «TIN TỨC <tên chuyên mục>» ───────────────── */
+.page .pub3 .pub-cm-tieu-de { display: flex; flex-direction: column; gap: var(--pub-space-3); min-width: 0; }
+.page .pub3 .pub-cm-nhan { margin: 0; color: var(--pub-action-ink); text-transform: uppercase; letter-spacing: 0.04em; }
+.page .pub3 .pub-cm-h1 { text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.page .pub3 .pub-cm-h1-nhan { color: var(--pub-action-ink); }
+
+/* ── Trạng thái rỗng ───────────────────────────────────────────────────────── */
+.page .pub3 .pub-cm-rong-chinh { margin: 0 0 var(--pub-space-2); color: var(--pub-ink); }
+
+/* ── Phân trang: ô cao 44, bo tròn; trang hiện tại đậm màu mực (như chip đang chọn) ───────────────── */
+.page .pub3 .pub-cm-pt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--pub-space-2); margin-top: var(--pub-space-12); }
+.page .pub3 .pub-cm-pt-o {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--pub-touch-min); min-height: var(--pub-touch-min); padding: 0 var(--pub-space-3);
+  border: 1px solid var(--pub-line-strong); border-radius: var(--pub-btn-radius); background: var(--pub-surface); color: var(--pub-ink); font-family: var(--v3-font-chu); text-decoration: none;
+}
+.page .pub3 a.pub-cm-pt-o { cursor: pointer; }
+.page .pub3 a.pub-cm-pt-o:hover { border-color: var(--pub-ink); background: var(--pub-surface-2); }
+.page .pub3 a.pub-cm-pt-o:focus-visible { outline: 2px solid var(--pub-focus); outline-offset: 2px; }
+.page .pub3 .pub-cm-pt-o--nay { background: var(--pub-ink); border-color: var(--pub-ink); color: var(--pub-surface); }
+.page .pub3 a.pub-cm-pt-o.pub-cm-pt-o--nay:hover { background: var(--pub-ink); color: var(--pub-surface); }
+.page .pub3 .pub-cm-pt-o--tat { border-color: var(--pub-line); color: var(--pub-muted); cursor: not-allowed; }
+.page .pub3 .pub-cm-pt-ho { display: inline-flex; align-items: center; justify-content: center; min-width: var(--pub-space-6); min-height: var(--pub-touch-min); color: var(--pub-muted); }
+
+/* ── Tablet (820) và mobile (390) ──────────────────────────────────────────── */
+@media (max-width: 1023.98px) {
+  .page .pub3 .pub-cm-pt { margin-top: var(--pub-space-8); gap: var(--pub-space-2); }
+  .page .pub3 .pub-cm-tieu-de { gap: var(--pub-space-2); }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-cm-pt { margin-top: var(--pub-space-6); gap: 6px; }
+  .page .pub3 .pub-cm-pt-o { padding: 0 var(--pub-space-2); }
+  .page .pub3 .pub-cm-pt-ho { min-width: var(--pub-space-4); }
+}
