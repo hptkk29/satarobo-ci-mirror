@@ -1,0 +1,24 @@
+/* KHỐI QUYỀN LỢI DÙNG CHUNG (HF4, `components/public/goc-gia-dinh/khoi-quyen-loi-chung.tsx`) — DISC · Sức khỏe · Tủ sách.
+   Token `--g2-*` do gốc `.ggd2` (LOP_GGD2) cấp ⇒ tự theo sáng/tối. Mốc 375px là chính; ≥960px tóm tắt và khối đứng CẠNH nhau.
+   Không có khối @media print: Public Site không còn chức năng xuất báo cáo (Owner 02/12). */
+.page .ggd-qlc{display:grid;gap:14px;width:100%;min-width:0;padding:20px 16px;border:1px solid var(--g2-line);border-radius:var(--g2-bo-xl);background:var(--g2-surface);box-sizing:border-box}
+.page .ggd-qlc-dau{display:flex;align-items:center;gap:12px}
+.page .ggd-qlc-dau .g2-h2{margin:0}
+.page .ggd-qlc-hinh{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--g2-action-soft);color:var(--g2-action-ink)}
+.page .ggd-qlc-mota{margin:0;color:var(--g2-ink-2)}
+.page .ggd-qlc-form{min-width:0}
+.page .ggd-qlc-muc-dich{margin:0;color:var(--g2-muted)}
+.page .ggd-qlc-ds{display:grid;gap:8px;margin:0;padding:12px 14px;list-style:none;border-radius:var(--g2-bo-lg);background:var(--g2-surface-2)}
+.page .ggd-qlc-ds li{position:relative;padding-left:22px;color:var(--g2-ink-2)}
+.page .ggd-qlc-ds li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:999px;background:var(--g2-success-ink)}
+.page .ggd-qlc-kham-pha{min-width:0}
+
+.page .ggd-qlc-bo-cuc{display:grid;gap:20px;align-items:start;width:100%;min-width:0}
+.page .ggd-qlc-bo-cuc-tom-tat,.page .ggd-qlc-bo-cuc-quyen-loi{min-width:0}
+@media (min-width:600px){
+  .page .ggd-qlc{padding:24px}
+}
+@media (min-width:960px){
+  .page .ggd-qlc-bo-cuc{grid-template-columns:minmax(0,1.15fr) minmax(340px,1fr);gap:28px}
+  .page .ggd-qlc-bo-cuc-quyen-loi{position:sticky;top:88px}
+}

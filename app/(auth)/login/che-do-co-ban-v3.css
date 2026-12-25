@@ -1,0 +1,11 @@
+/*
+ * Chế độ cơ bản của /login trên KHUNG V3 — CHỈ luật HIỆN/ẨN của vỏ `dn-co-ban-v3`; hộp cảnh báo bên trong là `ThongBaoXT` của V3.
+ * Nằm ngoài `components/public/v3/**` vì script chẩn đoán đặt thuộc tính lên <html> ⇒ selector phải bắt đầu bằng `html[...]`, điều luật CSS V3
+ * (PUB3-NG-01b) cấm trong tệp của khung. Lớp riêng `dn-co-ban-v3` (KHÔNG dùng `dn-co-ban` của V2 ⇒ luật màu/khoảng cách V2 ở khung-bo-sung.css
+ * không lọt vào) và không nhắc lớp `pub-*` nào (PUB3-NG-01g).
+ */
+.page .pub3 .dn-co-ban-v3 { display: none; margin-bottom: 16px; }
+html[data-dn-loi="cu"]:not([data-dn-san-sang]) .page .pub3 .dn-co-ban-v3[data-loai="cu"],
+html[data-dn-loi="mang"]:not([data-dn-san-sang]) .page .pub3 .dn-co-ban-v3[data-loai="mang"],
+html[data-dn-loi="tai"]:not([data-dn-san-sang]) .page .pub3 .dn-co-ban-v3[data-loai="tai"],
+.page .pub3 noscript .dn-co-ban-v3 { display: block; }

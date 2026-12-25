@@ -1,0 +1,16 @@
+import { KhungTrangGocGiaDinh } from "@/components/public/goc-gia-dinh/khung-trang";
+import { BeTuHoSo } from "@/components/public/goc-gia-dinh/be-tu-ho-so";
+import { DanhDauKhachGocGiaDinh } from "@/components/public/goc-gia-dinh/khach-goc-gia-dinh";
+
+// 🔴 BẮT BUỘC động: cờ V2 phải đọc lúc CHẠY, không nướng vào bản dựng (`components/public/goc-gia-dinh/tin-hieu-v2`).
+export const dynamic = "force-dynamic";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <KhungTrangGocGiaDinh>
+      <DanhDauKhachGocGiaDinh />
+      <BeTuHoSo />
+      {children}
+    </KhungTrangGocGiaDinh>
+  );
+}

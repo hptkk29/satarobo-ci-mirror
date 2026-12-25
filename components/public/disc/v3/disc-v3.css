@@ -1,0 +1,95 @@
+/* Trang giới thiệu DISC — bản thử V3 (Owner 18/12/2026). Chỉ token `--pub-*`; mọi lớp riêng mang tiền tố `dsc3-` (không trùng `dv2-`/`pub-`). */
+
+/* Owner 18/12/2026 «giảm bớt khoảng trắng padding»: khoảng dọc của khối hẹp hơn mặc định V3 (96 / 76 / 57px). */
+.page .pub3.dsc3 { --v3-le-doc: 56px; background: var(--pub-canvas); }
+
+/* ── Đầu trang ── */
+.page .pub3 .dsc3-dau { background: var(--pub-surface-2); }
+.page .pub3 .dsc3-dau-luoi { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--pub-space-12); align-items: center; padding-top: 40px; }
+.page .pub3 .dsc3-dau-chu { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.page .pub3 .dsc3-dau-chu p { margin: 0; }
+.page .pub3 .dsc3-nhan { color: var(--pub-action); }
+.page .pub3 .dsc3-tieu-de { margin: 0; color: var(--pub-ink); }
+.page .pub3 .dsc3-mo { color: var(--pub-ink-2); max-width: 640px; }
+.page .pub3 .dsc3-diem { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: var(--pub-ink); }
+.page .pub3 .dsc3-diem li { display: inline-flex; align-items: center; gap: 8px; }
+.page .pub3 .dsc3-diem svg { color: var(--pub-action); flex: none; }
+.page .pub3 .dsc3-nut { margin-top: 4px; }
+.page .pub3 .dsc3-giu { color: var(--pub-ink-2); font-style: italic; }
+.page .pub3 .dsc3-nhan-lai { color: var(--pub-muted); }
+.page .pub3 .dsc3-nhan-lai a { color: var(--pub-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--pub-touch-min); }
+
+/* «Bản hướng dẫn của nhà mình» */
+.page .pub3 .dsc3-so { margin: 0; display: grid; gap: 14px; width: 100%; max-width: 460px; justify-self: center; }
+.page .pub3 .dsc3-so-bia { position: relative; background: var(--pub-surface); border: 1px solid var(--pub-line); border-radius: var(--pub-card-radius); padding: 28px 26px 24px 34px; box-shadow: 0 18px 40px rgba(31, 21, 48, .10); }
+.page .pub3 .dsc3-so-bia::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 8px; border-radius: 0 6px 6px 0; background: var(--pub-cta); }
+.page .pub3 .dsc3-so-nhan { margin: 0; color: var(--pub-muted); }
+.page .pub3 .dsc3-so-ten { margin: 6px 0 16px; color: var(--pub-ink); }
+.page .pub3 .dsc3-so-muc { margin: 0; padding: 0; list-style: none; counter-reset: so; display: grid; gap: 12px; color: var(--pub-ink); }
+.page .pub3 .dsc3-so-muc li { counter-increment: so; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.page .pub3 .dsc3-so-muc li::before { content: counter(so); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--pub-action-soft); color: var(--pub-action-ink); font-size: 13px; font-weight: 800; }
+.page .pub3 .dsc3-nhom { display: grid; gap: 8px; color: var(--pub-muted); container-type: inline-size; }
+/* Bốn nhóm: 2 × 2, đủ rộng thì 1 hàng 4 — không bao giờ rớt 3 + 1 (Owner 18/12/2026). */
+.page .pub3 .dsc3-nhom ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@container (min-width: 480px) { .page .pub3 .dsc3-nhom ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.page .pub3 .dsc3-nhom li { display: flex; align-items: center; min-width: 0; white-space: nowrap; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--pub-surface); border: 1px solid var(--pub-line); color: var(--pub-ink); }
+.page .pub3 .dsc3-nhom li b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; font-size: 12px; color: var(--pub-surface); }
+.page .pub3 .dsc3-nhom-d b { background: var(--pub-cta-ink); }
+.page .pub3 .dsc3-nhom-i b { background: var(--pub-cta); }
+.page .pub3 .dsc3-nhom-s b { background: var(--pub-success-ink); }
+.page .pub3 .dsc3-nhom-c b { background: var(--pub-info-ink); }
+
+/* ── Ba bước ── */
+.page .pub3 .dsc3-buoc-trong { display: flex; flex-direction: column; gap: 32px; }
+.page .pub3 .dsc3-buoc-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pub-space-6); margin: 0; padding: 0; list-style: none; }
+.page .pub3 .dsc3-the { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border-radius: var(--pub-card-radius); background: var(--pub-surface); border: 1px solid var(--pub-line); }
+.page .pub3 .dsc3-the h3, .page .pub3 .dsc3-the p { margin: 0; }
+.page .pub3 .dsc3-the h3 { color: var(--pub-ink); }
+.page .pub3 .dsc3-the p { color: var(--pub-ink-2); }
+.page .pub3 .dsc3-so-buoc { font-family: var(--font-pub3-barlow), sans-serif; font-size: 40px; line-height: 1; font-weight: 800; color: var(--pub-action); }
+.page .pub3 .dsc3-hai-phan { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.page .pub3 .dsc3-hai-phan li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: var(--pub-radius-md); background: var(--pub-surface-2); color: var(--pub-ink); }
+.page .pub3 .dsc3-nghi { color: var(--pub-muted); }
+
+/* ── Làm xong có gì ── */
+.page .pub3 .dsc3-hai-cot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: var(--pub-space-12); align-items: stretch; }
+/* Hai cột luôn bằng đáy: bên nào thấp hơn thì giãn (ba thẻ trái chia đều phần dư; thẻ minh hoạ phải kéo dài viền). */
+.page .pub3 .dsc3-hai-cot > .dsc3-mau { display: flex; }
+.page .pub3 .dsc3-hai-cot > .dsc3-mau > * { flex: 1 1 auto; }
+.page .pub3 .dsc3-nhan-chu { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+/* Hai cột: ba thẻ giãn đều theo chiều cao thẻ minh hoạ bên phải (Owner 18/12/2026: không để khoảng trống cột trái). */
+.page .pub3 .dsc3-nhan-ds { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; flex: 1 1 auto; grid-auto-rows: 1fr; }
+.page .pub3 .dsc3-nhan-ds li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 20px; border: 1px solid var(--pub-line); border-radius: var(--pub-card-radius); background: var(--pub-canvas); }
+.page .pub3 .dsc3-nhan-ds li > span:last-child { display: grid; gap: 4px; min-width: 0; }
+.page .pub3 .dsc3-nhan-ds strong { color: var(--pub-ink); }
+.page .pub3 .dsc3-nhan-mo-ta { color: var(--pub-ink-2); }
+.page .pub3 .dsc3-nhan-hinh { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--pub-action-soft); color: var(--pub-action); }
+/* Ô mời: cuối cột trái, đáy ngang đáy thẻ minh hoạ bên phải. */
+.page .pub3 .dsc3-moi { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; border-radius: var(--pub-card-radius); background: var(--pub-surface-2); }
+.page .pub3 .dsc3-moi-ten, .page .pub3 .dsc3-moi-mo { margin: 0; }
+.page .pub3 .dsc3-moi-mo { color: var(--pub-ink-2); }
+/* Vỏ V2 (màn kết quả minh hoạ, bộ quà): bỏ nền canvas của `.dv2-ld` để hoà vào khối V3. */
+.page .pub3 .dsc3-v2 { background: transparent; }
+.page .pub3 .dsc3-mau .dv2-mau { max-width: 460px; width: 100%; }
+
+/* ── Hỏi đáp: giữ liên kết trong câu trả lời. Lớp riêng `dsc3-*` (luật PUB3-NG-01g: CSS ngoài v3 không khai lớp `pub-*`). ── */
+.page .pub3 .dsc3-hoi-dap p a { color: var(--pub-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1023.98px) {
+  .page .pub3.dsc3 { --v3-le-doc: 44px; }
+  .page .pub3 .dsc3-dau-luoi { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-8); padding-top: 28px; }
+  .page .pub3 .dsc3-buoc-ds { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-4); }
+  .page .pub3 .dsc3-hai-cot { grid-template-columns: minmax(0, 1fr); gap: var(--pub-space-8); }
+  .page .pub3 .dsc3-so { justify-self: start; }
+}
+@media (max-width: 639.98px) {
+  .page .pub3.dsc3 { --v3-le-doc: 36px; }
+  .page .pub3 .dsc3-dau-luoi { padding-top: 16px; }
+  .page .pub3 .dsc3-the { padding: 20px; }
+  .page .pub3 .dsc3-so-bia { padding: 22px 20px 20px 28px; }
+}
+/* 1024–1199: cột trái hẹp làm ba thẻ + ô mời cao hơn thẻ minh hoạ ⇒ thu khe và cột phải để hai đáy gần nhau. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .page .pub3 .dsc3-hai-cot { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--pub-space-8); }
+  .page .pub3 .dsc3-nhan-ds li { padding: 14px 16px; }
+}

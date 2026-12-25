@@ -1,0 +1,95 @@
+/* «Sổ sức khỏe gia đình và công cụ mở rộng» V2 — Figma 227:220593 / 227:221665.
+ * Giao diện cũ (markup sinh tự động, KHÔNG sửa tay) được dùng lại nguyên; ở đây chỉ đổi DA trong phạm vi `.ggd2.sk2-so`:
+ * biến màu cũ của giao diện public trỏ sang token dùng chung, tiêu đề đổi sang kiểu chữ V2. Chỉ có khi cờ V2 bật. */
+.page .ggd2.sk2-so{background:var(--g2-surface)}
+/* Biến TRẦN chỉ đổi trong khối của giao diện cũ: phiếu quà dùng chung và hộp thoại không nằm trong `.sk-top` / `.sec`. */
+.page .ggd2.sk2-so :is(.sk-top,.sec){
+  --bg:var(--g2-surface);--bg2:var(--g2-surface-2);--panel:var(--g2-surface);--panel2:var(--g2-surface-2);
+  --text:var(--g2-ink);--muted:var(--g2-muted);--line:var(--g2-line);--line2:var(--g2-line-strong);--grid:transparent;
+  --acc:var(--g2-cta);--accT:var(--g2-cta-ink);--purT:var(--g2-action-ink);--chip:var(--g2-action-soft);
+  --field:var(--g2-surface);--fieldText:var(--g2-ink);--shadow:rgba(31,21,48,.08);--grad:var(--g2-ink);
+}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(h1,h2){font-family:var(--g2-font-tieu-de);font-weight:800;letter-spacing:-.005em;text-transform:uppercase;line-height:1.1}
+.page .ggd2.sk2-so :is(.sk-top,.sec) h1{font-size:clamp(40px,3.4vw + 26px,72px)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) h2{font-size:clamp(30px,1.8vw + 23px,48px)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(h3,h4){font-family:var(--g2-font-chu);font-weight:600;letter-spacing:0}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .grad{-webkit-text-fill-color:currentColor;color:inherit;background:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(p,li,label,input,select,button,a,span,small,b){font-family:var(--g2-font-chu)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(h1,h2) *{font-family:inherit}
+/* Tiêu đề phải đọc được ngay (khối dùng chung đã tắt hiệu ứng mờ-theo-cuộn cho tiêu đề có class; markup cũ không có class). */
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(h1,h2,h3){opacity:1!important;animation:none!important;translate:none!important;clip-path:none!important}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .mono{font-family:var(--g2-font-chu);letter-spacing:.08em}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .label{font-size:12px;line-height:16px;font-weight:600;color:var(--g2-muted)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .label b{color:var(--g2-action-ink)}
+/* Trang trí của giao diện cũ không có trong thiết kế V2. */
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.glow,.sk-dia){display:none}
+.page .ggd2.sk2-so .gridbg{background-image:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .btn{border-radius:var(--g2-bo-nut);font-family:var(--g2-font-chu);font-weight:600}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .btn-acc{background:var(--g2-cta);color:var(--g2-on-cta)!important}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .btn-acc:hover{background:var(--g2-cta-strong);box-shadow:none;transform:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .btn-line{border-color:var(--g2-ink)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .btn-line:hover{background:var(--g2-ink);border-color:var(--g2-ink);color:var(--g2-surface)!important}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.card,.sk-cn,.sk-mt){border-radius:var(--g2-bo-the);box-shadow:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .inp{border:1px solid var(--g2-line-control);border-radius:var(--g2-bo-md);background:var(--g2-surface);color:var(--g2-ink)}
+/* Nút lựa chọn của Sổ (giới tính, đáp án, chọn người): viền điều khiển rõ + khoảng cách 12px — viền `line-strong` 1px cũ gần như chìm vào nền
+   nên hai ô cạnh nhau trông dính (HF4, chỉ thị Owner 02/12 mục 5). Đã chọn = nền đậm + ✓. */
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.sk-seg,.sk-ops,.sk-chips-n){gap:12px}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.sk-seg-o,.sk-op){border:1.5px solid var(--g2-line-control);border-radius:var(--g2-bo-md);background:var(--g2-surface);color:var(--g2-ink)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.sk-seg-o,.sk-op):hover:not(.on){border-color:var(--g2-ink);background:var(--g2-surface-2)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) :is(.sk-seg-o,.sk-op).on{border-color:var(--g2-selected);background:var(--g2-selected);color:var(--g2-surface)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-seg-o.on::before{content:"✓ ";font-weight:700}
+/* HF4-D2: phiếu nhận quà ở đầu #sk-kq (ngay sau dòng tóm tắt) — tách khỏi lưới gợi ý, phiếu rộng hết thẻ. */
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan{margin:20px 0 24px;padding-bottom:0}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd-p.wrap{width:100%;padding-left:0;padding-right:0}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd2.ggd-p .ggd-p-khung,.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd2 .g2-pn{max-width:none}
+/* HF5 §2: phiếu (SĐT/nút) lên trước, giới thiệu bộ quà (lời mời, ảnh 3 món, danh sách món) xuống sau; Tab vẫn bắt đầu ở ô nhập. */
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd2.ggd-p .ggd-p-khung{display:flex;flex-direction:column}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd-p-khung>:is(.g2-pn,.ggd-p-da-nhan){order:-1}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd-p-khung>.g2-pn{margin-top:0;padding-top:0;border-top:0}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd-p-khung>.ggd-p-moi{margin-top:24px;padding-top:20px;border-top:1px solid var(--g2-line)}
+.page .ggd2.sk2-so #sk-kq .sk2-moqua--nhan .ggd-p-khung>.g2-pn>.g2-h1{display:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-do{border:0;border-radius:12px;background:var(--g2-khan-cap);color:var(--g2-on-khan-cap)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-do :is(b,p,a){color:var(--g2-on-khan-cap)}
+.page .ggd2.sk2-so .sk2-so-thanh a{color:var(--g2-ink)}
+.page .ggd2.sk2-so :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--g2-focus);outline-offset:2px}
+
+/* ── Danh sách người: gọn theo Figma 227:221665. CHỈ bày lại thẻ cũ thành hàng; nút thăm dò / xem kết quả / xoá / thêm người giữ nguyên. ── */
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-san{display:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-so-lieu{gap:clamp(12px,2.2vw,32px);margin-bottom:24px}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-so-lieu div{padding:14px 0 0;border:0;border-top:1px solid var(--g2-line);border-radius:0;background:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-so-lieu small{font-size:12px;line-height:18px;font-weight:600;color:var(--g2-muted)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-so-lieu b{display:block;font-family:var(--g2-font-tieu-de);font-size:30px;line-height:36px;font-weight:800}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-luoi{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--g2-line)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-luoi .sk-cn{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h1" "h2" "h3" "nut";gap:6px 20px;align-items:center;padding:16px 0;border:0;border-bottom:1px solid var(--g2-line);border-radius:0;background:none;box-shadow:none;transform:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-luoi .sk-cn.on{padding-left:12px;box-shadow:inset 3px 0 0 var(--g2-cta)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-h1{grid-area:h1;min-width:0}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-h2{grid-area:h2}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-h3{grid-area:h3;justify-content:flex-start;font-size:15px;line-height:22px;color:var(--g2-ink-2)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-av{width:48px;height:48px;border-radius:999px;background:var(--g2-action-soft);color:var(--g2-action-ink);font-family:var(--g2-font-chu);font-weight:600}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-ten b{font-size:20px;line-height:28px;white-space:normal}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-ten small{font-size:14px;line-height:22px}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-ten{flex:0 1 auto}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-spark{width:64px;color:var(--g2-action-ink)}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-moi{position:absolute;top:6px;right:0}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-nut{grid-area:nut;flex-wrap:wrap;gap:4px 20px;margin:0}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-nut .btn{flex:0 0 auto;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--g2-ink)!important;font-size:14px;text-decoration:underline;text-underline-offset:3px;box-shadow:none;transform:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-nut .btn::before{content:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-nut svg{display:none}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-xoa{width:44px;height:44px;border:0;border-radius:999px}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-luoi .sk-cn.sk-them{display:flex;flex-direction:row;justify-content:flex-start;gap:14px;width:100%;min-height:80px;text-align:left;color:var(--g2-ink);font-family:var(--g2-font-chu);font-size:17px;font-weight:600}
+.page .ggd2.sk2-so :is(.sk-top,.sec) .sk-them .sk-plus{width:48px;height:48px;border:1.5px dashed var(--g2-line-strong);background:none}
+@media (min-width:900px){
+  .page .ggd2.sk2-so :is(.sk-top,.sec) .sk-luoi .sk-cn{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;grid-template-areas:"h1 h2 nut" "h1 h3 nut"}
+  .page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-h2{align-self:end}
+  .page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-h3{align-self:start}
+  .page .ggd2.sk2-so :is(.sk-top,.sec) .sk-cn .sk-cn-nut{justify-content:flex-end;max-width:360px}
+}
+
+/* ── Đầu trang Sổ theo Figma «Sổ nhiều người» (247:146866 / 247:166234): đường dẫn + nhãn + tiêu đề + một câu dẫn. Phần đầu cũ (hero, thanh chuyển DISC/Sức khoẻ/Tủ sách) ẩn: markup sinh từ artifact giữ nguyên. ── */
+.page .ggd2.sk2-so .sk-top{display:none}
+.page .ggd2.sk2-so .skv-duong a{display:inline-flex;align-items:center;min-height:44px;color:var(--g2-muted);text-decoration:none}
+.page .ggd2.sk2-so .skv-duong a:hover{color:var(--g2-ink)}
+.page .ggd2.sk2-so .sk2-so-dau .skv-khung{padding-top:clamp(28px,4vw,48px);padding-bottom:8px}
+.page .ggd2.sk2-so .sk2-so-dau h1{margin-top:10px}
+.page .ggd2.sk2-so .sk2-so-dau .sk2-so-thanh{margin-top:16px;padding:0;max-width:760px;color:var(--g2-ink-2);font-size:16px;line-height:26px}
+.page .ggd2.sk2-so .sk2-so-dau .sk2-so-thanh a{color:var(--g2-ink)}
