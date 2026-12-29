@@ -1,0 +1,55 @@
+/* Cầu nối V2 → V3 cho công cụ Góc gia đình (Owner 18/12/2026). Chỉ có hiệu lực dưới `.page .pub3.ggd3` (vỏ `VoGgdV3`).
+   Không khai lớp `pub-*` (luật PUB3-NG-01g: CSS ngoài `components/public/v3/` không được trùng lớp V3).
+   Màu không cần đổi: `--g2-*` và `--pub-*` cùng giá trị. */
+
+/* 1 · Tiêu đề: V3 viết chữ thường (bản thử DISC V3), V2 ép viết hoa toàn bộ. `!important` vì một số luật V2 có độ ưu tiên cao hơn (vd `.ggd2.sk2-so … :is(h1,h2)`). */
+.page .pub3.ggd3 :is(h1, h2, h3, .g2-hero, .g2-d1, .g2-d2, .g2-h1, .g2-h2, .g2-h3, .g2-hoa, .dv2-hoa, .g2-tc-tieu-de, .tsv-h1-khu, .ggd-p-ten, .g2-mon-ten, .dv2-qua-td) {
+  text-transform: none !important;
+}
+/* Chữ hoa Barlow đặc → chữ thường cần thêm chút khoảng dòng cho dấu tiếng Việt (giống `pub-t-d1/d2`). */
+.page .pub3.ggd3 :is(.g2-hero, .g2-d1, .g2-d2) { letter-spacing: -0.01em; }
+
+/* 2 · Nhãn nhỏ phía trên tiêu đề: màu nhấn tím như `pub-t-eyebrow` của bản thử DISC V3. */
+.page .pub3.ggd3 .g2-eyebrow { color: var(--g2-action); }
+
+/* 3 · Khoảng dọc: Owner «giảm bớt khoảng trắng» — gọn hơn V2 (56/72 → 40/48 ở trang đầu Tủ sách, 64/72 → 48 ở khối giới thiệu). */
+@media (min-width: 900px) {
+  .page .pub3.ggd3 .tsv-mo { padding-block: 40px 48px; }
+  .page .pub3.ggd3 .tsv-con { padding-block: 48px; }
+  .page .pub3.ggd3 .tsv-moi-choi { padding-block: 48px; }
+  .page .pub3.ggd3 .tsv-gt { padding-block: 40px; }
+  .page .pub3.ggd3 .tsv-kp-dau,
+  .page .pub3.ggd3 .tsv-kp-noi { padding-block: 40px; }
+}
+
+/* 4 · Hỏi đáp Tủ sách: kiểu accordion của khối «Hỏi đáp» V3 (vạch trên/dưới, hàng cao, dấu +/− bên phải). */
+.page .pub3.ggd3 .tsv-hoi details { border-top: 1px solid var(--g2-line); }
+.page .pub3.ggd3 .tsv-hoi details:last-of-type { border-bottom: 1px solid var(--g2-line); }
+.page .pub3.ggd3 .tsv-hoi summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 18px 0; list-style: none;
+  font-size: 17px; line-height: 24px; font-weight: 600; color: var(--g2-ink);
+}
+.page .pub3.ggd3 .tsv-hoi summary::-webkit-details-marker { display: none; }
+.page .pub3.ggd3 .tsv-hoi summary::after { content: "+"; flex: none; font-size: 24px; line-height: 1; font-weight: 400; color: var(--g2-ink); }
+.page .pub3.ggd3 .tsv-hoi details[open] > summary::after { content: "−"; }
+.page .pub3.ggd3 .tsv-hoi summary:hover { color: var(--g2-action); }
+.page .pub3.ggd3 .tsv-hoi details p { margin: 0 0 20px; color: var(--g2-ink-2); }
+
+/* 5 · Liên kết chữ trong đoạn văn Tủ sách («Cũng dành cho gia đình: Khám phá DISC · Sức khoẻ cả nhà»): luật `.pub3 a { color: inherit }` của V3
+   làm mất màu cam V2 ⇒ trả lại đúng `--accT` như V2 (đo 18/12: chỉ hai liên kết này lệch; Sức khoẻ/Sổ gia đình không lệch). */
+.page .pub3.ggd3 .tsv p a:not([class]) { color: var(--accT); }
+
+/* 6 · Sức khoẻ — Owner 18/12/2026 «giảm khoảng trắng Sức khoẻ luôn»: cùng nhịp đã giảm ở DISC/Tủ sách.
+   Trang đầu (máy tính): bìa 56/72 → 40/48; mục lục, «Không chỉ một con số», mở rộng 72 → 48; lời mời quà 80/64 → 48.
+   Điện thoại: 48 → 36. Sổ gia đình: `.sec` dùng chung (64–104px) → 36–56px. Màn công cụ: 48 → 32 trên đầu. */
+.page .pub3.ggd3 .skv-bia .skv-khung { padding-top: 24px; padding-bottom: 32px; }
+.page .pub3.ggd3 :is(.skv-muc-luc, .skv-gom, .skv-qua) .skv-khung { padding-top: 36px; padding-bottom: 36px; }
+.page .pub3.ggd3 .skv-mo-rong .skv-khung { padding-top: 32px; padding-bottom: 32px; }
+.page .pub3.ggd3 .skv-truoc .skv-khung { padding-top: 28px; padding-bottom: 32px; }
+.page .pub3.ggd3 .sk2-so .sec { padding-top: clamp(36px, 4.5vw, 56px); padding-bottom: clamp(36px, 4.5vw, 56px); }
+@media (min-width: 900px) {
+  .page .pub3.ggd3 .skv-bia .skv-khung { padding-top: 40px; padding-bottom: 48px; }
+  .page .pub3.ggd3 :is(.skv-muc-luc, .skv-gom, .skv-qua, .skv-mo-rong) .skv-khung { padding-top: 48px; padding-bottom: 48px; }
+  .page .pub3.ggd3 .skv-cc .skv-cc-than { padding-top: 32px; padding-bottom: 40px; }
+}
