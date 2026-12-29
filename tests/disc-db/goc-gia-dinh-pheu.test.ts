@@ -1,0 +1,202 @@
+// @vitest-environment node
+/** [GGD-PHEU-DB] /api/goc-gia-dinh/su-kien + `ghiSuKienMayChu` + báo cáo phễu trên Postgres thật: ẩn danh, danh sách trắng, đếm máy. */
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { writeConsent } from "../../lib/cookie-consent";
+import { db } from "../../lib/db";
+import { docBaoCaoPheu } from "../../lib/goc-gia-dinh/bao-cao/pheu";
+import { ghiSuKienMayChu } from "../../lib/goc-gia-dinh/server/su-kien-may-chu";
+import { POST } from "../../app/api/goc-gia-dinh/su-kien/route";
+import { ATTRIBUTION_COOKIE, serializeAttribution } from "../../lib/marketing/attribution";
+import { RUN } from "./_fx";
+
+const describeDb = RUN ? describe : describe.skip;
+const goiTho = (body: string, cookie = "", h: Record<string, string> = {}) =>
+  POST(new Request("http://localhost/api/goc-gia-dinh/su-kien", { method: "POST", body, headers: { "content-type": "application/json", "sec-fetch-site": "same-origin", cookie, ...h } }));
+/** Khách ĐÃ ĐỒNG Ý cookie phân tích. */
+const goi = (ds: unknown, cookie = "", h?: Record<string, string>) => goiTho(JSON.stringify({ ds }), `${ckDongY(true)}; ${cookie}`, h);
+/** Khách CHƯA CHỌN gì ở banner: chỉ có mã tạm trong body. */
+const goiTam = (ds: unknown, luot: string | undefined, cookie = "") => goiTho(JSON.stringify({ luot, ds }), cookie);
+const sk = (ten: string, tinhNang = "disc") => ({ ten, tinhNang });
+const maMay = (r: Response) => /sr_ggd_tb=([0-9a-f]{32})/.exec(r.headers.get("set-cookie") ?? "")?.[1];
+/** Cookie do CHÍNH hàm của trang ghi ra, không gõ tay hình dạng. */
+const ckNguon = (a: { utmCampaign?: string; utmSource?: string }) => `${ATTRIBUTION_COOKIE}=${serializeAttribution(a)}`;
+const ckDongY = (analytics: boolean) => {
+  const document = { cookie: "" };
+  vi.stubGlobal("document", document);
+  vi.stubGlobal("window", { localStorage: { setItem() {} }, dispatchEvent() {} });
+  writeConsent({ necessary: true, analytics, marketing: false });
+  vi.unstubAllGlobals();
+  return document.cookie.split(";")[0]!;
+};
+const luiNgay = (n: number) => db.$executeRaw`UPDATE "FamilyFunnelEvent" SET "day" = "day" - ${n}::int`;
+const xoa = async () => {
+  await db.familyFunnelEvent.deleteMany({});
+  await db.familyGiftUsage.deleteMany({});
+};
+
+describeDb("[GGD-PHEU-DB]", () => {
+  beforeEach(async () => {
+    // Như `assertCiTest` của `_fx`, thêm DB riêng `ci_test_qua` (cùng cách với `goc-gia-dinh-qua-tai-khoan.test.ts`).
+    const [r] = await db.$queryRaw<{ ten: string }[]>`select current_database() as ten`;
+    if (!["ci_test", "satarobo_test", "ci_test_qua"].includes(r?.ten ?? "")) throw new Error(`[disc-db] TỪ CHỐI: database "${r?.ten}"`);
+    for (const k of ["GOC_GIA_DINH_V2_ENABLED", "TU_SACH_ENABLED", "SUC_KHOE_ENABLED", "DISC_ENABLED"]) process.env[k] = "true";
+    await xoa();
+  });
+  afterAll(xoa);
+
+  it("[PH-01] lô đầu: 204, MỘT cookie, một máy; trường lạ không vào DB; DB không giữ mã gốc", async () => {
+    const r = await goi([{ ...sk("family_feature_view"), phone: "0900000000", nhom: "D" }, sk("gift_offer_view")], "sr_ggd_ql=lead");
+    expect(r.status).toBe(204);
+    expect(await r.text()).toBe("");
+    expect(r.headers.get("set-cookie")).toMatch(/HttpOnly/i);
+    expect(r.headers.get("set-cookie")).toContain(`Max-Age=${90 * 24 * 3600}`);
+    const dong = await db.familyFunnelEvent.findMany();
+    expect(dong).toHaveLength(2);
+    expect(new Set(dong.map((x) => x.deviceKey)).size).toBe(1);
+    expect(Object.keys(dong[0]!).sort()).toEqual(["assetId", "campaign", "count", "day", "deviceKey", "event", "feature", "id", "persistent"]);
+    expect(dong[0]!.day.toISOString()).toMatch(/T00:00:00\.000Z$/);
+    expect(JSON.stringify(dong)).not.toMatch(new RegExp(`${maMay(r)}|0900000000`));
+  });
+
+  it("[PH-02] cùng máy, cùng ngày: một dòng, cộng lượt (kể cả song song và trùng trong một lô); báo cáo đếm MỘT máy", async () => {
+    const c = `sr_ggd_tb=${maMay(await goi([sk("family_feature_view")]))}`;
+    const rs = await Promise.all(Array.from({ length: 6 }, () => goi([sk("family_feature_view"), sk("experience_start"), sk("family_feature_view")], c)));
+    expect(rs.map((r) => r.status)).toEqual(Array(6).fill(204));
+    expect(rs[0]!.headers.get("set-cookie")).toBeNull();
+    expect(await db.familyFunnelEvent.findMany({ select: { event: true, count: true }, orderBy: { event: "asc" } })).toEqual([{ event: "experience_start", count: 6 }, { event: "family_feature_view", count: 13 }]);
+    const bac = (await docBaoCaoPheu({})).tinhNang.find((t) => t.nguon === "disc")!.bac;
+    expect(bac.slice(0, 2).map((b) => b.may)).toEqual([1, 1]);
+  });
+
+  it("[PH-03] tên ngoài danh sách, mốc của máy chủ, tính năng lạ, lô rỗng / quá dài, JSON hỏng ⇒ 400; quá cỡ ⇒ 413 — không dòng nào", async () => {
+    for (const ds of [[sk("xyz")], [sk("account_created", "chung")], [sk("auth_success", "chung")], [sk("return_visit", "chung")], [sk("experience_step")], [sk("family_feature_view", "la")], [], Array(11).fill(sk("result_view"))]) {
+      expect((await goi(ds)).status, JSON.stringify(ds).slice(0, 60)).toBe(400);
+    }
+    // Một tên sai trong lô ⇒ bỏ cả lô.
+    expect((await goi([sk("family_feature_view"), sk("auth_success")])).status).toBe(400);
+    expect((await goiTho("{")).status).toBe(400);
+    expect((await goiTho(JSON.stringify({ ds: [sk("result_view")], x: "a".repeat(2000) }))).status).toBe(413);
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+  });
+
+  it("[PH-04] trang khác gọi ⇒ 403; không phải JSON ⇒ 415 — không dòng nào, không cookie", async () => {
+    const r = await goi([sk("family_feature_view")], "", { "sec-fetch-site": "cross-site" });
+    expect(r.status).toBe(403);
+    expect(r.headers.get("set-cookie")).toBeNull();
+    expect((await goi([sk("family_feature_view")], "", { "content-type": "text/plain" })).status).toBe(415);
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+  });
+
+  it("[PH-05] cờ V2 tắt ⇒ 404; cờ một tính năng tắt ⇒ chỉ bỏ phần đó, trang tổng vẫn đếm", async () => {
+    process.env.GOC_GIA_DINH_V2_ENABLED = "false";
+    expect((await goi([sk("gift_hub_view", "chung")])).status).toBe(404);
+    process.env.GOC_GIA_DINH_V2_ENABLED = "true";
+    process.env.DISC_ENABLED = "false";
+    expect((await goi([sk("family_feature_view")])).status).toBe(404);
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+    expect((await goi([sk("family_feature_view"), sk("gift_hub_view", "chung")])).status).toBe(204);
+    expect(await db.familyFunnelEvent.findMany({ select: { feature: true } })).toEqual([{ feature: "chung" }]);
+  });
+
+  it("[PH-06] từ chối cookie phân tích ⇒ 204, không ghi, không cookie, dù có mã tạm lẫn cookie máy", async () => {
+    const r = await goiTam([sk("family_feature_view")], "c".repeat(32), `${ckDongY(false)}; sr_ggd_tb=${"b".repeat(32)}`);
+    expect(r.status).toBe(204);
+    expect(r.headers.get("set-cookie")).toBeNull();
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+  });
+
+  it("[PH-12] chưa chọn ⇒ ghi theo mã tạm, KHÔNG đặt cookie, KHÔNG dùng cookie máy cũ; thiếu mã ⇒ không ghi; mã sai dạng ⇒ 400", async () => {
+    const may = "b".repeat(32);
+    await goi([sk("family_feature_view")], `sr_ggd_tb=${may}`);
+    const khoaThat = (await db.familyFunnelEvent.findFirstOrThrow()).deviceKey;
+    await xoa();
+    expect((await goiTam([sk("family_feature_view")], undefined, `sr_ggd_tb=${may}`)).status).toBe(204);
+    expect((await goiTam([sk("family_feature_view")], "0905123456")).status).toBe(400);
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+    // Gửi chính mã của máy thật làm mã tạm: khoá vẫn khác (tiền tố HMAC riêng).
+    for (const luot of [may, may, "c".repeat(32)]) {
+      const r = await goiTam([sk("family_feature_view")], luot, `sr_ggd_tb=${may}`);
+      expect([r.status, r.headers.get("set-cookie")]).toEqual([204, null]);
+    }
+    const dong = await db.familyFunnelEvent.findMany({ orderBy: { count: "desc" } });
+    expect(dong.map((d) => [d.persistent, d.count])).toEqual([[false, 2], [false, 1]]);
+    expect(dong.map((d) => d.deviceKey)).not.toContain(khoaThat);
+    expect(JSON.stringify(dong)).not.toContain(may);
+  });
+
+  it("[PH-13] đã đồng ý ⇒ bỏ qua mã tạm: hai mã khác nhau, cùng cookie máy ⇒ một máy", async () => {
+    const c = `${ckDongY(true)}; sr_ggd_tb=${"b".repeat(32)}`;
+    for (const luot of ["c", "d"]) await goiTam([sk("family_feature_view")], luot.repeat(32), c);
+    expect(await db.familyFunnelEvent.findMany({ select: { persistent: true, count: true } })).toEqual([{ persistent: true, count: 2 }]);
+  });
+
+  it("[PH-14] mã tạm gặp lại ở ngày sau ⇒ KHÔNG tính quay lại, không vào mẫu số quay lại", async () => {
+    await goiTam([sk("family_feature_view")], "c".repeat(32));
+    await luiNgay(1);
+    await goiTam([sk("family_feature_view")], "c".repeat(32));
+    expect(await db.familyFunnelEvent.count()).toBe(2);
+    expect(await db.familyFunnelEvent.count({ where: { event: "return_visit" } })).toBe(0);
+    expect((await docBaoCaoPheu({})).quayLai).toEqual({ tu: 0, mau: 0 });
+  });
+
+  it("[PH-07] chiến dịch: đúng dạng mới ghi, sai dạng lùi về utm_source, giống SĐT ⇒ bỏ; không đè giá trị đầu", async () => {
+    const thu = async (a: Parameters<typeof ckNguon>[0]) => {
+      await db.familyFunnelEvent.deleteMany({});
+      await goi([sk("family_feature_view")], ckNguon(a));
+      return (await db.familyFunnelEvent.findFirst())!.campaign;
+    };
+    expect(await thu({ utmCampaign: "tet-2027_a", utmSource: "fb" })).toBe("tet-2027_a");
+    expect(await thu({ utmCampaign: "Chị Lan 0900", utmSource: "fb" })).toBe("fb");
+    expect(await thu({ utmCampaign: "0905123456" })).toBeNull();
+    expect(await thu({ utmCampaign: "a".repeat(41) })).toBeNull();
+    const c = `sr_ggd_tb=${maMay(await goi([sk("result_view")], ckNguon({ utmCampaign: "dau" })))}`;
+    await goi([sk("result_view")], `${c}; ${ckNguon({ utmCampaign: "sau" })}`);
+    expect((await db.familyFunnelEvent.findFirst({ where: { event: "result_view" } }))!.campaign).toBe("dau");
+  });
+
+  it("[PH-08] quay lại: chỉ khi máy có dòng ở ngày TRƯỚC và lần này là lượt xem; một dòng một ngày", async () => {
+    const c = `sr_ggd_tb=${maMay(await goi([sk("family_feature_view")]))}`;
+    await goi([sk("family_feature_view")], c);
+    const dem = () => db.familyFunnelEvent.count({ where: { event: "return_visit", feature: "chung" } });
+    expect(await dem()).toBe(0);
+    await luiNgay(1);
+    await goi([sk("experience_start")], c);
+    expect(await dem()).toBe(0);
+    await goi([sk("family_feature_view")], c);
+    await goi([sk("gift_hub_view", "chung")], c);
+    expect(await dem()).toBe(1);
+    expect((await docBaoCaoPheu({})).quayLai).toEqual({ tu: 1, mau: 1 });
+  });
+
+  it("[PH-09] `ghiSuKienMayChu`: ghi khi máy đã có mã; chưa có mã / cờ tắt / chưa chọn / từ chối phân tích ⇒ bỏ qua, không ném", async () => {
+    await ghiSuKienMayChu("account_created", "chung", null);
+    await ghiSuKienMayChu("account_created", "chung", `${ckDongY(true)}; sr_ggd_tb=sai-dang`);
+    const may = `sr_ggd_tb=${"a".repeat(32)}`;
+    const c = `${ckDongY(true)}; ${may}`;
+    await ghiSuKienMayChu("account_created", "chung", may);
+    await ghiSuKienMayChu("account_created", "chung", `${ckDongY(false)}; ${may}`);
+    process.env.GOC_GIA_DINH_V2_ENABLED = "false";
+    await ghiSuKienMayChu("account_created", "chung", c);
+    process.env.GOC_GIA_DINH_V2_ENABLED = "true";
+    expect(await db.familyFunnelEvent.count()).toBe(0);
+    await ghiSuKienMayChu("account_created", "chung", c);
+    expect(await db.familyFunnelEvent.findMany({ select: { event: true, feature: true } })).toEqual([{ event: "account_created", feature: "chung" }]);
+    await ghiSuKienMayChu("gift_granted", "disc", c);
+    expect((await docBaoCaoPheu({})).nhanDuBaBo).toEqual({ tu: 0, mau: 1 });
+  });
+
+  it("[PH-10] lọc ngày hai đầu đều tính; ngày bắt đầu đếm không theo bộ lọc; bảng rỗng ⇒ null", async () => {
+    expect((await docBaoCaoPheu({})).ngayDau).toBeNull();
+    await goi([sk("family_feature_view")]);
+    await db.familyFunnelEvent.updateMany({ data: { day: new Date("2026-12-10T00:00:00Z") } });
+    const may = async (tu?: string, den?: string) => (await docBaoCaoPheu({ tu, den })).tinhNang.find((t) => t.nguon === "disc")!.bac[0]!.may;
+    expect(await may("2026-12-10", "2026-12-10")).toBe(1);
+    expect(await may("2026-12-11")).toBe(0);
+    expect(await may(undefined, "2026-12-09")).toBe(0);
+    expect((await docBaoCaoPheu({ tu: "2026-12-20" })).ngayDau).toBe("2026-12-10");
+  });
+
+  it("[PH-11] bảng bật RLS", async () => {
+    expect(await db.$queryRaw`SELECT relrowsecurity FROM pg_class WHERE oid = '"FamilyFunnelEvent"'::regclass`).toEqual([{ relrowsecurity: true }]);
+  });
+});

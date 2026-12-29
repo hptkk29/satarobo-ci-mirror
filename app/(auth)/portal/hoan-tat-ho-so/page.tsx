@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { HoanTatHoSoV3 } from "@/components/public/v3/trang/xac-thuc-v3";
+import { canHoanTatHoSoGoogle, dichSauHoSo } from "@/lib/auth/ho-so-google";
+import { requireLiveSession } from "@/lib/auth/live-session";
+import { isParentOnly } from "@/lib/auth/permissions";
+import { isPhDangNhapGoogleEnabled } from "@/lib/flags";
+import { HoanTatHoSoForm } from "./ho-so-form";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Cài đặt hồ sơ", robots: { index: false, follow: false } };
+
+// Phụ huynh vào bằng Google lần đầu (Figma 366:102045). `app/(portal)/portal/layout.tsx` đưa về đây khi chưa có số liên lạc; bỏ dở ⇒ lần sau quay lại. `callbackUrl` = trang cổng định mở lúc bị đưa về đây.
+export default async function HoanTatHoSoPage({ searchParams }: { searchParams: Promise<{ callbackUrl?: string | string[] }> }) {
+  if (!isPhDangNhapGoogleEnabled()) notFound();
+  const session = await requireLiveSession();
+  if (!session?.user) redirect("/dang-xuat");
+  const dich = dichSauHoSo((await searchParams).callbackUrl);
+  if (!isParentOnly(session.user) || !(await canHoanTatHoSoGoogle(session.user.id))) redirect(dich);
+  return (
+    <HoanTatHoSoV3>
+      <HoanTatHoSoForm hoTen={session.user.name ?? ""} email={session.user.email ?? ""} dich={dich} />
+    </HoanTatHoSoV3>
+  );
+}

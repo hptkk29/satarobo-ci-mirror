@@ -1,0 +1,62 @@
+<h1>Nhập <span class="grad">mã xác minh</span>
+</h1>
+<p style="margin: 6px 0px 16px; color: var(--muted);">Mã 6 số đã gửi tới <b style="color: var(--text);">0905123456</b>.</p>
+<div style="display: grid; gap: 14px;">
+<div class="fld">
+<label for="qm-id">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2">
+</path>
+<circle cx="9" cy="7" r="4">
+</circle>
+<path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8">
+</path>
+</svg> Số điện thoại hoặc email</label>
+<input id="qm-id" class="inp" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="VD: 09xx xxx xxx" type="text" value="0905123456" disabled="">
+</div>
+<div class="otp">
+<input inputmode="numeric" maxlength="6" aria-label="Mã OTP (6 số gửi qua Zalo hoặc email)" autocomplete="one-time-code" value="">
+<input inputmode="numeric" maxlength="1" aria-label="Chữ số 2" autocomplete="one-time-code" value="">
+<input inputmode="numeric" maxlength="1" aria-label="Chữ số 3" autocomplete="one-time-code" value="">
+<input inputmode="numeric" maxlength="1" aria-label="Chữ số 4" autocomplete="one-time-code" value="">
+<input inputmode="numeric" maxlength="1" aria-label="Chữ số 5" autocomplete="one-time-code" value="">
+<input inputmode="numeric" maxlength="1" aria-label="Chữ số 6" autocomplete="one-time-code" value="">
+</div>
+<p style="margin: 0px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between;">
+<span>Gửi lại sau <b class="mono" style="color: var(--accT);">60s</b>
+</span>
+<button type="button" class="linkbtn">← Đổi tài khoản</button>
+</p>
+<div class="fld">
+<label for="qm-mk">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z">
+</path>
+</svg> Mật khẩu mới (≥ 8 ký tự)</label>
+<div class="pw">
+<input id="qm-mk" class="inp" autocomplete="new-password" placeholder="Ít nhất 8 ký tự" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" value="">
+<button type="button" aria-label="Hiện ký tự" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+</button>
+</div>
+<div class="meter" aria-hidden="true">
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+<span class="">
+</span>
+</div>
+<span style="font-size: 13px; color: var(--muted);" role="status">Nhập ít nhất 8 ký tự · </span>
+</div>
+<button type="button" class="btn btn-acc" disabled="" style="width: 100%; min-height: 54px; font-size: 16px;">Đặt lại mật khẩu</button>
+</div>
+<p style="margin: 18px 0px 0px; text-align: center; color: var(--muted);">Nhớ ra rồi? <a style="font-weight: 700;" title="Đăng nhập" href="/login">Quay lại đăng nhập</a>
+</p>
