@@ -1,0 +1,23 @@
+/* GÓC GIA ĐÌNH V2 — SR/Bottom Sheet. `.page` có `zoom` ở màn rộng nên chiều cao theo cửa sổ phải chia `--pz`. */
+
+.page .ggd2 .g2-tam{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:calc(90vh / var(--pz,1));margin:0;padding:0;border:0;border-radius:var(--g2-bo-xl) var(--g2-bo-xl) 0 0;background:var(--g2-surface);color:var(--g2-ink);box-shadow:0 24px 32px rgba(31,20,48,.18);overflow:hidden}
+.page .ggd2 .g2-tam[open]{display:flex;flex-direction:column}
+.page .ggd2 .g2-tam::backdrop{background:rgba(28,11,44,.6)}
+.page.theme-dark .ggd2 .g2-tam::backdrop{background:rgba(0,0,0,.6)}
+.page .ggd2 .g2-tam-trong{display:flex;flex-direction:column;min-height:0;max-height:inherit}
+.page .ggd2 .g2-tam-dau{flex:0 0 auto;padding:0 20px;touch-action:none}
+.page .ggd2 .g2-tam-nam{display:block;width:40px;height:4px;margin:10px auto 6px;border-radius:999px;background:var(--g2-line-strong)}
+.page .ggd2 .g2-tam-hang{display:flex;align-items:center;gap:12px;padding:6px 0}
+.page .ggd2 .g2-tam-hang p{flex:1;min-width:0}
+.page .ggd2 .g2-tam-x{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--g2-ink);cursor:pointer}
+.page .ggd2 .g2-tam-than{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px calc(32px + env(safe-area-inset-bottom,0px))}
+.page .ggd2 .g2-tam-nho{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;flex-direction:column;gap:6px;width:100%;padding:0 20px calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:var(--g2-bo-xl) var(--g2-bo-xl) 0 0;background:var(--g2-surface);color:var(--g2-ink);text-align:left;box-shadow:0 -10px 32px rgba(31,20,48,.18);cursor:pointer}
+.page .ggd2 .g2-tam-nho .g2-tam-nam{margin-bottom:2px}
+.page .ggd2 .g2-tam-nho .g2-caption{color:var(--g2-muted)}
+@keyframes g2-tam-len{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:no-preference){.page .ggd2 .g2-tam[open]{animation:g2-tam-len .28s cubic-bezier(.16,1,.3,1) both}}
+@media print{.page .ggd2 .g2-tam,.page .ggd2 .g2-tam-nho{display:none!important}}
+
+/* OD-06 — cùng điều kiện với danh sách ẩn lời mời ở `suc-khoe-v2.css` (sau khi JS chạy · và khoảng TRƯỚC khi JS chạy). */
+.page:has([data-canh-bao-y-te]) .g2-tam,.page:has([data-canh-bao-y-te]) .g2-tam-nho{display:none!important}
+html[data-ggd-an-loi-moi] .page .g2-tam,html[data-ggd-an-loi-moi] .page .g2-tam-nho{display:none!important}

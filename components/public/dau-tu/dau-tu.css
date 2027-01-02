@@ -1,0 +1,49 @@
+/* Trang /dau-tu — chỉ dùng biến màu / khoảng cách của khung V3 (`--pub-*`), mobile-first. */
+.page .dt { color: var(--pub-ink); }
+.page .dt ul, .page .dt ol { list-style: none; margin: 0; padding: 0; }
+.page .dt .dt-khoi { padding-block: var(--pub-space-12); }
+.page .dt .dt-khoi--nen { background: var(--pub-surface-2); }
+.page .dt .dt-trong { display: flex; flex-direction: column; gap: var(--pub-space-5); }
+.page .dt .dt-dau-luoi { display: grid; gap: var(--pub-space-8); align-items: center; padding-block: var(--pub-space-8); }
+.page .dt .dt-dau-luoi > div { display: flex; flex-direction: column; gap: var(--pub-space-4); align-items: flex-start; }
+.page .dt .dt-nhan, .page .dt .dt-vai { color: var(--pub-muted); }
+.page .dt .dt-thuong-vu { border-left: 4px solid var(--pub-action); padding-left: var(--pub-space-3); }
+.page .dt .dt-anh { width: 100%; height: auto; border-radius: var(--pub-radius-md); }
+.page .dt .dt-anh-dau { max-height: 520px; object-fit: cover; }
+.page .dt .dt-hinh { margin: 0; display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .dt .dt-luoi { display: grid; gap: var(--pub-space-4); grid-template-columns: minmax(0, 1fr); }
+.page .dt .dt-the { border: 1px solid var(--pub-line); border-radius: var(--pub-radius-md); background: var(--pub-surface); padding: var(--pub-space-5); display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .dt .dt-so { text-align: center; }
+.page .dt .dt-anh-nguoi { width: 128px; height: 128px; border-radius: var(--pub-radius-md); object-fit: cover; }
+.page .dt ul.dt-gach { list-style: disc; padding-left: var(--pub-space-5); display: flex; flex-direction: column; gap: var(--pub-space-2); }
+.page .dt .dt-truc { border-left: 2px solid var(--pub-action); padding-left: var(--pub-space-4); display: flex; flex-direction: column; gap: var(--pub-space-4); }
+.page .dt .dt-truc li span { display: block; color: var(--pub-muted); }
+.page .dt .dt-nguon { color: var(--pub-muted); }
+.page .dt .dt-loi-moi a { color: var(--pub-ink-2); text-decoration: underline; }
+.page .dt .dt-bieu-do { margin: 0; }
+.page .dt .dt-bieu-do ul { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--pub-space-2); align-items: end; margin-top: var(--pub-space-3); }
+.page .dt .dt-bieu-do li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--pub-space-1); font-size: 0.875rem; }
+.page .dt .dt-cot { width: 100%; max-width: 48px; background: var(--pub-action); border-radius: var(--pub-radius-md) var(--pub-radius-md) 0 0; }
+.page .dt .dt-so-do { display: flex; flex-direction: column; gap: var(--pub-space-3); text-align: center; }
+.page .dt .dt-so-do ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pub-space-2); }
+.page .dt .dt-so-do li, .page .dt .dt-so-do-tam { border: 1px solid var(--pub-action); border-radius: var(--pub-radius-md); padding: var(--pub-space-3); background: var(--pub-surface); }
+.page .dt ol.dt-buoc { list-style: decimal; padding-left: var(--pub-space-5); }
+.page .dt .dt-form { display: grid; gap: var(--pub-space-4); grid-template-columns: minmax(0, 1fr); }
+.page .dt .dt-o { display: flex; flex-direction: column; gap: var(--pub-space-1); min-width: 0; }
+.page .dt .dt-nhap { width: 100%; min-height: 48px; border: 1px solid var(--pub-line); border-radius: var(--pub-radius-md); background: var(--pub-surface); color: var(--pub-ink); padding: var(--pub-space-2) var(--pub-space-3); font-size: 1rem; }
+.page .dt .dt-nhap[aria-invalid="true"] { border-color: var(--pub-warning-ink); }
+.page .dt .dt-loi { color: var(--pub-warning-ink); }
+.page .dt .dt-dong-y { display: flex; gap: var(--pub-space-3); align-items: flex-start; min-height: 48px; }
+.page .dt .dt-dong-y input { width: 24px; height: 24px; flex: none; }
+.page .dt .dt-bay { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.page .dt .dt-chan { color: var(--pub-muted); display: flex; flex-direction: column; gap: var(--pub-space-2); overflow-wrap: anywhere; }
+.page .dt #dang-ky { scroll-margin-top: 96px; }
+@media (min-width: 768px) {
+  .page .dt .dt-luoi--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page .dt .dt-luoi--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .dt .dt-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .dt .dt-o--rong { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .page .dt .dt-dau-luoi { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
