@@ -1,0 +1,4 @@
+/* Khung trình đọc ebook trong Cổng PH: CSS trình đọc của trang công khai đặt phạm vi dưới `.page`; khung này dựng lớp đó, bỏ nền và phóng to riêng của trang công khai. */
+.page.tsc-doc{background:transparent;color:var(--text);font-family:inherit;zoom:1;overflow-x:visible;transition:none;margin:0;scroll-margin-top:16px}
+.page.tsc-doc:focus{outline:none}
+.page.tsc-doc .tsv-doc{margin-top:0}
