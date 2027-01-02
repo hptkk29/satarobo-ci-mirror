@@ -1,0 +1,18 @@
+/* Nút «xem giá trị trước, rồi vào Cổng bằng Google» của trang Tủ sách / Sức khỏe, và màn chuyển tiếp sau đăng nhập. */
+.page .ggd-vc{display:flex;flex-direction:column;gap:12px;width:100%;max-width:460px}
+.page .ggd-vc :is(p,ul){margin:0;padding:0;list-style:none}
+.page .ggd-vc form{margin:0}
+.page .ggd2 .ggd-vc .g2-nut{width:100%;min-height:54px;height:auto;padding:12px 18px;white-space:normal;text-align:center;text-wrap:balance;font-size:17px;line-height:23px;color:var(--g2-on-cta)}
+.page .ggd2 .ggd-vc .ggd-vc-google svg{flex:none;width:28px;height:28px;padding:5px;border-radius:50%;background:#fff}
+.page .ggd-vc-hua{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:21px;font-weight:600}
+.page .ggd-vc-hua li{display:inline-flex;align-items:center;gap:5px}
+.page .ggd-vc-hua svg{flex:none;color:var(--g2-success-ink,#047857)}
+.page .ggd2 .ggd-vc .ggd-vc-email{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.page .ggd-vc .ggd-vc-ghi{font-size:13px;line-height:19px;opacity:.86}
+.page .ggd2 .ggd-vc .ggd-vc-ghi a{color:inherit;text-decoration:underline}
+.page .ggd-vc-cho{display:grid;justify-items:center;align-content:center;gap:12px;min-height:60vh;padding:32px 20px;text-align:center;font-family:var(--font-g2-bevietnam,var(--font-be-vietnam)),system-ui,sans-serif}
+.page .ggd-vc-cho h1{margin:0;font-family:inherit;font-size:24px;line-height:32px;font-weight:700;letter-spacing:0;text-transform:none}
+.page .ggd-vc-cho p{margin:0}
+.page .ggd-vc-cho a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#f97316;color:#241133;font-weight:700;text-decoration:none}
+/* Vừa huỷ / lỗi ở Google: một dòng đầu trang quà. */
+.page .ggd-vc-bao{box-sizing:border-box;width:min(100% - 32px,720px);margin:16px auto;padding:12px 16px;border:1px solid #fdba74;border-radius:12px;background:#fff7ed;color:#7c2d12;font-size:15px;line-height:22px;text-align:center}
