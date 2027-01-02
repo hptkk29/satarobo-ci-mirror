@@ -1,0 +1,75 @@
+/* PS-v3 — gốc `.pub3` và kiểu chữ. Chỉ có hiệu lực TRONG `.page .pub3`. Màu và thang chữ đi qua `--pub-*` (pub3-token.css).
+   `--v3-*` là số đo BỐ CỤC đọc từ khung Figma mà bộ biến không có (đệm khối, bo ảnh).
+   Điểm ngắt: Figma không có biến bp-*; khung tablet rộng 820 và 768, mobile 390 ⇒ tablet < 1024px, mobile < 640px.
+   `chung.css` có luật theo thẻ (h1–h3 đặt phông Unbounded và cỡ clamp, `a` đặt màu) ⇒ mỗi lớp chữ tự đặt đủ mọi thuộc tính. */
+
+.page .pub3 {
+  --v3-le-ngang: 80px;
+  --v3-le-doc: 96px;
+  --v3-bo-anh: 12px;
+  --v3-font-tieu-de: var(--font-pub3-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --v3-font-chu: var(--font-sans), "Be Vietnam Pro", system-ui, sans-serif;
+
+  background: var(--pub-canvas);
+  color: var(--pub-ink);
+  font-family: var(--v3-font-chu);
+  font-size: var(--pub-type-body-size);
+  line-height: var(--pub-type-body-line);
+}
+.page .pub3 a { color: inherit; text-decoration: none; }
+
+/* ── Kiểu chữ (text style «Public DS v2») ─────────────────────────────────── */
+.page .pub3 .pub-t-d1,
+.page .pub3 .pub-t-d2,
+.page .pub3 .pub-t-h3 { margin: 0; font-family: var(--v3-font-tieu-de); text-wrap: balance; }
+.page .pub3 .pub-t-d1 { font-size: var(--pub-type-d1-size); line-height: var(--pub-type-d1-line); font-weight: var(--pub-type-d1-weight); letter-spacing: var(--pub-type-d1-tracking); }
+.page .pub3 .pub-t-d2 { font-size: var(--pub-type-d2-size); line-height: var(--pub-type-d2-line); font-weight: var(--pub-type-d2-weight); letter-spacing: var(--pub-type-d2-tracking); }
+.page .pub3 .pub-t-h3 { font-size: var(--pub-type-h3-size); line-height: var(--pub-type-h3-line); font-weight: var(--pub-type-h3-weight); letter-spacing: var(--pub-type-h3-tracking); }
+
+.page .pub3 .pub-t-lead,
+.page .pub3 .pub-t-body-l,
+.page .pub3 .pub-t-body,
+.page .pub3 .pub-t-body-sb,
+.page .pub3 .pub-t-title,
+.page .pub3 .pub-t-small,
+.page .pub3 .pub-t-small-sb,
+.page .pub3 .pub-t-label,
+.page .pub3 .pub-t-caption { margin: 0; font-family: var(--v3-font-chu); letter-spacing: 0; }
+.page .pub3 .pub-t-lead { font-size: var(--pub-type-lead-size); line-height: var(--pub-type-lead-line); font-weight: var(--pub-type-lead-weight); }
+.page .pub3 .pub-t-body-l { font-size: var(--pub-type-body-l-size); line-height: var(--pub-type-body-l-line); font-weight: var(--pub-type-body-l-weight); }
+.page .pub3 .pub-t-body { font-size: var(--pub-type-body-size); line-height: var(--pub-type-body-line); font-weight: var(--pub-type-body-weight); }
+.page .pub3 .pub-t-body-sb { font-size: var(--pub-type-body-sb-size); line-height: var(--pub-type-body-sb-line); font-weight: var(--pub-type-body-sb-weight); }
+.page .pub3 .pub-t-title { font-size: var(--pub-type-title-size); line-height: var(--pub-type-title-line); font-weight: var(--pub-type-title-weight); }
+.page .pub3 .pub-t-small { font-size: var(--pub-type-small-size); line-height: var(--pub-type-small-line); font-weight: var(--pub-type-small-weight); }
+.page .pub3 .pub-t-small-sb { font-size: var(--pub-type-small-sb-size); line-height: var(--pub-type-small-sb-line); font-weight: var(--pub-type-small-sb-weight); }
+.page .pub3 .pub-t-label { font-size: var(--pub-type-label-size); line-height: var(--pub-type-label-line); font-weight: var(--pub-type-label-weight); }
+.page .pub3 .pub-t-caption { font-size: var(--pub-type-caption-size); line-height: var(--pub-type-caption-line); font-weight: var(--pub-type-caption-weight); }
+
+@media (max-width: 1023.98px) {
+  .page .pub3 { --v3-le-ngang: 40px; --v3-le-doc: 76px; }
+}
+@media (max-width: 639.98px) {
+  .page .pub3 { --v3-le-ngang: 20px; --v3-le-doc: 57px; }
+  .page .pub3 .pub-t-d1 { font-size: var(--pub-type-d1-m-size); line-height: var(--pub-type-d1-m-line); font-weight: var(--pub-type-d1-m-weight); letter-spacing: var(--pub-type-d1-m-tracking); }
+  .page .pub3 .pub-t-d2 { font-size: var(--pub-type-d2-m-size); line-height: var(--pub-type-d2-m-line); font-weight: var(--pub-type-d2-m-weight); letter-spacing: var(--pub-type-d2-m-tracking); }
+}
+
+/* ── Kiểu chữ bổ sung (lane KHUNG + TRANG CHỦ, 01/12): hero · h1 · h2 · h4 · num · eyebrow · title-l ───────── */
+.page .pub3 .pub-t-hero,
+.page .pub3 .pub-t-h1,
+.page .pub3 .pub-t-h2,
+.page .pub3 .pub-t-h4,
+.page .pub3 .pub-t-num { margin: 0; font-family: var(--v3-font-tieu-de); text-wrap: balance; }
+.page .pub3 .pub-t-hero { font-size: var(--pub-type-hero-size); line-height: var(--pub-type-hero-line); font-weight: var(--pub-type-hero-weight); letter-spacing: var(--pub-type-hero-tracking); }
+.page .pub3 .pub-t-h1 { font-size: var(--pub-type-h1-size); line-height: var(--pub-type-h1-line); font-weight: var(--pub-type-h1-weight); letter-spacing: var(--pub-type-h1-tracking); }
+.page .pub3 .pub-t-h2 { font-size: var(--pub-type-h2-size); line-height: var(--pub-type-h2-line); font-weight: var(--pub-type-h2-weight); letter-spacing: var(--pub-type-h2-tracking); }
+.page .pub3 .pub-t-h4 { font-size: var(--pub-type-h4-size); line-height: var(--pub-type-h4-line); font-weight: var(--pub-type-h4-weight); letter-spacing: var(--pub-type-h4-tracking); }
+.page .pub3 .pub-t-num { font-size: var(--pub-type-num-size); line-height: var(--pub-type-num-line); font-weight: var(--pub-type-num-weight); letter-spacing: var(--pub-type-num-tracking); }
+.page .pub3 .pub-t-eyebrow,
+.page .pub3 .pub-t-title-l { margin: 0; font-family: var(--v3-font-chu); }
+.page .pub3 .pub-t-eyebrow { font-size: var(--pub-type-eyebrow-size); line-height: var(--pub-type-eyebrow-line); font-weight: var(--pub-type-eyebrow-weight); letter-spacing: var(--pub-type-eyebrow-tracking); }
+.page .pub3 .pub-t-title-l { font-size: var(--pub-type-title-l-size); line-height: var(--pub-type-title-l-line); font-weight: var(--pub-type-title-l-weight); letter-spacing: var(--pub-type-title-l-tracking); }
+@media (max-width: 639.98px) {
+  .page .pub3 .pub-t-hero { font-size: var(--pub-type-hero-m-size); line-height: var(--pub-type-hero-m-line); font-weight: var(--pub-type-hero-m-weight); letter-spacing: var(--pub-type-hero-m-tracking); }
+  .page .pub3 .pub-t-h1 { font-size: var(--pub-type-h1-m-size); line-height: var(--pub-type-h1-m-line); font-weight: var(--pub-type-h1-m-weight); letter-spacing: var(--pub-type-h1-m-tracking); }
+}
