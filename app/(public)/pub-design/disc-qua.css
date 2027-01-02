@@ -1,0 +1,51 @@
+/* Trang A4 của bộ quà «Thế giới riêng của con». Chỉ nạp cùng renderer quà; mọi selector có phạm vi .page. Nền trắng ở cả hai chủ đề. */
+
+.page .dq-trang{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.page .dq-trang h2{font-size:19px;line-height:1.3;margin:0}
+.page .dq-trang h3{font-size:14.5px;line-height:1.35;margin:0 0 2px}
+:where(.page) .dq-trang p{margin:0}
+:where(.page) .dq-trang ul,:where(.page) .dq-trang ol{margin:2px 0 0;padding-left:20px}
+.page .dq-trang ul{list-style:disc}
+.page .dq-trang ol{list-style:decimal}
+:where(.page) .dq-dau{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #fe8f2d;padding-bottom:6px;font-size:11.5px;font-weight:700;color:#4e237d}
+.page .dq-dau img{width:34px;height:34px;flex:none}
+
+/* Dải đầu có Robot: nền lấy theo màu nhóm (đặt qua style nội tuyến). */
+:where(.page) .dq-bia{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-radius:14px;padding:12px 16px}
+:where(.page) .dq-bia-anh{display:flex;align-items:flex-end;gap:4px;max-width:100%}
+.page .dq-bia-anh img{height:120px;width:auto;max-width:25%;min-width:0;object-fit:contain}
+.page .dq-bia-anh.mot img{max-width:100%}
+:where(.page) .dq-bia>div:last-child{flex:1 1 200px;min-width:0}
+
+:where(.page) .dq-rao{border:1.5px solid #fe8f2d;border-radius:8px;padding:6px 10px;font-size:12.5px}
+:where(.page) .dq-nhe{font-size:12px;color:#4b3f5c}
+.page .dq-trang .dv2-bieu{list-style:none;padding:0;margin:0}
+:where(.page) .dq-o{border:1px solid #d9d0e4;border-radius:10px;padding:8px 12px}
+:where(.page) .dq-noi-bat{border:2px solid #4e237d;border-radius:10px;padding:8px 12px;background:#f6f0fd}
+:where(.page) .dq-hai-cot{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){:where(.page) .dq-hai-cot{grid-template-columns:1fr 1fr}}
+:where(.page) .dq-nhom-dau{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.page .dq-nhom-dau img{height:54px;width:auto;flex:none}
+
+:where(.page) .dq-viet p{margin:4px 0 0;font-size:12.5px;color:#4b3f5c}
+:where(.page) .dq-viet>span{display:block;height:26px;border-bottom:1px solid #8d81a0}
+/* Ô viết co giãn: lấp phần giấy còn lại của trang. */
+:where(.page) .dq-o-viet{flex:1 1 auto;min-height:70px;border:1.5px dashed #8d81a0;border-radius:10px;padding:6px 10px;font-size:12.5px;color:#4b3f5c}
+
+/* Cẩm nang: ba tình huống chia đều chiều cao trang. */
+:where(.page) .dq-th{flex:1 1 auto;display:flex;flex-direction:column;gap:5px;border:1px solid #d9d0e4;border-left-width:6px;border-radius:10px;padding:10px 12px}
+:where(.page) .dq-th .dq-viet{margin-top:auto}
+
+/* Thử thách: hai thẻ chia đều trang. */
+:where(.page) .dq-tt{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;border:2px solid #d9d0e4;border-radius:14px;overflow:hidden;padding:0 14px 12px}
+:where(.page) .dq-tt-dau{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -14px;padding:8px 14px}
+.page .dq-tt-dau img{height:58px;width:auto;flex:none}
+
+:where(.page) .dq-nhac{border:2px solid #c2410c;border-radius:10px;background:#fff4ec;color:#241133;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.55}
+:where(.page) .dq-nhac p{margin:0 0 6px}
+:where(.page) .dq-nhac p:last-child{margin:0}
+.page .dq-nhac .btn{width:100%;min-height:52px;margin-bottom:10px}
+
+.page .dq-logo-the{width:36px;height:36px;margin:4px auto 0}
+
+/* HF5 F3 (Owner 02/12): đã gỡ khối CSS in (tờ A4) của món quà DISC — Public Site không còn chức năng in chuyên dụng. */

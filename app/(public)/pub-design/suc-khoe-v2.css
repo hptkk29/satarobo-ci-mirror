@@ -1,0 +1,111 @@
+/* «Sức khỏe cả nhà» V2 — công cụ nhỏ. Viết mới cho repo, dùng token của chung.css; mọi selector có phạm vi .page. */
+
+.page .sk2-wrap{max-width:760px;padding-top:20px;padding-bottom:64px}
+:where(.page) .sk2-crumb{display:flex;gap:8px;font-size:13px;color:var(--muted)}
+:where(.page) .sk2-dau{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 24px}
+.page .sk2-dau h1{font-size:clamp(24px,3vw + 14px,38px);line-height:1.25;text-wrap:balance}
+.page .sk2-dau h1:focus{outline:none}
+:where(.page) .sk2-dau p{margin:10px 0 0;color:var(--muted);max-width:56ch}
+:where(.page) .sk2-dau img{width:clamp(72px,18vw,112px);height:auto;flex:none}
+
+.page .sk2-link{min-height:44px;padding:0;border:0;background:none;color:var(--accT);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.page .sk2-ve{margin-top:8px;text-decoration:none}
+
+:where(.page) .sk2-hoi{display:flex;flex-direction:column;gap:20px}
+:where(.page) .sk2-hang{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+:where(.page) .sk2-o{display:flex;flex-direction:column;gap:6px;flex:1 1 140px;font-weight:600}
+.page .sk2-o input,.page .sk2-o select,.page .sk2-so input{min-height:48px;padding:0 12px;border:1.5px solid var(--line2);border-radius:10px;background:var(--field);color:var(--fieldText);font:inherit;font-size:16px;width:100%}
+:where(.page) .sk2-chon{border:0;margin:0;padding:0;min-width:0}
+:where(.page) .sk2-chon legend{padding:0;margin-bottom:8px;font-weight:600;line-height:1.5}
+:where(.page) .sk2-chon>div{display:flex;flex-wrap:wrap;gap:8px}
+:where(.page) .sk2-chon label{position:relative;display:flex;cursor:pointer}
+:where(.page) .sk2-chon input{position:absolute;opacity:0;pointer-events:none}
+:where(.page) .sk2-chon label span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);line-height:1.35}
+:where(.page) .sk2-chon input:checked+span{border-color:var(--acc);background:var(--acc);color:#241133;font-weight:700}
+:where(.page) .sk2-chon input:focus-visible+span{outline:3px solid var(--accT);outline-offset:2px}
+:where(.page) .sk2-an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:where(.page) .sk2-so{display:flex;flex-direction:column;gap:6px;font-weight:600}
+:where(.page) .sk2-so>span:last-child{display:flex;align-items:center;gap:10px;max-width:220px}
+.page .sk2-so input[aria-invalid="true"]{border-color:#c0392b}
+:where(.page) .sk2-ck{display:flex;gap:10px;align-items:center;min-height:44px}
+:where(.page) .sk2-ck input{width:20px;height:20px;flex:none}
+:where(.page) .sk2-goiy{margin:0;font-size:14px;color:var(--muted)}
+:where(.page) .sk2-cau .sk2-goiy{margin-top:8px}
+:where(.page) .sk2-loi{margin:0;font-size:14px;font-weight:600;color:var(--accT)}
+:where(.page) .sk2-nhom{display:flex;flex-direction:column;gap:20px}
+.page .sk2-nhom h3{font-size:15px;line-height:1.5;padding-top:16px;border-top:1px solid var(--line)}
+.page .sk2-xem{align-self:stretch}
+/* Bài đang làm được giữ ở đâu + ô tự chọn giữ 30 ngày. */
+:where(.page) .sk2-giu{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+/* Ô này cũng đứng trong «Sổ gia đình», nơi CSS của giao diện cũ đặt kiểu cho mọi input/label ⇒ phải đủ độ ưu tiên (đo trên trình duyệt). */
+.page .sk2-giu .sk2-ck input{width:20px;height:20px;min-height:0;flex:0 0 20px;margin:0;accent-color:#fe8f2d}
+.page .sk2-giu .sk2-ck span{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.5;color:var(--text)}
+.page .sk2-giu small{font-size:13px;color:var(--muted)}
+:where(.page) .sk2-xoa-bai{align-self:flex-start}
+
+:where(.page) .sk2-do{padding:14px 16px;border:2px solid #c0392b;border-radius:12px;background:var(--panel)}
+:where(.page) .sk2-do b{font-size:17px}
+:where(.page) .sk2-do p{margin:6px 0 0}
+
+:where(.page) .sk2-kq{margin-top:32px;padding:20px 16px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.page .sk2-kq:focus{outline:none}
+:where(.page) .sk2-kq p{margin:0}
+.page .sk2-kq h2{font-size:21px;line-height:1.35}
+.page .sk2-kq h3{font-size:16px;margin-top:8px}
+:where(.page) .sk2-kq-dau{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+:where(.page) .sk2-solieu{font-size:18px;font-weight:700}
+
+:where(.page) .sk2-hinh{margin:0}
+:where(.page) .sk2-than{position:relative;height:18px;margin:12px 8px 30px;border-radius:9px;background:var(--chip)}
+:where(.page) .sk2-dai{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--mint) 55%,transparent)}
+:where(.page) .sk2-vach{position:absolute;top:0;bottom:0;width:1px;background:var(--muted)}
+:where(.page) .sk2-vach small{position:absolute;top:22px;left:0;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+:where(.page) .sk2-kim{position:absolute;top:-7px;bottom:-7px;width:6px;margin-left:-3px;border-radius:3px;background:var(--text);box-shadow:0 0 0 2px var(--panel)}
+:where(.page) .sk2-hinh figcaption{font-size:14px;color:var(--muted)}
+:where(.page) .sk2-cot{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+:where(.page) .sk2-cot li{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center}
+:where(.page) .sk2-cot i{height:14px;border-radius:7px;background:var(--chip);overflow:hidden}
+:where(.page) .sk2-cot i b{display:block;height:100%;background:var(--acc)}
+:where(.page) .sk2-odem{display:flex;gap:6px;margin-bottom:8px}
+:where(.page) .sk2-odem span{flex:1;max-width:44px;height:28px;border-radius:6px;border:1.5px solid var(--line2)}
+:where(.page) .sk2-odem span.day{background:var(--acc);border-color:var(--acc)}
+:where(.page) .sk2-odem span.nua{background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+
+:where(.page) .sk2-who{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.page .sk2-who h3{margin:0}
+:where(.page) .sk2-who-so{font-size:17px}
+.page .sk2-who .sk2-who-tom{font-size:18px;font-weight:700;line-height:1.5}
+.page .sk2-who-ct>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer;list-style:none}
+.page .sk2-who-ct>summary::-webkit-details-marker{display:none}
+.page .sk2-who-ct>summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2.5px solid var(--accT);border-bottom:2.5px solid var(--accT);transform:translateY(-3px) rotate(45deg)}
+.page .sk2-who-ct[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.page .sk2-who-ct>:not(summary){margin-top:8px}
+/* Lời đi khám khi số nằm ngoài khoảng quy đổi: khối viền rõ, không gập (W2-08). */
+.page .sk2-who .sk2-who-canh{margin:0;padding:12px 14px;border:2px solid var(--accT);border-radius:12px;font-size:17px;line-height:1.5}
+:where(.page) .sk2-nguon{font-size:13px;color:var(--muted)}
+:where(.page) .sk2-dong{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+:where(.page) .sk2-dong li{padding-bottom:12px;border-bottom:1px solid var(--line)}
+:where(.page) .sk2-dong small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+:where(.page) .sk2-dong small.sk2-chuaduyet{font-style:italic}
+:where(.page) .sk2-viec{list-style:decimal;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+:where(.page) .sk2-gioihan{font-size:14px;color:var(--muted)}
+:where(.page) .sk2-chan{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+@media (max-width:420px){:where(.page) .sk2-cot li{grid-template-columns:1fr}}
+
+/* Khung «Sổ sức khỏe gia đình» (dùng lại giao diện cũ). Màn đầu: `suc-khoe-trang-dau.css`. */
+:where(.page) .sk2-so-thanh{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;color:var(--muted)}
+:where(.page) .sk2-so-thanh p{margin:0}
+.page .sk2-so-thanh a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+:where(.page) .sk2-moqua{padding-bottom:24px}
+/* Câu trong giao diện cũ (chép nguyên văn, không sửa tay) KHÔNG còn đúng ở V2 ⇒ ẩn tại đây; câu đúng nằm ở thanh đầu trang. */
+.page .sk2-so .app-tabs a[href="/tu-sach"] small{display:none}
+.page .sk2-so .sk-dl{display:none}
+
+/* AN TOÀN: kết quả không được mời (cờ đỏ / cần hỗ trợ / nên gặp chuyên gia) ⇒ (lối «Mở quà đã nhận» TRONG MENU giữ nguyên: quà đã nhận không bị thu hồi, chỉ không đẩy lên cạnh cảnh báo — OD-06) không nút mời học (header, thanh đáy, ngăn kéo), không cụm nút nổi cạnh cảnh báo. */
+.page:has([data-canh-bao-y-te]) a[href^="/lien-he?free-trial"],.page:has([data-canh-bao-y-te]) .fab,.page:has([data-canh-bao-y-te]) .mbar,.page:has([data-canh-bao-y-te]) .ggd-lv,.page:has([data-canh-bao-y-te]) .skv-moi-qua{display:none!important}
+/* Cùng danh sách, cho khoảng TRƯỚC khi JS chạy (`public/ggd/an-loi-moi-som.js` gắn thuộc tính; hydrate xong thì gỡ). */
+html[data-ggd-an-loi-moi] .page a[href^="/lien-he?free-trial"],html[data-ggd-an-loi-moi] .page .fab,html[data-ggd-an-loi-moi] .page .mbar,html[data-ggd-an-loi-moi] .page .ggd-lv,html[data-ggd-an-loi-moi] .page .skv-moi-qua{display:none!important}
+.page .sk2-sau-kham>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+/* Header dính trên đầu cao ~55–70px: cuộn tới tiêu đề phải chừa chỗ. */
+.page .sk2-kq,.page .sk2-dau h1{scroll-margin-top:88px}
