@@ -1,0 +1,12 @@
+/* Phần repo tự thêm cho nhóm xác thực (không có trong artifact). Tailwind preflight (app/globals.css) xoá gạch chân mặc định của <a>;
+   artifact (không có preflight) để liên kết trần có gạch chân — khôi phục đúng hiển thị đó TRONG khung xác thực. */
+.page .auth-card a:not(.btn), .page .auth-main > p a { text-decoration: underline; }
+
+/* /login — lời nhắn "chế độ cơ bản" (app/(auth)/login/che-do-co-ban.tsx). Ẩn sẵn; script chẩn đoán đặt `data-dn-loi` lên thẻ html,
+   biểu mẫu đặt `data-dn-san-sang` khi JavaScript đã chạy. CSS cố ý chỉ dùng cú pháp mà trình duyệt cũ đọc được. */
+.page .dn-co-ban { display: none; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.12); font-size: 14px; line-height: 1.5; }
+.page .dn-co-ban a { font-weight: 700; text-decoration: underline; }
+html[data-dn-loi="cu"]:not([data-dn-san-sang]) .page .dn-co-ban[data-loai="cu"],
+html[data-dn-loi="mang"]:not([data-dn-san-sang]) .page .dn-co-ban[data-loai="mang"],
+html[data-dn-loi="tai"]:not([data-dn-san-sang]) .page .dn-co-ban[data-loai="tai"],
+.page noscript .dn-co-ban { display: block; }
