@@ -1,0 +1,77 @@
+/* Phiếu nhận quà «Góc gia đình» (mở tại chỗ). Viết mới cho repo; token của chung.css, mọi selector có phạm vi .page. Mốc 375px là chính. */
+
+:where(.page) .ggd-p{padding-top:32px;padding-bottom:40px}
+/* Thẻ lời mời (Figma «Gift offer»): nền ấm, không viền; điện thoại rộng theo cột, màn rộng tối đa 560. */
+.page .ggd2 .ggd-p-khung,.page .ggd2.ggd-p .ggd-p-khung{max-width:560px;margin:0 auto;padding:clamp(16px,4vw,24px);border-radius:16px;background:var(--g2-cta-soft)}
+:where(.page) .ggd-p-moi{display:flex;gap:14px;align-items:flex-start}
+.page .ggd2 .ggd-p-nhan{color:var(--g2-action-ink)}
+.page .ggd2 h2.ggd-p-ten{margin:4px 0 0;color:var(--g2-ink);text-transform:uppercase}
+.page .ggd2 .ggd-p-mota{margin:10px 0 0;color:var(--g2-ink-2)}
+/* Ảnh xem trước: luôn ba cột (một hai ảnh không bị phóng to), tên và quy mô là CHỮ dưới ảnh. */
+:where(.page) .ggd-p-xt{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,14px);align-items:start}
+:where(.page) .ggd-p-xt li{display:flex;flex-direction:column;gap:4px;min-width:0}
+.page .ggd-p-xt img{display:block;width:100%;height:auto;aspect-ratio:3/4;margin-bottom:2px;border:1px solid var(--g2-line);border-radius:10px;background:#fff}
+:where(.page) .ggd-p-xt span{font-weight:600;font-size:13px;line-height:18px;overflow-wrap:anywhere}
+:where(.page) .ggd-p-xt small{font-size:12px;line-height:18px;color:var(--g2-muted)}
+:where(.page) .ggd-p-them{margin:18px 0 0;font-size:14px;color:var(--g2-muted)}
+:where(.page) .ggd-p-them+.ggd-p-ds{margin-top:8px}
+/* Điện thoại: hộp quà (khi không có ảnh) đứng TRÊN tiêu đề để tiêu đề chiếm cả hàng. */
+@media (max-width:480px){:where(.page) .ggd-p-moi{flex-direction:column;gap:8px}}
+:where(.page) .ggd-p-ds{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.page .ggd-p-ds li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:22px}
+.page .ggd-p-ds li svg{flex:0 0 16px;margin-top:3px;color:var(--g2-success-ink)}
+:where(.page) .ggd-p-ds li span{min-width:0;flex:1}
+:where(.page) .ggd-p-ds li small{flex-shrink:0;max-width:45%;text-align:right;font-size:12px;line-height:22px;color:var(--g2-muted)}
+:where(.page) .ggd-p-hanh{margin-top:16px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+:where(.page) .ggd-p-phu{margin:0;font-size:12px;line-height:18px;color:var(--g2-muted);text-align:center}
+.page .ggd-p-da-nhan p{display:flex;align-items:center;gap:8px;margin:0;color:var(--g2-success-ink)}
+@media (min-width:768px){
+  :where(.page) .ggd-p-hanh{align-items:flex-start}
+  :where(.page) .ggd-p-phu{text-align:left}
+}
+:where(.page) .ggd-p-bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Hộp quà (chỉ khi lời mời không có ảnh xem trước). */
+:where(.page) .ggd-hop{flex-shrink:0}
+:where(.page) .ggd-hop-than{fill:#fe8f2d}
+:where(.page) .ggd-hop-day{fill:#7a2bd1}
+:where(.page) .ggd-hop-no{fill:#9b5cf6}
+
+/* Link mở lại quà (màn nhận quà). */
+:where(.page) .ggd-mo-lai{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:620px}
+:where(.page) .ggd-mo-lai-ghi{margin:0;font-size:13px;line-height:20px;color:var(--g2-muted,var(--muted))}
+:where(.page) .ggd-mo-lai-ghi:empty{display:none}
+
+/* ── Trang phiếu đứng riêng (Figma 227:223389): đường dẫn, rồi hai cột — đủ danh sách món bên trái, phiếu bên phải. ── */
+.page .ggd-nq .ggd-p.ggd-p--trang{padding-top:32px;padding-bottom:72px}
+.page .ggd2.ggd-p.ggd-p--trang .ggd-p-khung{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:none;margin:0;padding:0;border-radius:0;background:transparent}
+:where(.page) .ggd-p-trai,:where(.page) .ggd-p-phai{min-width:0}
+.page .ggd2.ggd-p--trang .ggd-p-nhan{color:var(--g2-action-ink)}
+.page .ggd2.ggd-p--trang h1.ggd-p-ten{margin:12px 0 0;color:var(--g2-ink);text-transform:uppercase}
+:where(.page) .ggd-p-mon{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--g2-line)}
+.page .ggd-p-mon li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;margin:0;padding:12px 0;border-bottom:1px solid var(--g2-line)}
+:where(.page) .ggd-p-mon-bia{display:block;width:72px;height:72px;padding:6px 8px 0;overflow:hidden;border-radius:10px;background:var(--g2-image-bg)}
+.page .ggd-p-mon-bia img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.page .ggd2 .ggd-p-mon-bia .g2-bia{gap:2px;padding:6px 5px;border-radius:4px}
+.page .ggd2 .ggd-p-mon-bia .g2-bia :is(.g2-caption,.g2-h3){font-size:9px;line-height:11px;overflow-wrap:anywhere}
+:where(.page) .ggd-p-mon-chu{display:flex;flex-direction:column;gap:2px;min-width:0}
+.page .ggd-p-mon-chu b{font-size:16px;line-height:24px;font-weight:600;overflow-wrap:anywhere}
+.page .ggd-p-mon-chu small{font-size:13px;line-height:20px;color:var(--g2-muted)}
+/* Phiếu bày tại chỗ thành thẻ có viền. */
+.page .ggd2 .ggd-p-phai .g2-pn{max-width:none;margin:0;padding:24px 20px;border:1px solid var(--g2-line-strong);border-radius:16px;background:var(--g2-surface)}
+.page .ggd2 .ggd-p-phai .ggd-p-hanh{margin-top:0}
+@media (min-width:640px){
+  .page .ggd-p-mon li{grid-template-columns:132px minmax(0,1fr);gap:20px}
+  :where(.page) .ggd-p-mon-bia{width:132px;height:108px}
+}
+@media (min-width:960px){
+  .page .ggd2.ggd-p.ggd-p--trang .ggd-p-khung{grid-template-columns:minmax(0,656fr) minmax(0,528fr);column-gap:clamp(40px,6.7vw,96px);align-items:start}
+}
+
+/* Owner 01/12: điện thoại/máy tính bảng ⇒ tiêu đề, RỒI PHIẾU, rồi danh sách món — ba/mẹ không phải cuộn qua cả danh sách để tìm chỗ nhập. */
+@media (max-width:959.98px){
+  :where(.page) .ggd2.ggd-p--trang .ggd-p-trai{display:contents}
+  :where(.page) .ggd2.ggd-p--trang .ggd-p-moi{order:1}
+  :where(.page) .ggd2.ggd-p--trang .ggd-p-phai{order:2}
+  :where(.page) .ggd2.ggd-p--trang .ggd-p-mon{order:3;margin-top:0}
+}
